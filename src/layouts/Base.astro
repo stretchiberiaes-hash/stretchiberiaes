@@ -1,0 +1,163 @@
+---
+import '@fontsource/inter-tight/400.css';
+import '@fontsource/inter-tight/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-stretch.webp';
+import { company, routes, ui, url, type Lang, type RouteKey } from '../i18n/site';
+
+interface Props {
+  lang: Lang;
+  page: RouteKey;
+  title: string;
+  description: string;
+}
+
+const { lang, page, title, description } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const site = Astro.site!.toString().replace(/\/$/, '');
+const canonical = site + routes[page][lang];
+const fullTitle = page === 'home' ? title : `${title} | Stretch Organic Structures`;
+const preview = import.meta.env.PUBLIC_PREVIEW !== 'false';
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.name,
+  url: site + '/',
+  logo: site + '/og-logo.png',
+  telephone: company.phone.replace(/\s/g, ''),
+  sameAs: company.sameAs,
+};
+---
+<!doctype html>
+<html lang={lang === 'es' ? 'es-ES' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es-ES" href={site + routes[page].es} />
+    <link rel="alternate" hreflang="en" href={site + routes[page].en} />
+    <link rel="alternate" hreflang="x-default" href={site + routes[page].es} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stretch Organic Structures" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta property="og:image" content={site + '/og-logo.png'} />
+    {preview && <meta name="robots" content="noindex, nofollow" />}
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    {preview && <div class="preview-bar mono">{t.preview}</div>}
+    <header class="hdr">
+      <div class="wrap hdr__in">
+        <a href={url('home', lang)} class="hdr__logo" aria-label="Stretch Organic Structures">
+          <Image src={logo} alt="Stretch Organic Structures" width={240} height={115} loading="eager" />
+        </a>
+        <nav class="hdr__nav" aria-label={t.menu}>
+          <ul>
+            {t.nav.map(([key, label]) => (
+              <li><a href={url(key, lang)} aria-current={key === page ? 'page' : undefined}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="hdr__end">
+          <a class="hdr__lang mono" href={url(page, other)} hreflang={other} lang={other} title={t.otherLabel}>{t.other}</a>
+          <a class="btn hdr__cta" href={url('quote', lang)}>{t.cta}</a>
+        </div>
+        <details class="hdr__mob">
+          <summary>{t.menu}</summary>
+          <ul>
+            {t.nav.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
+            <li><a href={url('quote', lang)}>{t.cta}</a></li>
+            <li><a href={url(page, other)} hreflang={other} lang={other}>{t.otherLabel}</a></li>
+          </ul>
+        </details>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="ftr">
+      <div class="wrap">
+        <div class="ftr__grid">
+          <div>
+            <Image src={logo} alt="Stretch Organic Structures" width={280} height={134} />
+            <p class="ftr__line">{t.footerLine}</p>
+          </div>
+          <div>
+            <p class="mono">{t.contact}</p>
+            <ul>
+              <li><a href={company.phoneHref}>{company.phone}</a></li>
+              <li><a href={company.whatsapp}>{t.whatsapp}</a></li>
+              <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="mono">{t.factory} · {t.office}</p>
+            <ul>
+              <li>{t.factory}: {company.factory}</li>
+              <li>{t.office}: {company.office}</li>
+            </ul>
+          </div>
+          <div>
+            <p class="mono">{t.legal}</p>
+            <ul>
+              {t.legalLinks.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
+              <li><a href="https://www.stretch.pt/" hreflang="pt" lang="pt">{t.pt}</a></li>
+            </ul>
+          </div>
+        </div>
+        <hr class="rule" />
+        <p class="ftr__copy mono">© {new Date().getFullYear()} Stretch Organic Structures</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .preview-bar { background: var(--bambu); color: var(--hueso); text-align: center; padding: 8px 16px; }
+  .hdr { border-bottom: 1px solid var(--linea); background: var(--hueso); position: sticky; top: 0; z-index: 20; }
+  .hdr__in { display: flex; align-items: center; gap: var(--s3); min-height: 92px; }
+  .hdr__logo img { height: 60px; width: auto; }
+  .hdr__nav { margin-left: auto; }
+  .hdr__nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  .hdr__nav a { text-decoration: none; font-size: 15px; padding: 6px 0; border-bottom: 1px solid transparent; }
+  .hdr__nav a:hover, .hdr__nav a[aria-current='page'] { border-color: var(--negro); }
+  .hdr__end { display: flex; align-items: center; gap: var(--s2); }
+  .hdr__lang { text-decoration: none; color: var(--texto); border: 1px solid var(--linea); padding: 6px 8px; }
+  .hdr__lang:hover { border-color: var(--negro); }
+  .hdr__cta { padding: 11px 16px; font-size: 14px; }
+  .hdr__mob { display: none; margin-left: auto; position: relative; }
+  .hdr__mob summary { cursor: pointer; list-style: none; font-family: var(--f-mono); font-size: 13px; text-transform: uppercase; border: 1px solid var(--negro); padding: 8px 12px; }
+  .hdr__mob summary::-webkit-details-marker { display: none; }
+  .hdr__mob ul { position: absolute; right: 0; top: calc(100% + 8px); background: var(--hueso); border: 1px solid var(--negro); list-style: none; margin: 0; padding: 8px 0; min-width: 240px; }
+  .hdr__mob a { display: block; padding: 10px 16px; text-decoration: none; }
+  .hdr__mob a:hover { background: var(--piedra); }
+  @media (max-width: 1100px) {
+    .hdr__nav, .hdr__end { display: none; }
+    .hdr__mob { display: block; }
+    .hdr__logo img { height: 44px; }
+  }
+  .ftr { border-top: 1px solid var(--negro); padding: var(--s5) 0 var(--s3); margin-top: var(--s6); }
+  .ftr__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--s4); margin-bottom: var(--s4); }
+  .ftr__grid ul { list-style: none; margin: 12px 0 0; padding: 0; font-size: 15px; line-height: 2; }
+  .ftr__grid a { text-decoration: none; }
+  .ftr__grid a:hover { color: var(--bambu); }
+  .ftr__grid img { height: 64px; width: auto; }
+  .ftr__line { margin-top: var(--s2); color: var(--texto-2); font-size: 15px; max-width: 280px; }
+  .ftr__copy { margin-top: var(--s3); color: var(--texto-3); }
+  @media (max-width: 900px) { .ftr__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .ftr__grid { grid-template-columns: 1fr; } }
+</style>

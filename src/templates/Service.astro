@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Pending from '../components/Pending.astro';
+import { url, type Lang } from '../i18n/site';
+
+interface Props { lang: Lang; kind: 'sale' | 'hire' }
+const { lang, kind } = Astro.props;
+
+const d = {
+  sale: {
+    es: {
+      title: 'Venta de carpas elásticas y estructuras de bambú',
+      description: 'Compra tu propia estructura de bambú o carpa elástica, fabricada a medida. Pide presupuesto con plazo de fabricación.',
+      eyebrow: 'Venta',
+      h1: 'Venta de estructuras y carpas',
+      lead: 'Si quieres tener tu propia estructura, la hacemos a medida. El precio y el plazo dependen de cada trabajo, así que empezamos siempre con un presupuesto.',
+      photo: 'Estructura instalada de forma permanente',
+      whatTitle: 'Qué puedes comprar',
+      needTitle: 'Qué necesitamos saber',
+      need: ['Qué quieres cubrir y para qué uso', 'Medidas o superficie aproximada', 'Dónde se va a instalar', 'Colores o acabados que te interesan'],
+      pending: 'Catálogo PDF descargable (versión ligera para móvil).',
+      topic: 'la compra de una estructura',
+      ctaTitle: 'Pide un presupuesto de venta',
+      ctaText: 'Te contestamos con la propuesta, el precio y el plazo de fabricación.',
+    },
+    en: {
+      title: 'Stretch tents and bamboo structures for sale',
+      description: 'Buy your own made-to-measure bamboo structure or stretch tent. Request a quote including the manufacturing lead time.',
+      eyebrow: 'Buy',
+      h1: 'Structures and tents for sale',
+      lead: 'If you want a structure of your own, we make it to measure. Price and lead time depend on each job, so we always start with a quote.',
+      photo: 'Structure installed long term',
+      whatTitle: 'What you can buy',
+      needTitle: 'What we need to know',
+      need: ['What you want to cover and how it will be used', 'Approximate size or area', 'Where it will be installed', 'Colours or finishes you are interested in'],
+      pending: 'Downloadable PDF catalogue (light version for mobile).',
+      topic: 'buying a structure',
+      ctaTitle: 'Request a sales quote',
+      ctaText: 'We will reply with a proposal, a price and the manufacturing lead time.',
+    },
+  },
+  hire: {
+    es: {
+      title: 'Alquiler de carpas elásticas y estructuras de bambú',
+      description: 'Alquiler de carpas elásticas y estructuras de bambú para bodas y eventos al aire libre. Cuéntanos fecha y lugar y te enviamos presupuesto.',
+      eyebrow: 'Alquiler',
+      h1: 'Alquiler para eventos',
+      lead: 'Para un evento concreto, como una boda o una celebración al aire libre. Cada montaje es distinto, así que lo que incluye el alquiler te lo detallamos en el presupuesto.',
+      photo: 'Evento al aire libre bajo una carpa',
+      whatTitle: 'Qué puedes alquilar',
+      needTitle: 'Qué necesitamos saber',
+      need: ['Fecha del evento', 'Lugar y tipo de terreno', 'Número aproximado de personas', 'Tipo de evento'],
+      pending: 'Fotos de eventos reales con lugar y fecha.',
+      topic: 'el alquiler para un evento',
+      ctaTitle: 'Consulta disponibilidad',
+      ctaText: 'Dinos la fecha y el lugar y te contestamos con una propuesta.',
+    },
+    en: {
+      title: 'Stretch tent and bamboo structure hire',
+      description: 'Stretch tents and bamboo structures for hire for weddings and outdoor events. Tell us the date and venue and we will send a quote.',
+      eyebrow: 'Hire',
+      h1: 'Hire for events',
+      lead: 'For a single event, such as a wedding or an outdoor celebration. Every set-up is different, so we set out exactly what the hire includes in your quote.',
+      photo: 'Outdoor event under a stretch tent',
+      whatTitle: 'What you can hire',
+      needTitle: 'What we need to know',
+      need: ['Event date', 'Venue and type of ground', 'Approximate number of guests', 'Type of event'],
+      pending: 'Photos of real events with location and date.',
+      topic: 'hiring for an event',
+      ctaTitle: 'Check availability',
+      ctaText: 'Tell us the date and venue and we will reply with a proposal.',
+    },
+  },
+}[kind][lang];
+
+const items = lang === 'es'
+  ? [['bamboo', 'Estructuras de bambú', 'Nuestra línea principal.'], ['tents', 'Carpas elásticas', 'Tejido flexible e impermeable.']]
+  : [['bamboo', 'Bamboo structures', 'Our main line.'], ['tents', 'Stretch tents', 'Flexible, waterproof fabric.']];
+const extras = lang === 'es'
+  ? 'Y como complemento: lycras para sombra y lluvia, linternas, alfombras, mobiliario y escenografía.'
+  : 'Plus, as extras: Lycra shade and rain covers, lanterns, rugs, furniture and set design.';
+---
+<Base lang={lang} page={kind} title={d.title} description={d.description}>
+  <section class="p-hero">
+    <div class="wrap p-hero__grid">
+      <div class="p-hero__text">
+        <p class="mono">{d.eyebrow}</p>
+        <h1>{d.h1}</h1>
+        <p class="lead">{d.lead}</p>
+        <div><a class="btn" href={url('quote', lang)}>{lang === 'es' ? 'Pedir presupuesto' : 'Request a quote'}</a></div>
+      </div>
+      <Photo label={d.photo} ratio="4 / 3" lang={lang} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div>
+        <p class="mono">01</p>
+        <h2 class="h">{d.whatTitle}</h2>
+        <ul class="list">
+          {items.map(([k, t, s]) => (
+            <li><a href={url(k as 'bamboo' | 'tents', lang)}><strong>{t}</strong><span>{s}</span><span aria-hidden="true">→</span></a></li>
+          ))}
+        </ul>
+        <p class="extras">{extras}</p>
+      </div>
+      <div>
+        <p class="mono">02</p>
+        <h2 class="h">{d.needTitle}</h2>
+        <ol class="need">
+          {d.need.map((n) => <li>{n}</li>)}
+        </ol>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top: var(--s4)"><Pending text={d.pending} /></div>
+  </section>
+
+  <CtaBand lang={lang} title={d.ctaTitle} text={d.ctaText} topic={d.topic} />
+</Base>
+
+<style>
+  .p-hero { padding: var(--s5) 0; }
+  .p-hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: end; }
+  .p-hero__text { display: grid; gap: var(--s3); }
+  @media (max-width: 900px) { .p-hero__grid { grid-template-columns: 1fr; gap: var(--s4); } }
+  .h { margin: 8px 0 var(--s3); }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--negro); }
+  .list a { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--s2); padding: 18px 0; border-bottom: 1px solid var(--linea); text-decoration: none; align-items: baseline; }
+  .list a:hover strong { color: var(--bambu); }
+  .list strong { font-weight: 500; font-size: 19px; }
+  .list span { color: var(--texto-2); font-size: 15px; }
+  .extras { margin-top: var(--s3); color: var(--texto-2); font-size: 15px; }
+  .need { margin: 0; padding: 0; list-style: none; counter-reset: n; border-top: 1px solid var(--negro); }
+  .need li { counter-increment: n; padding: 16px 0; border-bottom: 1px solid var(--linea); display: grid; grid-template-columns: 48px 1fr; }
+  .need li::before { content: '0' counter(n); font-family: var(--f-mono); font-size: 12px; color: var(--bambu); padding-top: 4px; }
+</style>

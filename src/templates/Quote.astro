@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, ui, url, type Lang } from '../i18n/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const es = lang === 'es';
+
+const c = es
+  ? {
+      title: 'Pedir presupuesto',
+      description: 'Pide presupuesto para una estructura de bambú o una carpa elástica, en venta o alquiler. Te contestamos con una propuesta.',
+      h1: 'Pedir presupuesto',
+      lead: 'Cuanta más información nos des, más ajustada será la propuesta. Los campos marcados con * son obligatorios.',
+      notReady: 'Formulario en preparación: todavía no envía mensajes. Mientras tanto, escríbenos por WhatsApp o llámanos.',
+      s1: 'Sobre ti', s2: 'Sobre el proyecto',
+      name: 'Nombre', company: 'Empresa (opcional)', email: 'Email', phone: 'Teléfono',
+      product: 'Qué te interesa', productOpts: ['Estructura de bambú', 'Carpa elástica', 'Aún no lo sé', 'Otro'],
+      mode: 'Venta o alquiler', modeOpts: ['Compra', 'Alquiler', 'Aún no lo sé'],
+      type: 'Tipo de evento o proyecto', typePh: 'Boda, festival, terraza de un hotel...',
+      place: 'Ubicación', placePh: 'Ciudad o zona',
+      date: 'Fecha (si la tienes)', people: 'Número aproximado de personas',
+      size: 'Medidas o superficie (si la sabes)', sizePh: 'Por ejemplo, 10 × 15 m o 150 m²',
+      msg: 'Cuéntanos lo que necesites',
+      privacy: 'He leído la', privacyLink: 'política de privacidad',
+      send: 'Enviar solicitud',
+      aside: 'Contacto directo',
+    }
+  : {
+      title: 'Request a quote',
+      description: 'Request a quote for a bamboo structure or stretch tent, to buy or hire. We will reply with a proposal.',
+      h1: 'Request a quote',
+      lead: 'The more you tell us, the more accurate the proposal. Fields marked * are required.',
+      notReady: 'Form in progress: it does not send messages yet. In the meantime, message us on WhatsApp or give us a call.',
+      s1: 'About you', s2: 'About the project',
+      name: 'Name', company: 'Company (optional)', email: 'Email', phone: 'Phone',
+      product: 'What are you interested in', productOpts: ['Bamboo structure', 'Stretch tent', 'Not sure yet', 'Other'],
+      mode: 'Buy or hire', modeOpts: ['Buy', 'Hire', 'Not sure yet'],
+      type: 'Type of event or project', typePh: 'Wedding, festival, hotel terrace...',
+      place: 'Location', placePh: 'Town or area',
+      date: 'Date (if you have one)', people: 'Approximate number of guests',
+      size: 'Size or area (if you know it)', sizePh: 'For example, 10 × 15 m or 150 m²',
+      msg: 'Anything else we should know',
+      privacy: 'I have read the', privacyLink: 'privacy policy',
+      send: 'Send request',
+      aside: 'Contact us directly',
+    };
+---
+<Base lang={lang} page="quote" title={c.title} description={c.description}>
+  <section class="q">
+    <div class="wrap q__grid">
+      <div>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+
+        <form class="form" id="quote-form" novalidate={false}>
+          <fieldset>
+            <legend class="mono">01 · {c.s1}</legend>
+            <div class="row">
+              <label>{c.name} *<input name="name" autocomplete="name" required /></label>
+              <label>{c.company}<input name="company" autocomplete="organization" /></label>
+            </div>
+            <div class="row">
+              <label>{c.email} *<input type="email" name="email" autocomplete="email" required /></label>
+              <label>{c.phone}<input type="tel" name="phone" autocomplete="tel" /></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="mono">02 · {c.s2}</legend>
+            <div class="row">
+              <label>{c.product} *
+                <select name="product" required>
+                  <option value=""></option>
+                  {c.productOpts.map((o) => <option>{o}</option>)}
+                </select>
+              </label>
+              <label>{c.mode} *
+                <select name="mode" required>
+                  <option value=""></option>
+                  {c.modeOpts.map((o) => <option>{o}</option>)}
+                </select>
+              </label>
+            </div>
+            <div class="row">
+              <label>{c.type}<input name="type" placeholder={c.typePh} /></label>
+              <label>{c.place} *<input name="place" placeholder={c.placePh} required /></label>
+            </div>
+            <div class="row">
+              <label>{c.date}<input type="date" name="date" /></label>
+              <label>{c.people}<input type="number" name="people" min="1" step="1" inputmode="numeric" /></label>
+            </div>
+            <label>{c.size}<input name="size" placeholder={c.sizePh} /></label>
+            <label>{c.msg}<textarea name="message" rows="5"></textarea></label>
+          </fieldset>
+
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+          <label class="check"><input type="checkbox" name="privacy" required /> <span>{c.privacy} <a href={url('privacy', lang)}>{c.privacyLink}</a> *</span></label>
+
+          <button class="btn" type="submit">{c.send}</button>
+          <p class="notice" id="quote-notice" role="status" hidden>{c.notReady}</p>
+        </form>
+      </div>
+
+      <aside class="q__aside">
+        <p class="mono">{c.aside}</p>
+        <ul>
+          <li><a href={company.phoneHref}>{company.phone}</a></li>
+          <li><a href={company.whatsapp}>{t.whatsapp}</a></li>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // El envío real se conectará en la Fase 6 (función del alojamiento,
+  // filtro antispam y email). Hasta entonces el formulario no envía nada.
+  const form = document.getElementById('quote-form') as HTMLFormElement | null;
+  const notice = document.getElementById('quote-notice');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    if (notice) notice.hidden = false;
+  });
+</script>
+
+<style>
+  .q { padding: var(--s5) 0; }
+  .q__grid { display: grid; grid-template-columns: 1fr 300px; gap: var(--s5); }
+  .q h1 { margin-bottom: var(--s3); }
+  .form { display: grid; gap: var(--s4); margin-top: var(--s4); max-width: 760px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s3); border-top: 1px solid var(--negro); padding-top: var(--s3); }
+  legend { padding: 0; margin-bottom: var(--s2); float: left; width: 100%; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+  label { display: grid; gap: 6px; font-size: 14px; color: var(--texto-2); }
+  input, select, textarea {
+    font: inherit; font-size: 16px; color: var(--texto);
+    background: #fff; border: 1px solid var(--piedra); border-radius: 0;
+    padding: 12px 14px; width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--bambu); outline-offset: 0; border-color: var(--bambu); }
+  .check { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--texto); }
+  .check input { width: 18px; height: 18px; }
+  .hp { position: absolute; left: -9999px; }
+  .btn { justify-self: start; cursor: pointer; font-family: inherit; }
+  .notice { border: 1px dashed var(--bambu); background: #f3f4ee; padding: 12px 16px; font-size: 15px; }
+  .q__aside { border-top: 1px solid var(--negro); padding-top: var(--s2); align-self: start; position: sticky; top: 110px; }
+  .q__aside ul { list-style: none; margin: 12px 0 0; padding: 0; line-height: 2.1; }
+  .q__aside a { text-decoration: none; border-bottom: 1px solid var(--linea); }
+  @media (max-width: 900px) { .q__grid { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; } .q__aside { position: static; } }
+</style>
