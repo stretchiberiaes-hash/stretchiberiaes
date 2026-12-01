@@ -19,7 +19,7 @@ const { items } = Astro.props;
   dd { margin: 4px 0 0; font-size: 17px; }
   @media (max-width: 720px) {
     .strip { grid-template-columns: 1fr 1fr; }
-    .strip > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .strip > div:nth-child(odd) { border-left: 0 !important; padding-left: 0 !important; }
     .strip > div:nth-child(n + 3) { border-top: 1px solid var(--linea); }
   }
 </style>
