@@ -58,7 +58,7 @@ const isLegal = kind === 'legal' || kind === 'privacy' || kind === 'cookies';
     <div class="wrap stack">
       {kind === 'projects' && (
         <div class="grid-3">
-          {(['plazaCenital', 'pabellon', 'terrazaNoche', 'florDia', 'plazaAtardecer', 'montajeRojas'] as PhotoKey[]).map((k, n) => <Photo label={(es ? 'Proyecto ' : 'Project ') + (n + 1)} ratio="4 / 5" lang={lang} {...ph(k, lang)} />)}
+          {(['plazaCenital', 'bosque', 'pabellon', 'lycraSol', 'terrazaNoche', 'triangulos', 'florDia', 'calleRoja', 'plazaAtardecer', 'lycraSol2', 'montajeRojas', 'calleNoche'] as PhotoKey[]).map((k, n) => <Photo label={(es ? 'Proyecto ' : 'Project ') + (n + 1)} ratio="4 / 5" lang={lang} {...ph(k, lang)} />)}
         </div>
       )}
 

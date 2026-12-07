@@ -68,7 +68,7 @@ const data = {
     es: {
       title: 'Carpas elásticas',
       description: 'Carpas elásticas tipo beduina, de tejido flexible e impermeable, a medida. Venta y alquiler para eventos y espacios exteriores.',
-      eyebrow: 'Stretch tents',
+      eyebrow: 'Tejido elástico',
       h1: 'Carpas elásticas',
       lead: 'También llamadas carpas beduinas o stretch tents. Un tejido flexible e impermeable que se monta en muchas formas distintas, según el terreno y el evento.',
       photo: 'Carpa elástica montada, vista general',
@@ -78,7 +78,7 @@ const data = {
         { label: 'Modalidad', value: 'Venta o alquiler' },
         { label: 'Plazo', value: 'Según presupuesto' },
       ],
-      gallery: ['Carpa con laterales abiertos', 'Varias carpas unidas', 'Carpa de noche'],
+      gallery: ['Lycras en forma de sol', 'Lycras triangulares', 'Lycras en el taller'],
       pending: 'Formas y medidas estándar, colores disponibles, accesorios y fichas técnicas del tejido.',
       topic: 'las carpas elásticas',
       ctaTitle: 'Cuéntanos qué necesitas cubrir',
@@ -97,7 +97,7 @@ const data = {
         { label: 'Options', value: 'Buy or hire' },
         { label: 'Lead time', value: 'Quoted per project' },
       ],
-      gallery: ['Tent with open sides', 'Several tents joined', 'Tent at night'],
+      gallery: ['Lycra in a sunburst', 'Triangular lycra pieces', 'Lycra in the workshop'],
       pending: 'Standard shapes and sizes, available colours, accessories and fabric data sheets.',
       topic: 'stretch tents',
       ctaTitle: 'Tell us what you need to cover',
@@ -106,8 +106,8 @@ const data = {
   },
 }[kind][lang];
 
-const heroKey: PhotoKey | null = kind === 'bamboo' ? 'florDia' : null;
-const galleryKeys: (PhotoKey | null)[] = kind === 'bamboo' ? ['conector', 'pabellon2', 'canas'] : [null, null, null];
+const heroKey: PhotoKey | null = kind === 'bamboo' ? 'florDia' : 'bosque';
+const galleryKeys: (PhotoKey | null)[] = kind === 'bamboo' ? ['conector', 'pabellon2', 'canas'] : ['lycraSol', 'triangulos', 'ondas'];
 
 const labels = lang === 'es'
   ? { how: 'Cómo trabajamos', gallery: 'Galería', buy: 'Comprar', hire: 'Alquilar' }
