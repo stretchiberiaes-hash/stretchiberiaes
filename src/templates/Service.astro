@@ -4,6 +4,7 @@ import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Pending from '../components/Pending.astro';
 import { url, type Lang } from '../i18n/site';
+import { ph } from '../i18n/photos';
 
 interface Props { lang: Lang; kind: 'sale' | 'hire' }
 const { lang, kind } = Astro.props;
@@ -52,7 +53,7 @@ const d = {
       whatTitle: 'Qué puedes alquilar',
       needTitle: 'Qué necesitamos saber',
       need: ['Fecha del evento', 'Lugar y tipo de terreno', 'Número aproximado de personas', 'Tipo de evento'],
-      pending: 'Fotos de eventos reales con lugar y fecha.',
+      pending: 'Lugar y fecha de cada evento de las fotos.',
       topic: 'el alquiler para un evento',
       ctaTitle: 'Consulta disponibilidad',
       ctaText: 'Dinos la fecha y el lugar y te contestamos con una propuesta.',
@@ -67,7 +68,7 @@ const d = {
       whatTitle: 'What you can hire',
       needTitle: 'What we need to know',
       need: ['Event date', 'Venue and type of ground', 'Approximate number of guests', 'Type of event'],
-      pending: 'Photos of real events with location and date.',
+      pending: 'Location and date for each event in the photos.',
       topic: 'hiring for an event',
       ctaTitle: 'Check availability',
       ctaText: 'Tell us the date and venue and we will reply with a proposal.',
@@ -91,7 +92,7 @@ const extras = lang === 'es'
         <p class="lead">{d.lead}</p>
         <div><a class="btn" href={url('quote', lang)}>{lang === 'es' ? 'Pedir presupuesto' : 'Request a quote'}</a></div>
       </div>
-      <Photo label={d.photo} ratio="4 / 3" lang={lang} />
+      <Photo label={d.photo} ratio="4 / 3" lang={lang} {...ph(kind === 'sale' ? 'pabellon2' : 'terrazaNoche', lang)} eager />
     </div>
   </section>
 

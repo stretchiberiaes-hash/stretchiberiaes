@@ -5,6 +5,7 @@ import DataStrip from '../components/DataStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Pending from '../components/Pending.astro';
 import { url, type Lang } from '../i18n/site';
+import { ph, type PhotoKey } from '../i18n/photos';
 
 interface Props { lang: Lang; kind: 'bamboo' | 'tents' }
 const { lang, kind } = Astro.props;
@@ -37,7 +38,7 @@ const data = {
         { label: 'Modalidad', value: 'Venta o alquiler' },
         { label: 'Plazo', value: 'Según presupuesto' },
       ],
-      gallery: ['Uniones de bambú', 'Estructura de noche con iluminación', 'Montaje en un espacio exterior'],
+      gallery: ['Conector con la marca Stretch', 'Pabellón de bambú', 'Cañas de bambú'],
       pending: 'Descripción del sistema de bambú, formas y medidas habituales, tejidos y colores disponibles, y fichas técnicas.',
       topic: 'las estructuras de bambú',
       ctaTitle: 'Cuéntanos dónde la quieres montar',
@@ -56,7 +57,7 @@ const data = {
         { label: 'Options', value: 'Buy or hire' },
         { label: 'Lead time', value: 'Quoted per project' },
       ],
-      gallery: ['Bamboo joints', 'Structure at night with lighting', 'Installed in an outdoor space'],
+      gallery: ['Connector with the Stretch mark', 'Bamboo pavilion', 'Bamboo poles'],
       pending: 'Description of the bamboo system, usual shapes and sizes, fabrics and colours, and technical data sheets.',
       topic: 'bamboo structures',
       ctaTitle: 'Tell us where you want it',
@@ -105,6 +106,9 @@ const data = {
   },
 }[kind][lang];
 
+const heroKey: PhotoKey | null = kind === 'bamboo' ? 'florDia' : null;
+const galleryKeys: (PhotoKey | null)[] = kind === 'bamboo' ? ['conector', 'pabellon2', 'canas'] : [null, null, null];
+
 const labels = lang === 'es'
   ? { how: 'Cómo trabajamos', gallery: 'Galería', buy: 'Comprar', hire: 'Alquilar' }
   : { how: 'How we work', gallery: 'Gallery', buy: 'Buy', hire: 'Hire' };
@@ -122,7 +126,7 @@ const labels = lang === 'es'
           <a class="link-arrow" href={url('hire', lang)}>{labels.hire} →</a>
         </div>
       </div>
-      <Photo label={data.photo} ratio="4 / 3" lang={lang} />
+      <Photo label={data.photo} ratio="4 / 3" lang={lang} {...(heroKey ? ph(heroKey, lang) : {})} eager />
     </div>
     <div class="wrap"><DataStrip items={data.strip} /></div>
   </section>
@@ -142,7 +146,7 @@ const labels = lang === 'es'
     <div class="wrap">
       <div class="sec-head"><span class="mono">02</span><h2>{labels.gallery}</h2></div>
       <div class="grid-3">
-        {data.gallery.map((g) => <Photo label={g} ratio="3 / 4" lang={lang} />)}
+        {data.gallery.map((g, i) => { const k = galleryKeys[i]; return <Photo label={g} ratio="3 / 4" lang={lang} {...(k ? ph(k, lang) : {})} />; })}
       </div>
       <div style="margin-top: var(--s3)"><Pending text={data.pending} /></div>
     </div>

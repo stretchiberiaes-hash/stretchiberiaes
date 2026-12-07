@@ -5,6 +5,7 @@ import DataStrip from '../components/DataStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Pending from '../components/Pending.astro';
 import { url, type Lang } from '../i18n/site';
+import { ph } from '../i18n/photos';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -42,7 +43,7 @@ const copy = {
     hireLink: 'Alquiler',
     projNum: '03', projTitle: 'Proyectos',
     projLink: 'Ver todos los proyectos',
-    projPending: 'Entre 6 y 12 proyectos reales con lugar, fecha, superficie y fotos, con permiso del cliente.',
+    projPending: 'Datos de cada proyecto: lugar, fecha, superficie y permiso del cliente para publicarlo.',
     projPhotos: ['Proyecto 1', 'Proyecto 2', 'Proyecto 3'],
     alsoNum: '04', alsoTitle: 'También trabajamos con',
     also: ['Lycras para sombra y lluvia', 'Linternas', 'Alfombras', 'Mobiliario', 'Escenografía'],
@@ -81,7 +82,7 @@ const copy = {
     hireLink: 'Hire',
     projNum: '03', projTitle: 'Projects',
     projLink: 'See all projects',
-    projPending: '6 to 12 real projects with location, date, area and photos, with client permission.',
+    projPending: 'Details for each project: location, date, area and client permission to publish.',
     projPhotos: ['Project 1', 'Project 2', 'Project 3'],
     alsoNum: '04', alsoTitle: 'We also work with',
     also: ['Lycra shade and rain covers', 'Lanterns', 'Rugs', 'Furniture', 'Set design'],
@@ -103,7 +104,7 @@ const copy = {
             <a class="link-arrow" href={url('bamboo', lang)}>{copy.ctaSecondary} →</a>
           </div>
         </div>
-        <Photo label={copy.heroPhoto} ratio="4 / 5" lang={lang} />
+        <Photo label={copy.heroPhoto} ratio="4 / 5" lang={lang} {...ph('pabellon', lang)} eager />
       </div>
       <div class="hero__strip"><DataStrip items={copy.strip} /></div>
     </div>
@@ -114,7 +115,7 @@ const copy = {
       <div class="sec-head"><span class="mono">{copy.linesNum}</span><h2>{copy.linesTitle}</h2></div>
       <div class="grid-2">
         <article class="line">
-          <Photo label={copy.bambooPhoto} lang={lang} />
+          <Photo label={copy.bambooPhoto} lang={lang} {...ph('florMontaje', lang)} />
           <p class="mono">{copy.bambooTag}</p>
           <h3>{copy.bambooTitle}</h3>
           <p>{copy.bambooText}</p>
@@ -153,7 +154,9 @@ const copy = {
     <div class="wrap">
       <div class="sec-head"><span class="mono">{copy.projNum}</span><h2>{copy.projTitle}</h2></div>
       <div class="grid-3">
-        {copy.projPhotos.map((p) => <Photo label={p} ratio="1 / 1" lang={lang} />)}
+        <Photo label={copy.projPhotos[0]} ratio="1 / 1" lang={lang} {...ph('plazaCenital', lang)} />
+        <Photo label={copy.projPhotos[1]} ratio="1 / 1" lang={lang} {...ph('terrazaNoche', lang)} />
+        <Photo label={copy.projPhotos[2]} ratio="1 / 1" lang={lang} {...ph('montajeRojas', lang)} />
       </div>
       <div class="stack">
         <Pending text={copy.projPending} />

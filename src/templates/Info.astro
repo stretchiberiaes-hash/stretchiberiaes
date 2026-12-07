@@ -5,6 +5,7 @@ import DataStrip from '../components/DataStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Pending from '../components/Pending.astro';
 import { company, ui, type Lang } from '../i18n/site';
+import { ph, type PhotoKey } from '../i18n/photos';
 
 type Kind = 'projects' | 'about' | 'contact' | 'legal' | 'privacy' | 'cookies';
 interface Props { lang: Lang; kind: Kind }
@@ -57,7 +58,7 @@ const isLegal = kind === 'legal' || kind === 'privacy' || kind === 'cookies';
     <div class="wrap stack">
       {kind === 'projects' && (
         <div class="grid-3">
-          {[1, 2, 3, 4, 5, 6].map((n) => <Photo label={(es ? 'Proyecto ' : 'Project ') + n} ratio="4 / 5" lang={lang} />)}
+          {(['plazaCenital', 'pabellon', 'terrazaNoche', 'florDia', 'plazaAtardecer', 'montajeRojas'] as PhotoKey[]).map((k, n) => <Photo label={(es ? 'Proyecto ' : 'Project ') + (n + 1)} ratio="4 / 5" lang={lang} {...ph(k, lang)} />)}
         </div>
       )}
 
@@ -69,8 +70,8 @@ const isLegal = kind === 'legal' || kind === 'privacy' || kind === 'cookies';
             { label: es ? 'Modalidad' : 'Options', value: es ? 'Venta o alquiler' : 'Buy or hire' },
           ]} />
           <div class="grid-2">
-            <Photo label={es ? 'Fábrica en Barcelos' : 'Factory in Barcelos'} lang={lang} />
-            <Photo label={es ? 'Equipo de montaje' : 'Installation team'} lang={lang} />
+            <Photo label={es ? 'Conectores en el taller' : 'Connectors in the workshop'} lang={lang} {...ph('conectoresTaller', lang)} />
+            <Photo label={es ? 'Equipo de montaje' : 'Installation team'} lang={lang} {...ph('montajeRojas', lang)} />
           </div>
         </>
       )}
