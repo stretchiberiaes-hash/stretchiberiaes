@@ -21,7 +21,7 @@ export const projects: Project[] = [
     category: 'bamboo',
     products: ['bamboo', 'lycra'],
     cover: 'plazaCenital',
-    photos: ['plazaCenital', 'florDia', 'florMontaje', 'plazaAerea', 'florPlaza2', 'florTarde', 'plazaAtardecer'],
+    photos: ['plazaCenital', 'florDia', 'plazaMediodia', 'florMontaje', 'plazaAerea', 'florPlaza2', 'florTarde', 'girasol', 'plazaAtardecer'],
     setting: { es: 'Exterior · día y atardecer', en: 'Outdoor · day and dusk' },
     es: {
       title: 'Plaza cubierta con lonas pintadas y velas de colores',

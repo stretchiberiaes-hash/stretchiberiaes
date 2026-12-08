@@ -38,9 +38,8 @@ const c = es ? {
   solLead: 'Cada sistema modular se completa según lo que necesite el espacio.',
   sol: [
     ['Cubiertas textiles elásticas', 'Tejido elástico tensado, en blanco o en color.', 'cubiertas'],
-    ['Cubiertas de PVC stretch', 'Cubierta tensada de PVC stretch sobre la estructura.', 'cubiertas'],
-    ['Ventilación', 'Ventiladores integrados en la estructura de bambú.', 'climatizacion'],
-    ['Refrigeración por agua', 'Sistema de agua integrado para refrescar en exteriores.', 'climatizacion'],
+    ['Cubiertas de lona stretch', 'Una gran lona stretch sobre la estructura modular: sombra amplia para festivales y escenarios.', 'cubiertas'],
+    ['Ventilación y refrigeración', 'Ventiladores y refrigeración por agua integrados en la estructura de bambú.', 'climatizacion'],
   ],
   decoEyebrow: 'Sombra y decoración',
   decoBtn: 'Ver sombra y decoración textil',
@@ -75,9 +74,8 @@ const c = es ? {
   solLead: 'Each modular system is completed to suit the space.',
   sol: [
     ['Elastic fabric covers', 'Tensioned elastic fabric, in white or in colour.', 'cubiertas'],
-    ['Stretch PVC covers', 'Tensioned stretch PVC cover over the structure.', 'cubiertas'],
-    ['Ventilation', 'Fans built into the bamboo structure.', 'climatizacion'],
-    ['Water cooling', 'A built-in water system to cool outdoor spaces.', 'climatizacion'],
+    ['Stretch canvas covers', 'A large stretch canvas over the modular structure: wide shade for festivals and stages.', 'cubiertas'],
+    ['Ventilation and cooling', 'Fans and water cooling built into the bamboo structure.', 'climatizacion'],
   ],
   decoEyebrow: 'Shade and decoration',
   decoBtn: 'See shade and fabric decor',
@@ -91,7 +89,7 @@ const c = es ? {
   ctaTitle: 'Let us take your event further',
   ctaText: 'Tell us which space you want to cover or what event you are planning. We will reply with a proposal and a quote, with no obligation. On WhatsApp, by phone or through the form.',
 };
-const solImg = [{ k: 'cuboNoche', pos: 'center' }, { k: 'modular2', pos: 'center' }, { k: 'ventilacion', pos: 'center 25%' }, { k: 'ventilacion', pos: 'center 100%' }] as const;
+const solImg = [{ k: 'cuboNoche', pos: 'center' }, { k: 'lona2', pos: 'center' }, { k: 'ventilacion', pos: 'center 25%' }] as const;
 const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', 'calle-velas-amarillas-rosas-azules']
   .map((s) => projects.find((p) => p.slug.es === s)!).filter(Boolean);
 ---
@@ -168,7 +166,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
   <!-- 6. Luminarias -->
   <section class="lamp">
     <div class:list={['wrap lamp__grid', !products.decor.hero && 'lamp__grid--solo']}>
-      {products.decor.hero && <a class="lamp__img" href={url('decor', lang)}><Photo {...ph(products.decor.hero, lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" /></a>}
+      <a class="lamp__img" href={url('decor', lang)}><Photo {...ph('luminariaDiseno', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" position="center 40%" /><span class="mono lamp__cap">{es ? 'Imagen de diseño' : 'Design image'}</span></a>
       <div class="lamp__text">
         <p class="mono">04 · {es ? 'Decoración' : 'Decoration'}</p>
         <h2><a href={url('decor', lang)}>{D.h1}</a></h2>
@@ -244,7 +242,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
   @media (max-width: 900px) { .main__grid { grid-template-columns: 1fr; } }
   .sub { margin-top: var(--s2); }
   .sol { background: #f1f0eb; }
-  .sol__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  .sol__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
   .sol__list a { display: grid; gap: 10px; border-top: 1px solid var(--negro); padding-top: var(--s2); text-decoration: none; height: 100%; align-content: start; }
   .sol__list h3 { font-size: 20px; }
   .sol__fig { margin: 0 0 6px; position: relative; background: #fff; }
@@ -261,6 +259,8 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
   .lamp { background: #2a1f1a; color: var(--hueso); padding: var(--s6) 0; }
   .lamp .mono { color: #e0a96d; }
   .lamp__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s5); align-items: center; }
+  .lamp__img { position: relative; display: block; }
+  .lamp__cap { position: absolute; left: 10px; bottom: 8px; font-size: 11px; color: #fff; background: rgba(0,0,0,.45); padding: 2px 6px; }
   .lamp__grid--solo { grid-template-columns: minmax(0, 760px); }
   .lamp__text > p:not(.mono) { color: var(--piedra); font-size: 18px; }
   .btn--light { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }

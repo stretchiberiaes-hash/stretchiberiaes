@@ -16,6 +16,14 @@ import ventilacion from '../assets/fotos/ventilacion-bambu-1.jpg';
 import conectores from '../assets/fotos/conectores-galvanizados.jpg';
 import conectoresTaller from '../assets/fotos/conectores-taller.jpg';
 import canas from '../assets/fotos/canas-bambu.jpg';
+import plazaMediodia from '../assets/fotos/plaza-mediodia.jpg';
+import girasol from '../assets/fotos/girasol-detalle.jpg';
+import lona1 from '../assets/fotos/bambu-lona-stretch-1.jpg';
+import lona2 from '../assets/fotos/bambu-lona-stretch-2.jpg';
+import lona3 from '../assets/fotos/bambu-lona-stretch-3.jpg';
+import canasContenedor from '../assets/fotos/canas-contenedor.jpg';
+import canasContenedor2 from '../assets/fotos/canas-contenedor-2.jpg';
+import luminariaDiseno from '../assets/fotos/luminaria-diseno.jpg';
 import lampFlores from '../assets/fotos/lamparas-flores.jpg';
 import lampSalon from '../assets/fotos/lamparas-rojas-salon.jpg';
 import lampDetalle from '../assets/fotos/lamparas-rojas-detalle.jpg';
@@ -102,6 +110,14 @@ export const photos = {
   lampSalon: { src: lampSalon, es: 'Farolillos rojos colgados bajo una cubierta acristalada en un restaurante', en: 'Red lanterns hanging under a glazed roof in a restaurant' },
   lampDetalle: { src: lampDetalle, es: 'Farolillos rojos y dorados colgados en cadena junto a la barra de un restaurante', en: 'Strings of red and gold lanterns hanging by a restaurant bar' },
   lampVertical: { src: lampVertical, es: 'Hileras de farolillos rojos a lo largo del techo de un restaurante', en: 'Rows of red lanterns along a restaurant ceiling' },
+  plazaMediodia: { src: plazaMediodia, es: 'Pórticos de bambú con conectores Stretch y lona pintada con un girasol, entre velas rojas, naranjas y azules sobre un paseo', en: 'Bamboo frames with Stretch connectors and a canopy painted with a sunflower, among red, orange and blue sails over a promenade' },
+  girasol: { src: girasol, es: 'Detalle de un girasol pintado a mano sobre la lona, visto desde abajo', en: 'Detail of a hand-painted sunflower on the canopy, seen from below' },
+  lona1: { src: lona1, es: 'Estructura modular de bambú con conectores Stretch bajo una cubierta de lona stretch beige', en: 'Modular bamboo structure with Stretch connectors under a beige stretch canvas cover' },
+  lona2: { src: lona2, es: 'Pórtico modular de bambú con conectores y placas base, cubierto con lona stretch en un recinto de festival', en: 'Modular bamboo frame with connectors and base plates, covered with stretch canvas at a festival site' },
+  lona3: { src: lona3, es: 'Estructura de bambú con conectores sosteniendo una lona stretch delante de un escenario', en: 'Bamboo structure with connectors holding up a stretch canvas in front of a stage' },
+  canasContenedor: { src: canasContenedor, es: 'Cañas de bambú de gran diámetro cargadas en un contenedor', en: 'Large-diameter bamboo poles loaded in a container' },
+  canasContenedor2: { src: canasContenedor2, es: 'Contenedor lleno de cañas de bambú', en: 'A container full of bamboo poles' },
+  luminariaDiseno: { src: luminariaDiseno, es: 'Imagen de diseño de luminarias de bambú con pantallas de fibra natural, luz y refrigeración', en: 'Design image of bamboo luminarias with natural-fibre shades, light and cooling' },
   canas: { src: canas, es: 'Cañas de bambú apiladas en un contenedor', en: 'Bamboo poles stacked in a shipping container' },
 };
 

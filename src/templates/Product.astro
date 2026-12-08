@@ -162,6 +162,9 @@ const serviceSchema = {
             <p class="mono">{es ? 'Cubiertas' : 'Covers'}</p>
             <h3>{es ? 'Cubiertas textiles elásticas' : 'Elastic fabric covers'}</h3>
             <p>{es ? 'Tejido elástico tensado sobre la estructura, en blanco o en color.' : 'Elastic fabric tensioned over the structure, in white or in colour.'}</p>
+            <Photo {...ph('lona2', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
+            <h3>{es ? 'Cubiertas de lona stretch' : 'Stretch canvas covers'}</h3>
+            <p>{es ? 'La estructura modular sostiene una gran lona stretch: sombra amplia para festivales, escenarios y zonas de estar.' : 'The modular structure holds a large stretch canvas: wide shade for festivals, stages and lounge areas.'}</p>
             <h3>{es ? 'Cubiertas de PVC stretch' : 'Stretch PVC covers'}</h3>
             <p>{es ? 'Cubierta de PVC stretch tensada sobre la estructura.' : 'Stretch PVC cover tensioned over the structure.'}</p>
           </div>
@@ -172,6 +175,7 @@ const serviceSchema = {
             <p>{es ? 'Ventiladores integrados en la propia estructura de bambú para mover el aire en las zonas de estar.' : 'Fans built into the bamboo structure itself to move air through seating areas.'}</p>
             <h3>{es ? 'Refrigeración por agua' : 'Water cooling'}</h3>
             <p>{es ? 'Sistema de agua integrado en la estructura para refrescar el ambiente en exteriores.' : 'A water system built into the structure to cool the air outdoors.'}</p>
+            <a class="link-arrow" href={url('decor', lang)}>{es ? 'Ver luminarias con refrigeración' : 'See luminarias with cooling'} →</a>
           </div>
         </div>
         <div class="sol__cta"><CtaRow lang={lang} product={d.formValue} topic={d.waTopic} button={es ? 'Consultar una solución' : 'Ask about a solution'} /></div>
@@ -188,6 +192,14 @@ const serviceSchema = {
     </div>
   </section>
 
+  {kind === 'decor' && (
+    <section class="section section--tight">
+      <div class="wrap lum">
+        <div><h2>{es ? 'Luminarias con pantallas' : 'Luminarias with shades'}</h2><p class="lead sub">{es ? 'La misma estructura de bambú, con pantallas de fibra natural alrededor de la luz.' : 'The same bamboo structure, with natural-fibre shades around the light.'}</p></div>
+        <figure><Photo {...ph('luminariaDiseno', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Imagen de diseño, con pantallas de fibra natural' : 'Design image, with natural-fibre shades'}</figcaption></figure>
+      </div>
+    </section>
+  )}
   {P.gallery.length > 0 && (
     <section class="section section--tight">
       <div class="wrap">
@@ -309,4 +321,8 @@ const serviceSchema = {
   .intro__fig { margin: var(--s3) 0 0; display: grid; gap: 8px; }
   .intro__fig figcaption { color: var(--texto-2); font-size: 12px; }
   .mod-cta { margin-top: var(--s3); }
+  .lum { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+  .lum figure { margin: 0; display: grid; gap: 8px; }
+  .lum figcaption { font-size: 12px; color: var(--texto-2); }
+  @media (max-width: 700px) { .lum { grid-template-columns: 1fr; } }
 </style>
