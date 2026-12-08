@@ -171,11 +171,11 @@ const serviceSchema = {
           <div class="sol__group" id="climatizacion">
             <Photo {...ph('ventilacion', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
             <p class="mono">{es ? 'Climatización' : 'Climate'}</p>
-            <h3>{es ? 'Ventilación' : 'Ventilation'}</h3>
-            <p>{es ? 'Ventiladores integrados en la propia estructura de bambú para mover el aire en las zonas de estar.' : 'Fans built into the bamboo structure itself to move air through seating areas.'}</p>
-            <h3>{es ? 'Refrigeración por agua' : 'Water cooling'}</h3>
-            <p>{es ? 'Sistema de agua integrado en la estructura para refrescar el ambiente en exteriores.' : 'A water system built into the structure to cool the air outdoors.'}</p>
-            <a class="link-arrow" href={url('decor', lang)}>{es ? 'Ver luminarias con refrigeración' : 'See luminarias with cooling'} →</a>
+            <h3>{es ? 'Luminarias con sistema de refrigeración' : 'Luminarias with a cooling system'}</h3>
+            <p>{es ? 'Estructuras de bambú con ventilación y refrigeración por agua integradas, y luz para cuando cae el sol. Refrescan las zonas de estar de terrazas y eventos al aire libre.' : 'Bamboo structures with built-in ventilation and water cooling, plus light for after sunset. They cool the seating areas of terraces and outdoor events.'}</p>
+            <Photo {...ph('luminariaDiseno', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
+            <p class="mono cap">{es ? 'Nuevo modelo con pantallas de fibra natural' : 'New model with natural-fibre shades'}</p>
+            <a class="link-arrow" href={url('decor', lang)}>{es ? 'Ver luminarias' : 'See luminarias'} →</a>
           </div>
         </div>
         <div class="sol__cta"><CtaRow lang={lang} product={d.formValue} topic={d.waTopic} button={es ? 'Consultar una solución' : 'Ask about a solution'} /></div>
@@ -321,6 +321,7 @@ const serviceSchema = {
   .intro__fig { margin: var(--s3) 0 0; display: grid; gap: 8px; }
   .intro__fig figcaption { color: var(--texto-2); font-size: 12px; }
   .mod-cta { margin-top: var(--s3); }
+  .sol__group .cap { font-size: 11px; color: var(--texto-2); margin-top: -4px; }
   .lum { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
   .lum figure { margin: 0; display: grid; gap: 8px; }
   .lum figcaption { font-size: 12px; color: var(--texto-2); }
