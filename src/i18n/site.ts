@@ -17,6 +17,16 @@ export const company = {
   whatsappBase: `https://wa.me/${PHONE_E164.replace('+', '')}`,
   // Email confirmado. Cambiar a info@stretchiberia.es si se crea ese buzón.
   email: 'stretch.iberia@gmail.com',
+  // Datos legales (tarjeta de empresa del IRN, enviada por Xana el 8 dic 2026).
+  legalName: 'STRETCH - UNIPESSOAL LDA',
+  nipc: '518328180',
+  address: {
+    street: 'Rua D. Dinis, Lote 442',
+    postalCode: '2865-636',
+    locality: 'Fernão Ferro',
+    municipality: 'Seixal',
+    country: 'Portugal',
+  },
   factory: 'Barcelos, Portugal',
   office: 'Seixal, Portugal',
   sameAs: [

@@ -29,9 +29,10 @@ const t = ui[lang];
         <div><dt class="mono">Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
         <div><dt class="mono">{t.factory}</dt><dd>{company.factory}</dd></div>
         <div><dt class="mono">{t.office}</dt><dd>{company.office}</dd></div>
+        <div><dt class="mono">{es ? 'Domicilio social' : 'Registered office'}</dt><dd class="small">{company.legalName}<br />{company.address.street}<br />{company.address.postalCode} {company.address.locality} ({company.address.municipality}), {company.address.country}<br />NIPC {company.nipc}</dd></div>
       </dl>
     </div>
-    <div class="wrap pend"><Pending text={es ? 'Direcciones completas de fábrica y oficina y horario de atención.' : 'Full factory and office addresses and opening hours.'} /></div>
+    <div class="wrap pend"><Pending text={es ? 'Dirección completa de la fábrica de Barcelos y horario de atención.' : 'Full address of the Barcelos factory and opening hours.'} /></div>
   </section>
   <CtaBand lang={lang} title={es ? 'Cuéntanos tu proyecto' : 'Tell us about your project'} text={es ? 'Te respondemos con una propuesta y un presupuesto, sin compromiso.' : 'We will reply with a proposal and a quote, with no obligation.'} topic={es ? 'un proyecto' : 'a project'} />
 </Base>
@@ -44,6 +45,7 @@ const t = ui[lang];
   .contact { margin: 0; border-top: 1px solid var(--negro); }
   .contact > div { display: grid; grid-template-columns: 140px 1fr; padding: 18px 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
   .contact dd { margin: 0; font-size: 20px; }
+  .contact dd.small { font-size: 16px; line-height: 1.6; }
   .contact a { text-decoration: none; border-bottom: 1px solid var(--negro); }
   .contact a:hover { color: var(--bambu); border-color: var(--bambu); }
   .pend { margin-top: var(--s4); }

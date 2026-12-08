@@ -1,14 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import Pending from '../components/Pending.astro';
 import { url, company, type Lang } from '../i18n/site';
 
 interface Props { lang: Lang; kind: 'legal' | 'privacy' | 'cookies' }
 const { lang, kind } = Astro.props;
 const es = lang === 'es';
-const missing = es
-  ? 'Faltan la razón social, el NIF y el domicilio fiscal de la empresa. Sin estos datos el aviso legal no está completo y la web no debe publicarse.'
-  : 'The company\'s legal name, tax number and registered address are missing. Without them the legal notice is incomplete and the site must not go live.';
+const A = company.address;
+const addr = `${A.street}, ${A.postalCode} ${A.locality} (${A.municipality}), ${A.country}`;
 
 const T = {
   legal: es ? 'Aviso legal' : 'Legal notice',
@@ -24,9 +22,14 @@ const T = {
         {kind === 'legal' && (es ? (
           <>
             <h2>Titular del sitio web</h2>
-            <p>Este sitio web, stretchiberia.es, pertenece a Stretch Organic Structures.</p>
-            <Pending text={missing} />
-            <p>Contacto: {company.email} · {company.phone}.</p>
+            <p>Este sitio web, stretchiberia.es, pertenece a {company.legalName}, que opera con el nombre comercial Stretch Organic Structures.</p>
+            <ul class="data">
+              <li>Razón social: {company.legalName} (sociedad unipersonal)</li>
+              <li>NIPC (número de identificación fiscal, Portugal): {company.nipc}</li>
+              <li>Domicilio: {addr}</li>
+              <li>Email: {company.email}</li>
+              <li>Teléfono: {company.phone}</li>
+            </ul>
             <h2>Objeto</h2>
             <p>El sitio informa sobre las estructuras de bambú, carpas elásticas, lycras, iluminación y decoración que Stretch diseña, fabrica, vende, alquila y monta, y permite solicitar presupuesto.</p>
             <h2>Propiedad intelectual</h2>
@@ -39,9 +42,14 @@ const T = {
         ) : (
           <>
             <h2>Website owner</h2>
-            <p>This website, stretchiberia.es, belongs to Stretch Organic Structures.</p>
-            <Pending text={missing} />
-            <p>Contact: {company.email} · {company.phone}.</p>
+            <p>This website, stretchiberia.es, belongs to {company.legalName}, trading as Stretch Organic Structures.</p>
+            <ul class="data">
+              <li>Company name: {company.legalName} (single-member private limited company)</li>
+              <li>NIPC (Portuguese tax number): {company.nipc}</li>
+              <li>Registered address: {addr}</li>
+              <li>Email: {company.email}</li>
+              <li>Phone: {company.phone}</li>
+            </ul>
             <h2>Purpose</h2>
             <p>The site provides information about the bamboo structures, stretch tents, Lycra, lighting and decor that Stretch designs, manufactures, sells, hires out and installs, and lets visitors request a quote.</p>
             <h2>Intellectual property</h2>
@@ -56,8 +64,7 @@ const T = {
         {kind === 'privacy' && (es ? (
           <>
             <h2>Responsable del tratamiento</h2>
-            <p>Stretch Organic Structures. Contacto: {company.email} · {company.phone}.</p>
-            <Pending text={missing} />
+            <p>{company.legalName} (Stretch Organic Structures), NIPC {company.nipc}, {addr}. Contacto: {company.email} · {company.phone}.</p>
             <h2>Qué datos recogemos</h2>
             <p>Los que nos das al pedir presupuesto o al contactar con nosotros: nombre, empresa, email, teléfono, ubicación y fecha del proyecto, y la descripción de lo que necesitas.</p>
             <h2>Para qué los usamos</h2>
@@ -69,13 +76,12 @@ const T = {
             <h2>Quién más puede tratarlos</h2>
             <p>Los proveedores que usamos para recibir los mensajes (correo electrónico y, si se activa, el servicio de envío del formulario). Si nos escribes por WhatsApp, se aplica también la política de privacidad de WhatsApp.</p>
             <h2>Tus derechos</h2>
-            <p>Puedes pedir el acceso, la rectificación, la supresión, la limitación o la portabilidad de tus datos, u oponerte a su tratamiento, escribiendo a {company.email}. También puedes reclamar ante la autoridad de protección de datos que corresponda.</p>
+            <p>Puedes pedir el acceso, la rectificación, la supresión, la limitación o la portabilidad de tus datos, u oponerte a su tratamiento, escribiendo a {company.email}. También puedes presentar una reclamación ante la Comissão Nacional de Proteção de Dados (CNPD) de Portugal o ante la autoridad de protección de datos de tu país, como la Agencia Española de Protección de Datos (AEPD).</p>
           </>
         ) : (
           <>
             <h2>Data controller</h2>
-            <p>Stretch Organic Structures. Contact: {company.email} · {company.phone}.</p>
-            <Pending text={missing} />
+            <p>{company.legalName} (Stretch Organic Structures), NIPC {company.nipc}, {addr}. Contact: {company.email} · {company.phone}.</p>
             <h2>What data we collect</h2>
             <p>The data you give us when requesting a quote or contacting us: name, company, email, phone, project location and date, and the description of what you need.</p>
             <h2>What we use it for</h2>
@@ -87,7 +93,7 @@ const T = {
             <h2>Who else may process it</h2>
             <p>The providers we use to receive messages (email and, once enabled, the form delivery service). If you message us on WhatsApp, WhatsApp's own privacy policy also applies.</p>
             <h2>Your rights</h2>
-            <p>You can request access to, correction, deletion, restriction or portability of your data, or object to its processing, by writing to {company.email}. You can also complain to the relevant data protection authority.</p>
+            <p>You can request access to, correction, deletion, restriction or portability of your data, or object to its processing, by writing to {company.email}. You can also lodge a complaint with Portugal's Comissão Nacional de Proteção de Dados (CNPD) or with the data protection authority in your own country.</p>
           </>
         ))}
 
@@ -123,5 +129,6 @@ const T = {
   .legal { padding: var(--s3) 0 var(--s5); }
   .txt { max-width: 760px; margin-top: var(--s4); display: grid; gap: var(--s2); }
   .txt h2 { font-size: 22px; margin-top: var(--s3); }
-  .txt p { color: var(--texto-2); }
+  .txt p, .data { color: var(--texto-2); }
+  .data { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 </style>
