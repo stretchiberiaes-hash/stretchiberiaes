@@ -10,28 +10,26 @@ const es = lang === 'es';
 // Solo respuestas documentadas (stretch.pt, catálogo de Stretch o confirmadas por Xana).
 const qa: [string, string][] = es ? [
   ['Vendéis o alquiláis?', 'Las dos cosas. Puedes comprar una estructura fabricada a medida para tenerla en propiedad o alquilarla para un evento concreto.'],
-  ['Qué fabricáis?', 'Estructuras de bambú, carpas elásticas y lycras tensadas para sombra y decoración. También trabajamos con linternas, escenografía textil, mobiliario de palés y alfombras.'],
+  ['Qué hacéis?', 'Nuestra especialidad son los sistemas modulares de bambú, con cubiertas de PVC stretch o textil elástico, ventilación y refrigeración. También hacemos decoración textil tensada con lycra stretch y trabajamos con lámparas e iluminación decorativa, mobiliario de palés y alfombras.'],
   ['Qué tienen de especial vuestras estructuras de bambú?', 'Se unen con un sistema de conectores metálicos que hemos desarrollado y fabricamos nosotros, una novedad a nivel mundial. Permite construir en bambú de forma segura y por módulos, que se combinan y se pueden desmontar y volver a montar.'],
   ['Hacéis estructuras a medida?', 'Sí. Cada estructura parte de las medidas del lugar y del uso que va a tener. Si lo que necesitas no encaja en ninguna de nuestras líneas, lo diseñamos, también en 3D.'],
   ['Cuánto cuesta y cuánto se tarda?', 'Depende de cada trabajo: medidas, materiales, lugar y fechas. Te damos el precio y el plazo en el presupuesto.'],
   ['Qué incluye el alquiler?', 'Cada montaje es distinto, así que lo que incluye el alquiler te lo detallamos en el presupuesto.'],
-  ['Qué medidas tienen las carpas elásticas?', 'En alquiler trabajamos con medidas en múltiplos de 5 metros, en color champán. Si la compras, la fabricamos a la medida que necesites y con el color que elijas de nuestro catálogo de colores.'],
-  ['Las carpas elásticas protegen de la lluvia?', 'Sí. El tejido de las carpas elásticas es impermeable. Las lycras también están pensadas para dar sombra y proteger de la lluvia en exteriores.'],
-  ['Se pueden dejar montadas de forma permanente?', 'Sí. Las carpas, las estructuras y las lycras se pueden usar para un evento o quedarse como instalación definitiva.'],
+    ['La decoración textil protege del sol y de la lluvia?', 'Sí. Las lycras tensadas están pensadas para dar sombra y proteger de la lluvia en exteriores, además de decorar.'],
+  ['Se pueden dejar montadas de forma permanente?', 'Sí. Las estructuras se pueden usar para un evento o quedarse como instalación definitiva. Al ser modulares, también se desmontan y se vuelven a montar en otro lugar.'],
   ['Quién hace el montaje?', 'Nuestro propio equipo.'],
   ['Dónde estáis?', 'La fábrica está en Barcelos y la oficina en Seixal, en la zona de Lisboa (Portugal). Trabajamos en todo Portugal y también fuera del país.'],
   ['Qué necesitáis para preparar un presupuesto?', 'Qué te interesa, si quieres comprar o alquilar, el lugar, la fecha si la hay y una descripción de lo que necesitas. Si tienes fotos o medidas del espacio, mejor.'],
   ['Cómo os contacto?', `Por teléfono o WhatsApp en el ${company.phone}, por email en ${company.email} o con el formulario de presupuesto.`],
 ] : [
   ['Do you sell or hire?', 'Both. You can buy a made-to-measure structure to own, or hire one for a specific event.'],
-  ['What do you make?', 'Bamboo structures, stretch tents and tensioned Lycra for shade and decoration. We also supply lanterns, textile set design, pallet furniture and rugs.'],
+  ['What do you do?', 'Our speciality is modular bamboo systems, with stretch PVC or elastic fabric covers, ventilation and cooling. We also create tensioned stretch Lycra decor and supply decorative lamps and lighting, pallet furniture and rugs.'],
   ['What is special about your bamboo structures?', 'They are joined with a steel connector system that we developed and make ourselves, a world first. It allows safe, modular bamboo construction, with modules that can be combined, taken down and put up again.'],
   ['Do you make bespoke structures?', 'Yes. Every structure starts from the site dimensions and how it will be used. If what you need does not fit any of our lines, we design it, including in 3D.'],
   ['How much does it cost and how long does it take?', 'It depends on each job: size, materials, location and dates. The price and lead time are set out in the quote.'],
   ['What does hire include?', 'Every set-up is different, so we set out what the hire includes in the quote.'],
-  ['What sizes do the stretch tents come in?', 'For hire we work with sizes in multiples of 5 metres, in champagne. If you buy one, we make it to the size you need, in a colour from our colour range.'],
-  ['Do stretch tents keep the rain off?', 'Yes. Stretch tent fabric is waterproof. Our Lycra is also designed to give shade and keep the rain off outdoors.'],
-  ['Can they stay up permanently?', 'Yes. Tents, structures and Lycra can be used for a single event or left as a permanent installation.'],
+    ['Does the fabric decor protect from sun and rain?', 'Yes. Our tensioned Lycra is designed to give shade and keep the rain off outdoors, as well as to decorate.'],
+  ['Can they stay up permanently?', 'Yes. Structures can be used for a single event or left as a permanent installation. Being modular, they can also be taken down and put up again elsewhere.'],
   ['Who installs them?', 'Our own team.'],
   ['Where are you based?', 'Our factory is in Barcelos and our office in Seixal, in the Lisbon area (Portugal). We work across Portugal and abroad.'],
   ['What do you need to prepare a quote?', 'What you are interested in, whether you want to buy or hire, the location, the date if there is one and a description of what you need. Photos or dimensions of the space help.'],
@@ -45,7 +43,7 @@ const schema = {
 };
 ---
 <Base lang={lang} page="faq" title={es ? 'Preguntas frecuentes' : 'Frequently asked questions'}
-  description={es ? 'Respuestas sobre la compra y el alquiler de estructuras de bambú, carpas elásticas y lycras de Stretch: medidas, plazos, montaje y presupuestos.' : 'Answers about buying and hiring Stretch bamboo structures, stretch tents and Lycra: sizes, lead times, installation and quotes.'}
+  description={es ? 'Respuestas sobre los sistemas modulares de bambú, la decoración textil tensada y las lámparas de Stretch: compra, alquiler, plazos, montaje y presupuestos.' : 'Answers about Stretch modular bamboo systems, tensioned fabric decor and lamps: buying, hiring, lead times, installation and quotes.'}
   crumbs={[[es ? 'Preguntas frecuentes' : 'FAQ', url('faq', lang)]]} schema={[schema]}>
   <section class="f-head">
     <div class="wrap">

@@ -32,7 +32,7 @@ const canonical = site + paths[lang];
 const fullTitle = page === 'home' ? title : `${title} | Stretch`;
 const preview = import.meta.env.PUBLIC_PREVIEW !== 'false';
 const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
-const productActive = page === 'bamboo' || page === 'tents' || page === 'lycra' || page === 'decor';
+const decoActive = page === 'decoration' || page === 'lycra' || page === 'decor';
 
 const orgSchema = {
   '@context': 'https://schema.org',
@@ -110,11 +110,12 @@ const allSchema = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
         </a>
         <nav class="hdr__nav" aria-label={t.menu}>
           <ul>
+            <li><a class="nav-main" href={url('bamboo', lang)} aria-current={page === 'bamboo' ? 'page' : undefined}>{t.productNav[0][1]}</a></li>
             <li class="dd">
               <details>
-                <summary class:list={[{ active: productActive }]}>{t.products}</summary>
+                <summary class:list={[{ active: decoActive }]}>{t.decorationLabel}</summary>
                 <ul class="dd__menu">
-                  {t.productNav.map(([key, label]) => (
+                  {t.decorationNav.map(([key, label]) => (
                     <li><a href={url(key, lang)} aria-current={key === page ? 'page' : undefined}>{label}</a></li>
                   ))}
                 </ul>
@@ -134,14 +135,19 @@ const allSchema = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
         <details class="hdr__mob">
           <summary>{t.menu}</summary>
           <div class="hdr__mobpanel">
-            <p class="mono">{t.products}</p>
             <ul>
-              {t.productNav.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
+              <li><a class="strong" href={url('bamboo', lang)}>{t.productNav[0][1]}</a></li>
+            </ul>
+            <p class="mono sep">{t.decorationLabel}</p>
+            <ul>
+              {t.decorationNav.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
             </ul>
             <ul class="sep">
               {t.nav.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
-              <li><a href={url('faq', lang)}>{t.companyLinks[2][1]}</a></li>
-              <li><a href={url('contact', lang)}>{t.contact}</a></li>
+            </ul>
+            <p class="mono sep">{t.more}</p>
+            <ul>
+              {t.moreNav.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
             </ul>
             <ul class="sep">
               <li><a href={company.phoneHref} data-track="phone">{t.call} · {company.phone}</a></li>
@@ -178,7 +184,7 @@ const allSchema = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
             <p class="mono">{t.products}</p>
             <ul>
               {t.productNav.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
-              {t.nav.slice(0, 2).map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
+              {t.moreNav.slice(0, 2).map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
             </ul>
           </div>
           <div>
@@ -251,7 +257,9 @@ const allSchema = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
   .hdr__mob summary::-webkit-details-marker { display: none; }
   .hdr__mobpanel { position: absolute; right: 0; top: calc(100% + 12px); background: var(--hueso); border: 1px solid var(--negro); padding: 16px; width: min(320px, calc(100vw - 32px)); max-height: calc(100vh - 140px); overflow: auto; }
   .hdr__mobpanel ul { list-style: none; margin: 6px 0 0; padding: 0; }
-  .hdr__mobpanel .sep { border-top: 1px solid var(--linea); margin-top: 12px; padding-top: 8px; }
+  .hdr__mobpanel .sep { border-top: 1px solid var(--linea); margin-top: 12px; padding-top: 10px; }
+  .hdr__mobpanel .strong { font-weight: 500; }
+  .nav-main { font-weight: 500; }
   .hdr__mobpanel a:not(.btn) { display: block; padding: 9px 0; text-decoration: none; font-size: 17px; }
   .hdr__mobpanel .btn { margin-top: 8px; width: 100%; justify-content: center; }
   @media (max-width: 1240px) { .hdr__tel { display: none; } }

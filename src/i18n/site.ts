@@ -39,10 +39,11 @@ export const company = {
 // Mapa de páginas: cada clave tiene su URL en cada idioma.
 export const routes = {
   home: { es: '/es/', en: '/en/' },
-  bamboo: { es: '/es/estructuras-bambu/', en: '/en/bamboo-structures/' },
+  bamboo: { es: '/es/sistemas-modulares-bambu/', en: '/en/modular-bamboo-systems/' },
+  decoration: { es: '/es/decoracion/', en: '/en/decoration/' },
   tents: { es: '/es/carpas-elasticas/', en: '/en/stretch-tents/' },
-  lycra: { es: '/es/lonas-lycra/', en: '/en/lycra-shade-sails/' },
-  decor: { es: '/es/iluminacion-decoracion/', en: '/en/lighting-decor/' },
+  lycra: { es: '/es/decoracion/textiles-tensados/', en: '/en/decoration/tensioned-fabric/' },
+  decor: { es: '/es/decoracion/lamparas-iluminacion/', en: '/en/decoration/lighting/' },
   sale: { es: '/es/venta-carpas/', en: '/en/stretch-tents-for-sale/' },
   hire: { es: '/es/alquiler-carpas/', en: '/en/stretch-tent-hire/' },
   projects: { es: '/es/proyectos/', en: '/en/projects/' },
@@ -57,23 +58,36 @@ export const routes = {
 
 export type RouteKey = keyof typeof routes;
 export type ProductKey = 'bamboo' | 'tents' | 'lycra' | 'decor';
-export const productKeys: ProductKey[] = ['bamboo', 'tents', 'lycra', 'decor'];
+// Orden de importancia comercial (definido por Stretch el 8 dic 2026).
+export const productKeys: ProductKey[] = ['bamboo', 'lycra', 'decor', 'tents'];
 
 export const ui = {
   es: {
     products: 'Productos',
+    decorationLabel: 'Decoración',
+    decorationNav: [
+      ['decoration', 'Toda la decoración'],
+      ['lycra', 'Decoración textil tensada'],
+      ['decor', 'Lámparas e iluminación'],
+    ] as [RouteKey, string][],
     productNav: [
-      ['bamboo', 'Estructuras de bambú'],
+      ['bamboo', 'Sistemas modulares de bambú'],
+      ['lycra', 'Decoración textil tensada'],
+      ['decor', 'Lámparas e iluminación'],
       ['tents', 'Carpas elásticas'],
-      ['lycra', 'Lycras y sombra'],
-      ['decor', 'Iluminación y decoración'],
     ] as [RouteKey, string][],
     nav: [
-      ['sale', 'Fabricación y venta'],
-      ['hire', 'Alquiler'],
       ['projects', 'Proyectos'],
       ['about', 'Sobre Stretch'],
+      ['contact', 'Contacto'],
     ] as [RouteKey, string][],
+    moreNav: [
+      ['sale', 'Fabricación y venta'],
+      ['hire', 'Alquiler'],
+      ['tents', 'Carpas elásticas'],
+      ['faq', 'Preguntas frecuentes'],
+    ] as [RouteKey, string][],
+    more: 'Más',
     cta: 'Pedir presupuesto',
     ctaShort: 'Presupuesto',
     call: 'Llamar',
@@ -84,7 +98,7 @@ export const ui = {
     whatsappShort: 'WhatsApp',
     whatsappHello: 'Hola, os escribo desde la web de Stretch.',
     whatsappAbout: 'Me interesa:',
-    footerLine: 'Diseño, fabricación, venta, alquiler y montaje de estructuras de bambú, carpas elásticas y lycras.',
+    footerLine: 'Sistemas modulares de bambú, decoración textil tensada y lámparas. Diseño, fabricación y montaje propios.',
     factory: 'Fábrica',
     office: 'Oficina',
     contact: 'Contacto',
@@ -109,18 +123,30 @@ export const ui = {
   },
   en: {
     products: 'Products',
+    decorationLabel: 'Decoration',
+    decorationNav: [
+      ['decoration', 'All decoration'],
+      ['lycra', 'Tensioned fabric decor'],
+      ['decor', 'Lamps and lighting'],
+    ] as [RouteKey, string][],
     productNav: [
-      ['bamboo', 'Bamboo structures'],
+      ['bamboo', 'Modular bamboo systems'],
+      ['lycra', 'Tensioned fabric decor'],
+      ['decor', 'Lamps and lighting'],
       ['tents', 'Stretch tents'],
-      ['lycra', 'Lycra and shade sails'],
-      ['decor', 'Lighting and decor'],
     ] as [RouteKey, string][],
     nav: [
-      ['sale', 'Manufacturing and sales'],
-      ['hire', 'Hire'],
       ['projects', 'Projects'],
       ['about', 'About'],
+      ['contact', 'Contact'],
     ] as [RouteKey, string][],
+    moreNav: [
+      ['sale', 'Manufacturing and sales'],
+      ['hire', 'Hire'],
+      ['tents', 'Stretch tents'],
+      ['faq', 'FAQ'],
+    ] as [RouteKey, string][],
+    more: 'More',
     cta: 'Request a quote',
     ctaShort: 'Get a quote',
     call: 'Call',
@@ -131,7 +157,7 @@ export const ui = {
     whatsappShort: 'WhatsApp',
     whatsappHello: 'Hello, I am writing from the Stretch website.',
     whatsappAbout: 'I am interested in:',
-    footerLine: 'Design, manufacture, sale, hire and installation of bamboo structures, stretch tents and Lycra.',
+    footerLine: 'Modular bamboo systems, tensioned fabric decor and lamps. Designed, made and installed by us.',
     factory: 'Factory',
     office: 'Office',
     contact: 'Contact',

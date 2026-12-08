@@ -40,7 +40,7 @@ const serviceSchema = {
 };
 ---
 <Base lang={lang} page={kind} title={d.title} description={d.description} waTopic={d.waTopic} product={d.formValue}
-  crumbs={[[d.h1, url(kind, lang)]]} schema={[serviceSchema]}>
+  crumbs={kind === 'lycra' || kind === 'decor' ? [[ui[lang].decorationLabel, url('decoration', lang)], [d.h1, url(kind, lang)]] : [[d.h1, url(kind, lang)]]} schema={[serviceSchema]}>
 
   {P.layout === 'full' ? (
     <section class="ph-full">
@@ -115,6 +115,37 @@ const serviceSchema = {
           <Photo {...ph('conector', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
           <Photo {...ph('cuboMontaje', lang)} ratio="16 / 9" lang={lang} class="wide" sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
+      </div>
+    </section>
+  )}
+
+  {kind === 'bamboo' && (
+    <section class="section sol" id="soluciones">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">{es ? 'Sistema' : 'System'}</span><div><h2>{es ? 'Soluciones del sistema modular' : 'Modular system solutions'}</h2>
+          <p class="lead sub">{es ? 'La estructura de bambú es la base. Sobre ella se añade la cubierta y, cuando hace falta, la ventilación y la refrigeración.' : 'The bamboo structure is the base. The cover is added on top and, where needed, ventilation and cooling.'}</p></div></div>
+        <div class="sol__grid">
+          <div class="sol__group">
+            <p class="mono">{es ? 'Estructura' : 'Structure'}</p>
+            <h3>{es ? 'Estructuras modulares de bambú' : 'Modular bamboo structures'}</h3>
+            <p>{es ? 'Cubos, pórticos en A, trípodes y cubiertas de varios módulos, unidos con los conectores Stretch.' : 'Cubes, A-frames, tripods and multi-module canopies, joined with Stretch connectors.'}</p>
+          </div>
+          <div class="sol__group" id="cubiertas">
+            <p class="mono">{es ? 'Cubiertas' : 'Covers'}</p>
+            <h3>{es ? 'Cubiertas de PVC stretch' : 'Stretch PVC covers'}</h3>
+            <p>{es ? 'Cubierta de PVC stretch tensada sobre la estructura.' : 'Stretch PVC cover tensioned over the structure.'}</p>
+            <h3>{es ? 'Cubiertas textiles elásticas' : 'Elastic fabric covers'}</h3>
+            <p>{es ? 'Tejido elástico tensado sobre la estructura, en blanco o en color.' : 'Elastic fabric tensioned over the structure, in white or in colour.'}</p>
+          </div>
+          <div class="sol__group" id="climatizacion">
+            <p class="mono">{es ? 'Climatización' : 'Climate'}</p>
+            <h3>{es ? 'Ventilación' : 'Ventilation'}</h3>
+            <p>{es ? 'Ventiladores integrados en la propia estructura de bambú para mover el aire en las zonas de estar.' : 'Fans built into the bamboo structure itself to move air through seating areas.'}</p>
+            <h3>{es ? 'Refrigeración por agua' : 'Water cooling'}</h3>
+            <p>{es ? 'Sistema de agua integrado en la estructura para refrescar el ambiente en exteriores.' : 'A water system built into the structure to cool the air outdoors.'}</p>
+          </div>
+        </div>
+        <div class="sol__cta"><a class="btn" href={quoteUrl(lang, d.formValue)}>{es ? 'Consultar una solución' : 'Ask about a solution'}</a></div>
       </div>
     </section>
   )}
@@ -224,6 +255,13 @@ const serviceSchema = {
   .conn__imgs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
   .conn__imgs :global(.wide) { grid-column: span 2; }
   @media (max-width: 900px) { .conn__grid { grid-template-columns: 1fr; } }
+  .sol { background: #f1f0eb; }
+  .sol__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+  .sol__group { border-top: 1px solid var(--negro); padding-top: var(--s2); display: grid; gap: 10px; align-content: start; }
+  .sol__group h3 { font-size: 20px; margin-top: 8px; }
+  .sol__group p:not(.mono) { color: var(--texto-2); font-size: 16px; }
+  .sol__cta { margin-top: var(--s4); }
+  @media (max-width: 900px) { .sol__grid { grid-template-columns: 1fr; } }
   .intro__grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--s5); }
   .intro__body { display: grid; gap: var(--s2); font-size: 19px; color: var(--texto-2); }
   @media (max-width: 900px) { .intro__grid { grid-template-columns: 1fr; gap: var(--s3); } }

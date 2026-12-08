@@ -38,6 +38,10 @@ import cono from '../assets/fotos/cono-bambu.jpg';
 import modular1 from '../assets/fotos/modular-3d-1.jpg';
 import modular2 from '../assets/fotos/modular-3d-2.jpg';
 import modularPlanta from '../assets/fotos/modular-3d-planta.jpg';
+import lampFlores from '../assets/fotos/lamparas-flores.jpg';
+import lampSalon from '../assets/fotos/lamparas-rojas-salon.jpg';
+import lampDetalle from '../assets/fotos/lamparas-rojas-detalle.jpg';
+import lampVertical from '../assets/fotos/lamparas-rojas-vertical.jpg';
 import poster3d from '../assets/fotos/diseno-3d-poster.jpg';
 
 export const photos = {
@@ -67,9 +71,9 @@ export const photos = {
   florPlaza2: { src: florPlaza2, es: 'Lona con una flor pintada sobre una estructura de bambú, vista desde abajo', en: 'Canopy painted with a flower on a bamboo frame, seen from below' },
   poster3d: { src: poster3d, es: 'Diseño en 3D de una cubierta textil en el ordenador', en: '3D design of a fabric canopy on screen' },
   conoMontaje: { src: conoMontaje, es: 'Montaje de una estructura triangular de bambú con un cono de tela, con un operario en una escalera', en: 'Installing a triangular bamboo structure with a fabric cone, with a worker on a ladder' },
-  cuboNoche: { src: cuboNoche, es: 'Cubos de bambú con tela blanca tensada sobre una zona lounge, de noche', en: 'Bamboo cubes with tensioned white fabric over a lounge area at night' },
-  cuboInterior: { src: cuboInterior, es: 'Cubo de bambú con lycra blanca tensada sobre sofás de palés en un pabellón interior', en: 'Bamboo cube with white Lycra tensioned over pallet sofas inside an event hall' },
-  cuboMar: { src: cuboMar, es: 'Cubos de bambú con tela blanca en una zona lounge junto al mar, entre pinos', en: 'Bamboo cubes with white fabric in a seaside lounge area among pine trees' },
+  cuboNoche: { src: cuboNoche, es: 'Cubos de bambú con cubierta blanca tensada sobre una zona lounge, de noche', en: 'Bamboo cubes with tensioned white covers over a lounge area at night' },
+  cuboInterior: { src: cuboInterior, es: 'Cubo de bambú con cubierta blanca tensada sobre sofás de palés en un pabellón interior', en: 'Bamboo cube with a tensioned white cover over pallet sofas inside an event hall' },
+  cuboMar: { src: cuboMar, es: 'Cubos de bambú con cubierta blanca en una zona lounge junto al mar, entre pinos', en: 'Bamboo cubes with white covers in a seaside lounge area among pine trees' },
   cuboMontaje: { src: cuboMontaje, es: 'Montaje de un cubo de bambú con conectores metálicos sobre una tarima en un recinto de festival', en: 'Assembling a bamboo cube with steel connectors on a platform at a festival site' },
   calleColores1: { src: calleColores1, es: 'Calle peatonal cubierta con velas amarillas, rosas y azules, vista desde arriba', en: 'Pedestrian street covered with yellow, pink and blue sails, seen from above' },
   calleColores2: { src: calleColores2, es: 'Velas amarillas, rosas y azules tendidas a lo largo de una calle comercial', en: 'Yellow, pink and blue sails strung along a shopping street' },
@@ -78,6 +82,10 @@ export const photos = {
   modular1: { src: modular1, es: 'Modelo en 3D de varias estructuras modulares de bambú: cubos, pórticos, tipis y cubiertas', en: '3D model of several modular bamboo structures: cubes, frames, tipis and canopies' },
   modular2: { src: modular2, es: 'Modelo en 3D de estructuras modulares de bambú vistas desde arriba en perspectiva', en: '3D model of modular bamboo structures seen from above in perspective' },
   modularPlanta: { src: modularPlanta, es: 'Planta en 3D de estructuras modulares de bambú', en: '3D plan view of modular bamboo structures' },
+  lampFlores: { src: lampFlores, es: 'Farolillos de tela con estampado de flores y flecos colgados del techo de un restaurante', en: 'Fabric lanterns with a floral print and fringes hanging from a restaurant ceiling' },
+  lampSalon: { src: lampSalon, es: 'Farolillos rojos colgados bajo una cubierta acristalada en un restaurante', en: 'Red lanterns hanging under a glazed roof in a restaurant' },
+  lampDetalle: { src: lampDetalle, es: 'Farolillos rojos y dorados colgados en cadena junto a la barra de un restaurante', en: 'Strings of red and gold lanterns hanging by a restaurant bar' },
+  lampVertical: { src: lampVertical, es: 'Hileras de farolillos rojos a lo largo del techo de un restaurante', en: 'Rows of red lanterns along a restaurant ceiling' },
   canas: { src: canas, es: 'Cañas de bambú apiladas en un contenedor', en: 'Bamboo poles stacked in a shipping container' },
 };
 

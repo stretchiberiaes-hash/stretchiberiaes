@@ -3,288 +3,274 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import DataStrip from '../components/DataStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
-import InlineCta from '../components/InlineCta.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { url, quoteUrl, waLink, ui, type Lang } from '../i18n/site';
 import { ph } from '../i18n/photos';
 import { projects } from '../i18n/projects';
+import { products } from '../i18n/products';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const es = lang === 'es';
+const B = products.bamboo[lang], L = products.lycra[lang], D = products.decor[lang];
 
 const c = es ? {
-  title: 'Stretch | Estructuras de bambú, carpas elásticas y lycras para eventos',
-  description: 'Stretch diseña, fabrica y monta estructuras de bambú, carpas elásticas (stretch tents) y lycras tensadas para eventos, hostelería y espacios exteriores. Fábrica en Barcelos. Venta y alquiler.',
+  title: 'Stretch | Sistemas modulares de bambú, decoración textil y lámparas',
+  description: 'Stretch diseña, fabrica y monta sistemas modulares de bambú con conectores propios, una novedad a nivel mundial, además de decoración textil tensada y lámparas para eventos, hostelería y espacios exteriores.',
   eyebrow: 'Stretch · Organic Structures',
-  h1: 'Diseñamos, fabricamos y montamos estructuras de bambú y carpas elásticas.',
-  lead: 'Para eventos, hostelería y espacios exteriores. Con fábrica propia en Barcelos (Portugal) y un sistema de conectores para bambú desarrollado por nosotros, una novedad a nivel mundial. En venta o en alquiler.',
+  h1: 'Sistemas modulares de bambú, diseñados y fabricados por nosotros.',
+  lead: 'Estructuras de bambú que se montan por módulos con nuestros propios conectores metálicos, una novedad a nivel mundial. Para hostelería, eventos y espacios exteriores, en venta o en alquiler.',
+  heroBtn2: 'Ver los sistemas modulares',
+  introTitle: 'Qué es Stretch',
+  intro: 'Stretch es una empresa especializada en estructuras de bambú. Las diseñamos, las fabricamos en nuestra fábrica de Barcelos (Portugal) y las montamos con nuestro equipo. Completamos los espacios con decoración textil tensada y lámparas.',
   strip: [
-    { label: 'Fabricación', value: 'Propia, en Barcelos' },
+    { label: 'Especialidad', value: 'Sistemas modulares de bambú' },
     { label: 'Conectores', value: 'Sistema propio' },
+    { label: 'Fabricación', value: 'Barcelos, Portugal' },
     { label: 'Modalidad', value: 'Venta o alquiler' },
-    { label: 'Montaje', value: 'Equipo propio' },
   ],
-  linesTitle: 'Qué hacemos',
-  linesLead: 'Cuatro líneas que se pueden usar solas o juntas en el mismo espacio.',
-  lines: {
-    bamboo: ['Estructuras de bambú', 'Pabellones, cubiertas y zonas de sombra de bambú y tejido, unidas con nuestros conectores propios. Nuestro producto principal.'],
-    tents: ['Carpas elásticas', 'Tejido flexible e impermeable que se adapta al terreno. Para un evento o para quedarse.'],
-    lycra: ['Lycras y velas de sombra', 'Sombra y color para calles, terrazas y recintos de eventos.'],
-    decor: ['Iluminación y decoración', 'Linternas, escenografía textil, mobiliario de palés y alfombras.'],
-  },
-  more: 'Ver',
-  icta: 'Si no tienes claro qué solución encaja en tu espacio, cuéntanoslo y te proponemos una.',
-  ictaBtn: 'Cuéntanos tu proyecto',
-  makeEyebrow: 'Fabricación y montaje',
-  makeTitle: 'Lo hacemos nosotros, de principio a fin',
-  make: [
-    ['Diseño', 'Partimos de las medidas del lugar y del uso. Cuando hace falta, diseñamos la estructura en 3D antes de fabricarla.'],
-    ['Fabricación', 'En nuestra fábrica de Barcelos fabricamos las carpas, las estructuras y los conectores metálicos de nuestro sistema modular de bambú, una novedad a nivel mundial.'],
-    ['Montaje', 'Nuestro equipo monta la instalación en el lugar, sea una terraza, una calle o un recinto de festival.'],
+  mainEyebrow: 'Producto principal',
+  mainPoints: ['Conectores metálicos de fabricación propia, una novedad a nivel mundial', 'Módulos que se combinan: cubos, pórticos, trípodes y cubiertas', 'Diseño a medida, también en 3D', 'Montaje por nuestro equipo'],
+  mainBtn: 'Conocer los sistemas modulares',
+  solTitle: 'Cubiertas, ventilación y refrigeración',
+  solLead: 'Cada sistema modular se completa según lo que necesite el espacio.',
+  sol: [
+    ['Cubiertas de PVC stretch', 'Cubierta tensada de PVC stretch sobre la estructura.', 'cubiertas'],
+    ['Cubiertas textiles elásticas', 'Tejido elástico tensado, en blanco o en color.', 'cubiertas'],
+    ['Ventilación', 'Ventiladores integrados en la estructura de bambú.', 'climatizacion'],
+    ['Refrigeración por agua', 'Sistema de agua integrado para refrescar en exteriores.', 'climatizacion'],
   ],
-  makeLink: 'Conoce Stretch',
-  modesTitle: 'Comprar o alquilar',
-  saleTitle: 'Comprar',
-  saleText: 'Para hostelería, espacios de eventos, ayuntamientos o empresas de alquiler que quieren su propia estructura. Se fabrica a medida, con el plazo indicado en el presupuesto.',
-  saleBtn: 'Fabricación y venta',
-  hireTitle: 'Alquilar',
-  hireText: 'Para una boda, un festival o un evento de empresa. Dinos la fecha y el lugar y te proponemos la estructura y lo que incluye.',
-  hireBtn: 'Alquiler',
+  decoEyebrow: 'Decoración',
+  decoBtn: 'Ver decoración textil tensada',
+  lampBtn: 'Ver lámparas e iluminación',
   projTitle: 'Proyectos',
-  projLead: 'Algunos montajes reales. Cada ficha reúne todas las fotos de una misma instalación.',
+  projLead: 'Montajes reales de Stretch. Cada ficha reúne las fotos de una misma instalación.',
   projLink: 'Ver todos los proyectos',
-  projIcta: 'Si has visto algo parecido a lo que buscas, te preparamos una propuesta.',
-  projIctaBtn: 'Quiero algo parecido',
-  whoTitle: 'Para quién es',
-  who: [
-    ['Agencias y productoras de eventos', 'Estructuras que se adaptan al concepto y al espacio de cada evento, con montaje propio.'],
-    ['Festivales', 'Zonas de sombra, escenarios, barras y áreas de descanso entre árboles o en recintos abiertos.'],
-    ['Empresas', 'Recepciones, presentaciones y eventos de equipo al aire libre o en interiores.'],
-    ['Hoteles y hostelería', 'Terrazas cubiertas para una temporada o de forma permanente.'],
-    ['Espacios para celebraciones', 'Fincas y espacios de bodas que quieren una zona cubierta propia o alquilada.'],
-    ['Arquitectos y diseñadores', 'Estructuras de bambú y textiles a medida a partir de vuestro proyecto.'],
-  ],
-  ctaTitle: 'Cuéntanos tu proyecto',
-  ctaText: 'Dinos qué espacio quieres cubrir o qué evento preparas. Te respondemos con una propuesta y un presupuesto, sin compromiso.',
+  coTitle: 'La empresa',
+  coText: 'Diseñamos cada estructura a partir del lugar y del uso. En Barcelos fabricamos las estructuras y los conectores, y nuestro equipo lo monta, sea una terraza, una calle, un pabellón o un recinto de festival.',
+  coLink: 'Sobre Stretch',
+  ctaTitle: 'Solicita tu presupuesto',
+  ctaText: 'Cuéntanos qué espacio quieres cubrir o qué evento preparas. Te respondemos con una propuesta y un presupuesto, sin compromiso.',
 } : {
-  title: 'Stretch | Bamboo structures, stretch tents and Lycra for events',
-  description: 'Stretch designs, builds and installs bamboo structures, stretch tents and tensioned Lycra for events, hospitality and outdoor spaces. Factory in Barcelos, Portugal. For sale or hire.',
+  title: 'Stretch | Modular bamboo systems, fabric decor and lamps',
+  description: 'Stretch designs, builds and installs modular bamboo systems with its own connectors, a world first, plus tensioned fabric decor and lamps for events, hospitality and outdoor spaces.',
   eyebrow: 'Stretch · Organic Structures',
-  h1: 'We design, build and install bamboo structures and stretch tents.',
-  lead: 'For events, hospitality and outdoor spaces. Made in our own factory in Barcelos, Portugal, with a bamboo connector system we developed ourselves, a world first. For sale or hire.',
+  h1: 'Modular bamboo systems, designed and built by us.',
+  lead: 'Bamboo structures assembled in modules with our own steel connectors, a world first. For hospitality, events and outdoor spaces, for sale or hire.',
+  heroBtn2: 'See the modular systems',
+  introTitle: 'What Stretch is',
+  intro: 'Stretch is a company specialising in bamboo structures. We design them, build them at our factory in Barcelos, Portugal, and install them with our own team. We complete spaces with tensioned fabric decor and lamps.',
   strip: [
-    { label: 'Manufacturing', value: 'In-house, Barcelos' },
+    { label: 'Specialism', value: 'Modular bamboo systems' },
     { label: 'Connectors', value: 'Our own system' },
+    { label: 'Manufacturing', value: 'Barcelos, Portugal' },
     { label: 'Options', value: 'Buy or hire' },
-    { label: 'Installation', value: 'Our own team' },
   ],
-  linesTitle: 'What we make',
-  linesLead: 'Four lines that work on their own or together in the same space.',
-  lines: {
-    bamboo: ['Bamboo structures', 'Bamboo and fabric pavilions, canopies and shade structures, joined with our own connectors. Our main product.'],
-    tents: ['Stretch tents', 'Flexible, waterproof fabric that adapts to the site. For one event or to stay.'],
-    lycra: ['Lycra and shade sails', 'Shade and colour for streets, terraces and event sites.'],
-    decor: ['Lighting and decor', 'Lanterns, textile set design, pallet furniture and rugs.'],
-  },
-  more: 'View',
-  icta: 'Not sure which solution suits your space? Tell us about it and we will suggest one.',
-  ictaBtn: 'Tell us about your project',
-  makeEyebrow: 'Manufacturing and installation',
-  makeTitle: 'We do it ourselves, start to finish',
-  make: [
-    ['Design', 'We start from the site dimensions and how it will be used. Where needed, we design the structure in 3D before building it.'],
-    ['Manufacturing', 'At our factory in Barcelos we make the tents, the structures and the steel connectors of our modular bamboo system, a world first.'],
-    ['Installation', 'Our own team installs on site, whether it is a terrace, a street or a festival ground.'],
+  mainEyebrow: 'Main product',
+  mainPoints: ['Steel connectors made in-house, a world first', 'Modules that combine: cubes, frames, tripods and canopies', 'Bespoke design, including in 3D', 'Installation by our own team'],
+  mainBtn: 'Explore the modular systems',
+  solTitle: 'Covers, ventilation and cooling',
+  solLead: 'Each modular system is completed to suit the space.',
+  sol: [
+    ['Stretch PVC covers', 'Tensioned stretch PVC cover over the structure.', 'cubiertas'],
+    ['Elastic fabric covers', 'Tensioned elastic fabric, in white or in colour.', 'cubiertas'],
+    ['Ventilation', 'Fans built into the bamboo structure.', 'climatizacion'],
+    ['Water cooling', 'A built-in water system to cool outdoor spaces.', 'climatizacion'],
   ],
-  makeLink: 'About Stretch',
-  modesTitle: 'Buy or hire',
-  saleTitle: 'Buy',
-  saleText: 'For hospitality, event venues, councils or hire companies that want their own structure. Made to measure, with the lead time set out in the quote.',
-  saleBtn: 'Manufacturing and sales',
-  hireTitle: 'Hire',
-  hireText: 'For a wedding, a festival or a corporate event. Tell us the date and venue and we will propose the structure and what is included.',
-  hireBtn: 'Hire',
+  decoEyebrow: 'Decoration',
+  decoBtn: 'See tensioned fabric decor',
+  lampBtn: 'See lamps and lighting',
   projTitle: 'Projects',
-  projLead: 'A selection of real installations. Each page brings together all the photos of one installation.',
+  projLead: 'Real Stretch installations. Each page brings together the photos of one installation.',
   projLink: 'See all projects',
-  projIcta: 'Seen something close to what you have in mind? We will put a proposal together.',
-  projIctaBtn: 'I want something similar',
-  whoTitle: 'Who it is for',
-  who: [
-    ['Event agencies and producers', 'Structures that fit the concept and the space of each event, installed by our own team.'],
-    ['Festivals', 'Shade, stages, bars and chill-out areas among trees or on open ground.'],
-    ['Companies', 'Receptions, launches and team events, outdoors or indoors.'],
-    ['Hotels and hospitality', 'Covered terraces for a season or for good.'],
-    ['Wedding and event venues', 'Venues that want a covered area of their own, or one for hire.'],
-    ['Architects and designers', 'Bespoke bamboo and textile structures built from your design.'],
-  ],
-  ctaTitle: 'Tell us about your project',
+  coTitle: 'The company',
+  coText: 'We design every structure from its site and use. In Barcelos we make the structures and connectors, and our own team installs them, whether on a terrace, a street, an event hall or a festival ground.',
+  coLink: 'About Stretch',
+  ctaTitle: 'Request your quote',
   ctaText: 'Tell us which space you want to cover or what event you are planning. We will reply with a proposal and a quote, with no obligation.',
 };
-
-const lineOrder = ['bamboo', 'tents', 'lycra', 'decor'] as const;
-const lineImg = { bamboo: 'cono', tents: 'bosque', lycra: 'lycraSol', decor: 'terrazaNoche' } as const;
-const featured = projects.filter((p) => ['cubos-bambu-zona-lounge', 'carpa-elastica-bosque', 'calle-velas-amarillas-rosas-azules'].includes(p.slug.es));
+const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', 'calle-velas-amarillas-rosas-azules']
+  .map((s) => projects.find((p) => p.slug.es === s)!).filter(Boolean);
 ---
-<Base lang={lang} page="home" title={c.title} description={c.description} waTopic={es ? 'un proyecto' : 'a project'}>
+<Base lang={lang} page="home" title={c.title} description={c.description} waTopic={B.waTopic} product={B.formValue}>
+  <!-- 1. Imagen principal -->
   <section class="hero">
-    <div class="hero__img">
-      <Photo {...ph('florDia', lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" />
-    </div>
+    <div class="hero__img"><Photo {...ph('cuboMontaje', lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" position="center 35%" /></div>
     <div class="wrap hero__panelwrap">
       <div class="hero__panel">
         <p class="mono">{c.eyebrow}</p>
         <h1>{c.h1}</h1>
         <p class="lead">{c.lead}</p>
-        <div class="hero__actions">
-          <a class="btn" href={quoteUrl(lang)}>{t.cta}</a>
-          <a class="btn btn--ghost" href={waLink(lang, es ? 'un proyecto' : 'a project')} target="_blank" rel="noopener">{t.whatsapp}</a>
-        </div>
-      </div>
-    </div>
-    <div class="wrap"><DataStrip items={c.strip} /></div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="sec-head"><span class="mono">01</span><div><h2>{c.linesTitle}</h2><p class="lead sub">{c.linesLead}</p></div></div>
-      <div class="lines">
-        {lineOrder.map((k, i) => (
-          <a class:list={['line', `line--${k}`]} href={url(k, lang)}>
-            <Photo {...ph(lineImg[k], lang)} ratio={i === 0 ? '4 / 5' : '4 / 3'} lang={lang} sizes={i === 0 ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 100vw, 25vw'} />
-            <div class="line__txt">
-              <h3>{c.lines[k][0]}</h3>
-              <p>{c.lines[k][1]}</p>
-              <span class="link-arrow">{c.more} →</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <InlineCta lang={lang} text={c.icta} button={c.ictaBtn} topic={es ? 'un proyecto' : 'a project'} />
-
-  <section class="make">
-    <div class="wrap make__grid">
-      <div class="make__text">
-        <p class="mono">{c.makeEyebrow}</p>
-        <h2>{c.makeTitle}</h2>
-        <ol>
-          {c.make.map(([h, p], i) => <li><span class="mono">0{i + 1}</span><div><h3>{h}</h3><p>{p}</p></div></li>)}
-        </ol>
-        <a class="link-arrow light" href={url('about', lang)}>{c.makeLink} →</a>
-      </div>
-      <div class="make__imgs">
-        <Photo {...ph('conectoresTaller', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
-        <Photo {...ph('conector', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
-        <Photo {...ph('cuboMontaje', lang)} ratio="16 / 9" lang={lang} class="wide" sizes="(max-width: 900px) 100vw, 50vw" />
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="sec-head"><span class="mono">02</span><h2>{c.modesTitle}</h2></div>
-      <div class="grid-2 modes">
-        <div>
-          <h3>{c.saleTitle}</h3>
-          <p>{c.saleText}</p>
-          <div class="modes__btns">
-            <a class="btn" href={quoteUrl(lang, undefined, es ? 'Compra' : 'Buy')}>{es ? 'Pedir presupuesto de compra' : 'Request a purchase quote'}</a>
-            <a class="link-arrow" href={url('sale', lang)}>{c.saleBtn} →</a>
-          </div>
-        </div>
-        <div>
-          <h3>{c.hireTitle}</h3>
-          <p>{c.hireText}</p>
-          <div class="modes__btns">
-            <a class="btn" href={quoteUrl(lang, undefined, es ? 'Alquiler' : 'Hire')}>{es ? 'Consultar disponibilidad' : 'Check availability'}</a>
-            <a class="link-arrow" href={url('hire', lang)}>{c.hireBtn} →</a>
-          </div>
+        <div class="actions">
+          <a class="btn" href={quoteUrl(lang, B.formValue)}>{t.cta}</a>
+          <a class="btn btn--ghost" href={url('bamboo', lang)}>{c.heroBtn2}</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="sec-head"><span class="mono">03</span><div><h2>{c.projTitle}</h2><p class="lead sub">{c.projLead}</p></div></div>
-      <div class="grid-3">
-        {featured.map((p) => <ProjectCard p={p} lang={lang} />)}
+  <!-- 2. Presentación -->
+  <section class="intro">
+    <div class="wrap intro__grid">
+      <h2>{c.introTitle}</h2>
+      <div>
+        <p class="intro__text">{c.intro}</p>
+        <DataStrip items={c.strip} />
       </div>
-      <p class="more"><a class="link-arrow" href={url('projects', lang)}>{c.projLink} →</a></p>
     </div>
   </section>
 
-  <InlineCta lang={lang} text={c.projIcta} button={c.projIctaBtn} topic={es ? 'un proyecto parecido a los de la web' : 'a project like the ones on the website'} />
+  <!-- 3. Módulo principal: sistemas modulares de bambú -->
+  <section class="main">
+    <div class="wrap main__grid">
+      <div class="main__imgs">
+        <Photo {...ph('cono', lang)} ratio="3 / 4" lang={lang} class="tall" sizes="(max-width: 900px) 100vw, 30vw" />
+        <Photo {...ph('cuboNoche', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" />
+        <Photo {...ph('cuboInterior', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" position="center 30%" />
+      </div>
+      <div class="main__text">
+        <p class="mono">01 · {c.mainEyebrow}</p>
+        <h2><a href={url('bamboo', lang)}>{B.h1}</a></h2>
+        <p class="main__lead">{B.lead}</p>
+        <ul>{c.mainPoints.map((m) => <li>{m}</li>)}</ul>
+        <div class="actions">
+          <a class="btn" href={url('bamboo', lang)}>{c.mainBtn}</a>
+          <a class="link-arrow" href={quoteUrl(lang, B.formValue)}>{t.cta} →</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <section class="section">
+  <!-- 4. Cubiertas, ventilación y refrigeración -->
+  <section class="section sol">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">04</span><h2>{c.whoTitle}</h2></div>
-      <ul class="who">
-        {c.who.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}
+      <div class="sec-head"><span class="mono">02</span><div><h2>{c.solTitle}</h2><p class="lead sub">{c.solLead}</p></div></div>
+      <ul class="sol__list">
+        {c.sol.map(([h, p, a]) => <li><a href={`${url('bamboo', lang)}#${a}`}><h3>{h}</h3><p>{p}</p><span class="link-arrow">{es ? 'Ver' : 'View'} →</span></a></li>)}
       </ul>
     </div>
   </section>
 
-  <CtaBand lang={lang} title={c.ctaTitle} text={c.ctaText} topic={es ? 'un proyecto' : 'a project'} />
+  <!-- 5. Decoración textil tensada -->
+  <section class="deco">
+    <div class="wrap deco__grid">
+      <div class="deco__text">
+        <p class="mono">03 · {c.decoEyebrow}</p>
+        <h2><a href={url('lycra', lang)}>{L.h1}</a></h2>
+        <p>{L.lead}</p>
+        <div class="actions">
+          <a class="btn" href={url('lycra', lang)}>{c.decoBtn}</a>
+          <a class="link-arrow" href={quoteUrl(lang, L.formValue)}>{t.cta} →</a>
+        </div>
+      </div>
+      <a class="deco__img" href={url('lycra', lang)}><Photo {...ph('calleColoresCenital', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 58vw" /></a>
+    </div>
+  </section>
+
+  <!-- 6. Lámparas e iluminación -->
+  <section class="lamp">
+    <div class="wrap lamp__grid">
+      <a class="lamp__img" href={url('decor', lang)}><Photo {...ph('lampSalon', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" /></a>
+      <div class="lamp__text">
+        <p class="mono">04 · {c.decoEyebrow}</p>
+        <h2><a href={url('decor', lang)}>{D.h1}</a></h2>
+        <p>{D.lead}</p>
+        <div class="actions">
+          <a class="btn btn--light" href={url('decor', lang)}>{c.lampBtn}</a>
+          <a class="link-arrow light" href={quoteUrl(lang, D.formValue)}>{t.cta} →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Proyectos -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">05</span><div><h2>{c.projTitle}</h2><p class="lead sub">{c.projLead}</p></div></div>
+      <div class="grid-3">{featured.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+      <p class="more"><a class="link-arrow" href={url('projects', lang)}>{c.projLink} →</a></p>
+    </div>
+  </section>
+
+  <!-- 8. La empresa -->
+  <section class="section co">
+    <div class="wrap co__grid">
+      <div class="co__text">
+        <p class="mono">06</p>
+        <h2>{c.coTitle}</h2>
+        <p>{c.coText}</p>
+        <a class="link-arrow" href={url('about', lang)}>{c.coLink} →</a>
+      </div>
+      <div class="co__imgs">
+        <Photo {...ph('conectoresTaller', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" />
+        <Photo {...ph('conector', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" />
+        <Photo {...ph('conoMontaje', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Presupuesto -->
+  <CtaBand lang={lang} title={c.ctaTitle} text={c.ctaText} topic={B.waTopic} />
 </Base>
 
 <style>
-  .hero { padding-bottom: var(--s5); }
-  .hero__img { width: 100%; max-height: 78vh; overflow: hidden; }
-  .hero__img :global(.photo) { aspect-ratio: auto !important; height: min(78vh, 56.25vw); }
-  .hero__panelwrap { position: relative; margin-top: -180px; }
-  .hero__panel { background: var(--hueso); max-width: 760px; padding: var(--s4) var(--s4) var(--s4) 0; display: grid; gap: var(--s3); position: relative; }
+  .hero__img :global(.photo) { aspect-ratio: auto !important; height: min(82vh, 56.25vw); }
+  .hero__panelwrap { position: relative; margin-top: -200px; }
+  .hero__panel { background: var(--hueso); max-width: 800px; padding: var(--s4) var(--s4) var(--s3) 0; display: grid; gap: var(--s3); position: relative; }
   .hero__panel::before { content: ''; position: absolute; top: 0; bottom: 0; right: 100%; width: var(--gutter); background: var(--hueso); }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s1); }
-  .hero :global(.strip) { margin-top: var(--s3); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px var(--s3); }
   @media (max-width: 900px) {
-    .hero__img :global(.photo) { height: 56vw; }
+    .hero__img :global(.photo) { height: 62vw; }
     .hero__panelwrap { margin-top: 0; }
     .hero__panel { padding: var(--s4) 0 var(--s2); }
     .hero__panel::before { display: none; }
   }
+  .intro { padding: var(--s4) 0 var(--s5); }
+  .intro__grid { display: grid; grid-template-columns: 1fr 2fr; gap: var(--s5); border-top: 1px solid var(--negro); padding-top: var(--s4); }
+  .intro__text { font-size: 21px; line-height: 1.5; margin-bottom: var(--s4); }
+  @media (max-width: 900px) { .intro__grid { grid-template-columns: 1fr; gap: var(--s3); } }
+  .main { background: var(--negro); color: var(--hueso); padding: var(--s6) 0; }
+  .main .mono { color: #a6b37f; }
+  .main__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--s5); align-items: center; }
+  .main__imgs { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: auto auto; gap: var(--s2); }
+  .main__imgs :global(.tall) { grid-row: span 2; height: 100%; aspect-ratio: auto !important; }
+  .main__text { display: grid; gap: var(--s3); justify-items: start; }
+  .main__text h2 { font-size: clamp(32px, 4vw, 52px); }
+  .main__text h2 a { text-decoration: none; }
+  .main__lead { color: var(--piedra); font-size: 19px; }
+  .main ul { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid #3a3a37; }
+  .main li { padding: 12px 0 12px 24px; border-bottom: 1px solid #3a3a37; position: relative; }
+  .main li::before { content: ''; position: absolute; left: 0; top: 23px; width: 12px; height: 1px; background: #a6b37f; }
+  .main .btn { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
+  .main .btn:hover { background: #a6b37f; border-color: #a6b37f; }
+  .main .link-arrow, .light { border-color: var(--hueso); color: var(--hueso); }
+  @media (max-width: 900px) { .main__grid { grid-template-columns: 1fr; } }
   .sub { margin-top: var(--s2); }
-  .lines { display: grid; grid-template-columns: 1.1fr 1fr 1fr; grid-template-rows: auto auto; gap: var(--s4) var(--s3); }
-  .line { display: grid; gap: 14px; text-decoration: none; align-content: start; }
-  .line--bamboo { grid-row: span 2; }
-  .line--decor { grid-column: 2 / span 2; grid-template-columns: 1fr 1fr; gap: var(--s3); align-items: end; }
-  .line__txt { display: grid; gap: 8px; }
-  .line__txt p { color: var(--texto-2); font-size: 16px; max-width: 460px; }
-  .line h3 { font-size: 24px; }
-  .line--bamboo h3 { font-size: 30px; }
-  .line:hover h3 { color: var(--bambu); }
-  @media (max-width: 900px) {
-    .lines { grid-template-columns: 1fr 1fr; }
-    .line--bamboo { grid-row: auto; }
-    .line--decor { grid-column: auto; grid-template-columns: 1fr; }
-    .line--bamboo :global(.photo) { aspect-ratio: 4 / 3 !important; }
-  }
-  @media (max-width: 560px) { .lines { grid-template-columns: 1fr; } }
-  .make { background: var(--negro); color: var(--hueso); padding: var(--s6) 0; }
-  .make .mono { color: #a6b37f; }
-  .make__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: center; }
-  .make__text { display: grid; gap: var(--s3); align-content: start; }
-  .make ol { list-style: none; margin: 0; padding: 0; }
-  .make li { display: grid; grid-template-columns: 48px 1fr; gap: var(--s2); padding: var(--s3) 0; border-top: 1px solid #3a3a37; }
-  .make li p { color: var(--piedra); margin-top: 6px; }
-  .make__imgs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
-  .make__imgs :global(.wide) { grid-column: span 2; }
-  .light { border-color: var(--hueso); }
-  .light:hover { color: #a6b37f; border-color: #a6b37f; }
-  @media (max-width: 900px) { .make__grid { grid-template-columns: 1fr; } }
-  .modes > div { display: grid; gap: 14px; align-content: start; border-top: 1px solid var(--negro); padding-top: var(--s3); }
-  .modes p { color: var(--texto-2); max-width: 500px; }
-  .modes__btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s1); }
+  .sol { background: #f1f0eb; }
+  .sol__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  .sol__list a { display: grid; gap: 10px; border-top: 1px solid var(--negro); padding-top: var(--s2); text-decoration: none; height: 100%; align-content: start; }
+  .sol__list h3 { font-size: 20px; }
+  .sol__list p { color: var(--texto-2); font-size: 15px; }
+  .sol__list a:hover h3 { color: var(--bambu); }
+  @media (max-width: 1000px) { .sol__list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .sol__list { grid-template-columns: 1fr; } }
+  .deco { padding: var(--s6) 0; }
+  .deco__grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--s5); align-items: center; }
+  .deco__text, .lamp__text { display: grid; gap: var(--s3); justify-items: start; }
+  .deco__text h2 a, .lamp__text h2 a { text-decoration: none; }
+  .deco__text > p:not(.mono) { color: var(--texto-2); font-size: 18px; }
+  .lamp { background: #2a1f1a; color: var(--hueso); padding: var(--s6) 0; }
+  .lamp .mono { color: #e0a96d; }
+  .lamp__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s5); align-items: center; }
+  .lamp__text > p:not(.mono) { color: var(--piedra); font-size: 18px; }
+  .btn--light { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
+  .btn--light:hover { background: #e0a96d; border-color: #e0a96d; color: var(--negro); }
+  @media (max-width: 900px) { .deco__grid, .lamp__grid { grid-template-columns: 1fr; } .deco__img { order: -1; } }
   .more { margin-top: var(--s4); }
-  .who { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linea); }
-  .who li { padding: var(--s3) var(--s3) var(--s3) 0; border-bottom: 1px solid var(--linea); display: grid; gap: 8px; align-content: start; }
-  .who li:not(:nth-child(3n + 1)) { padding-left: var(--s3); border-left: 1px solid var(--linea); }
-  .who h3 { font-size: 19px; }
-  .who p { color: var(--texto-2); font-size: 15px; }
-  @media (max-width: 900px) { .who { grid-template-columns: 1fr; } .who li { padding-left: 0 !important; border-left: 0 !important; } }
+  .co__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s5); align-items: center; }
+  .co__text { display: grid; gap: var(--s3); justify-items: start; }
+  .co__text > p:not(.mono) { color: var(--texto-2); font-size: 18px; }
+  .co__imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
+  @media (max-width: 900px) { .co__grid { grid-template-columns: 1fr; } }
 </style>
