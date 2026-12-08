@@ -80,7 +80,7 @@ const serviceSchema = {
         {d.intro.map((p) => <p>{p}</p>)}
         {kind === 'bamboo' && (
           <figure class="intro__fig">
-            <Photo {...ph('cuboMontaje', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 60vw" />
+            <Photo {...ph('canasBases', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 60vw" />
             <figcaption class="mono">{es ? 'Cañas de bambú enteras unidas con los conectores Stretch' : 'Whole bamboo poles joined with Stretch connectors'}</figcaption>
           </figure>
         )}
@@ -112,31 +112,34 @@ const serviceSchema = {
     <section class="conn">
       <div class="wrap conn__grid">
         <div class="conn__text">
-          <p class="mono">{es ? 'Novedad a nivel mundial · Fabricación propia' : 'A world first · Made in-house'}</p>
-          <h2>{es ? 'Conectores Stretch: el sistema que convierte el bambú en una estructura modular' : 'Stretch connectors: the system that turns bamboo into a modular structure'}</h2>
+          <p class="mono">{es ? 'Producto pionero · Novedad a nivel mundial' : 'A pioneering product · A world first'}</p>
+          <h2>{es ? 'Conectores Stretch: el bambú, por fin, como sistema constructivo' : 'Stretch connectors: bamboo, at last, as a building system'}</h2>
           {es ? (
             <>
-              <p>Hemos desarrollado nuestro propio sistema de conectores metálicos para bambú y lo fabricamos en Barcelos. Es una novedad a nivel mundial: las cañas encajan en piezas de acero galvanizado que unen pilares, vigas y diagonales, y la estructura se monta por módulos.</p>
-              <p>Así conseguimos construcciones de bambú seguras, que se combinan en cubos, pórticos, trípodes o cubiertas de varios módulos, y que se desmontan para volver a montarse en otro lugar.</p>
+              <p>Hemos creado un sistema de conectores de acero galvanizado pensado solo para bambú, y lo fabricamos nosotros en Barcelos. Es un producto pionero y una novedad a nivel mundial en estructuras.</p>
+              <p>Cada caña entra en su conector y queda fijada. Pilares, vigas y diagonales se unen siempre de la misma forma, y el resultado es un modelo de trabajo muy estable, de gran durabilidad y seguro. La belleza del bambú, con la fiabilidad del acero.</p>
             </>
           ) : (
             <>
-              <p>We have developed our own steel connector system for bamboo, and we make it in Barcelos. It is a world first: the poles fit into galvanised steel pieces that join posts, beams and braces, and the structure is assembled in modules.</p>
-              <p>The result is safe bamboo construction that can be combined into cubes, frames, tripods or multi-module canopies, and taken down to be put up again somewhere else.</p>
+              <p>We have created a galvanised steel connector system designed purely for bamboo, and we make it ourselves in Barcelos. It is a pioneering product and a world first in structures.</p>
+              <p>Each pole slots into its connector and is fixed in place. Posts, beams and braces always join the same way, and the result is a very stable, highly durable and safe way of building. The beauty of bamboo, with the reliability of steel.</p>
             </>
           )}
           <ul>
-            <li>{es ? 'Diseñados y fabricados por Stretch' : 'Designed and made by Stretch'}</li>
-            <li>{es ? 'Acero galvanizado' : 'Galvanised steel'}</li>
-            <li>{es ? 'Uniones para cubos, pórticos en A, trípodes y cubiertas modulares' : 'Joints for cubes, A-frames, tripods and modular canopies'}</li>
-            <li>{es ? 'Cada pieza lleva grabada la marca Stretch' : 'Every piece is engraved with the Stretch mark'}</li>
+            <li>{es ? 'Pionero: una novedad a nivel mundial' : 'Pioneering: a world first'}</li>
+            <li>{es ? 'Muy estable y seguro' : 'Very stable and safe'}</li>
+            <li>{es ? 'Gran durabilidad: acero galvanizado' : 'Highly durable: galvanised steel'}</li>
+            <li>{es ? 'Se monta y se desmonta por módulos, una y otra vez' : 'Assembled and dismantled in modules, again and again'}</li>
+            <li>{es ? 'Fabricación propia, con la marca Stretch grabada en cada pieza' : 'Made in-house, with the Stretch mark engraved on every piece'}</li>
           </ul>
           <CtaRow lang={lang} product={d.formValue} topic={d.waTopic} tone="light" button={es ? 'Diseñemos tu estructura' : 'Let us design your structure'} />
         </div>
         <div class="conn__imgs">
+          <Photo {...ph('montajeConector', lang)} ratio="16 / 10" lang={lang} class="wide" sizes="(max-width: 900px) 100vw, 50vw" />
+          <Photo {...ph('conectoresPila', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
+          <Photo {...ph('conectoresMarca', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" position="40% center" />
+          <Photo {...ph('baseAnclaje2', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
           <Photo {...ph('conectoresTaller', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
-          <Photo {...ph('conector', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
-          <Photo {...ph('conectores', lang)} ratio="16 / 9" lang={lang} class="wide" sizes="(max-width: 900px) 100vw, 50vw" position="center 40%" />
         </div>
       </div>
     </section>

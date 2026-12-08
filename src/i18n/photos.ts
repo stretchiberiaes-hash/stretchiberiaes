@@ -16,6 +16,13 @@ import ventilacion from '../assets/fotos/ventilacion-bambu-1.jpg';
 import conectores from '../assets/fotos/conectores-galvanizados.jpg';
 import conectoresTaller from '../assets/fotos/conectores-taller.jpg';
 import canas from '../assets/fotos/canas-bambu.jpg';
+import montajeConector from '../assets/fotos/montaje-conector-velas.jpg';
+import canasBases from '../assets/fotos/canas-con-bases.jpg';
+import conectoresMarca from '../assets/fotos/conectores-marca.jpg';
+import conectoresPila from '../assets/fotos/conectores-pila.jpg';
+import baseAnclaje from '../assets/fotos/base-anclaje.jpg';
+import baseAnclaje2 from '../assets/fotos/base-anclaje-2.jpg';
+import canasCamion from '../assets/fotos/canas-camion.jpg';
 import bosque from '../assets/fotos/carpa-elastica-bosque.jpg';
 import lycraSol from '../assets/fotos/lycra-sol-terraza.jpg';
 import lycraSol2 from '../assets/fotos/lycra-sol-terraza-2.jpg';
@@ -88,6 +95,13 @@ export const photos = {
   lampSalon: { src: lampSalon, es: 'Farolillos rojos colgados bajo una cubierta acristalada en un restaurante', en: 'Red lanterns hanging under a glazed roof in a restaurant' },
   lampDetalle: { src: lampDetalle, es: 'Farolillos rojos y dorados colgados en cadena junto a la barra de un restaurante', en: 'Strings of red and gold lanterns hanging by a restaurant bar' },
   lampVertical: { src: lampVertical, es: 'Hileras de farolillos rojos a lo largo del techo de un restaurante', en: 'Rows of red lanterns along a restaurant ceiling' },
+  montajeConector: { src: montajeConector, es: 'Montador de Stretch fijando un conector metálico en lo alto de un pilar de bambú, con velas de lycra roja, azul y naranja', en: 'A Stretch installer fixing a steel connector at the top of a bamboo post, with red, blue and orange Lycra sails' },
+  canasBases: { src: canasBases, es: 'Cañas de bambú enteras con sus conectores y placas de acero galvanizado, listas para montar', en: 'Whole bamboo poles fitted with galvanised steel connectors and base plates, ready for assembly' },
+  conectoresMarca: { src: conectoresMarca, es: 'Conectores de acero galvanizado con la marca www.Stretch.pt grabada', en: 'Galvanised steel connectors engraved with www.Stretch.pt' },
+  conectoresPila: { src: conectoresPila, es: 'Conectores de varias vías de acero galvanizado sobre cañas de bambú en el taller', en: 'Multi-way galvanised steel connectors on bamboo poles at the workshop' },
+  baseAnclaje: { src: baseAnclaje, es: 'Placa base con conector inclinado para el arranque de un pilar de bambú', en: 'Base plate with an angled connector for the foot of a bamboo post' },
+  baseAnclaje2: { src: baseAnclaje2, es: 'Placa base con conector inclinado sobre una tarima de madera', en: 'Base plate with an angled connector on a timber deck' },
+  canasCamion: { src: canasCamion, es: 'Cañas de bambú de gran diámetro cargadas en un camión', en: 'Large-diameter bamboo poles loaded on a truck' },
   canas: { src: canas, es: 'Cañas de bambú apiladas en un contenedor', en: 'Bamboo poles stacked in a shipping container' },
 };
 

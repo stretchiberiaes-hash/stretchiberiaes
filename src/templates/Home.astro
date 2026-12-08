@@ -21,18 +21,18 @@ const c = es ? {
   description: 'Stretch diseña, fabrica y monta sistemas modulares de bambú con conectores propios, una novedad a nivel mundial, además de decoración textil tensada y lámparas para eventos, hostelería y espacios exteriores.',
   eyebrow: 'Stretch · Estiramos tu evento a otro nivel',
   h1: 'Sistemas modulares de bambú, diseñados y fabricados por nosotros.',
-  lead: 'Estructuras de bambú que se montan por módulos con nuestros propios conectores metálicos, una novedad a nivel mundial. Para hostelería, eventos y espacios exteriores, en venta o en alquiler.',
+  lead: 'Bambú natural unido con nuestros conectores de acero, un sistema pionero y una novedad a nivel mundial. Estructuras muy estables, duraderas y seguras para hostelería, eventos y espacios exteriores, en venta o en alquiler.',
   heroBtn2: 'Ver los sistemas modulares',
   introTitle: 'Stretch significa estirar',
   intro: 'Y es lo que hacemos: estiramos el bambú y el tejido hasta convertirlos en espacios, y llevamos cada evento un poco más lejos. Somos especialistas en estructuras de bambú. Las diseñamos, las fabricamos en Barcelos (Portugal) y las montamos con nuestro equipo, y completamos los espacios con decoración textil tensada y lámparas.',
   strip: [
     { label: 'Especialidad', value: 'Sistemas modulares de bambú' },
-    { label: 'Conectores', value: 'Sistema propio' },
+    { label: 'Conectores', value: 'Sistema pionero' },
     { label: 'Fabricación', value: 'Barcelos, Portugal' },
     { label: 'Modalidad', value: 'Venta o alquiler' },
   ],
   mainEyebrow: 'Producto principal',
-  mainPoints: ['Conectores metálicos de fabricación propia, una novedad a nivel mundial', 'Módulos que se combinan: cubos, pórticos, trípodes y cubiertas', 'Diseño a medida, también en 3D', 'Montaje por nuestro equipo'],
+  mainPoints: ['Conectores pioneros de fabricación propia, una novedad a nivel mundial', 'Estructuras muy estables, de gran durabilidad y seguras', 'Módulos que encajan entre sí: cubos, pórticos, trípodes y cubiertas', 'Diseño a medida en 3D y montaje por nuestro equipo'],
   mainBtn: 'Conocer los sistemas modulares',
   solTitle: 'Cubiertas, ventilación y refrigeración',
   solLead: 'Cada sistema modular se completa según lo que necesite el espacio.',
@@ -42,8 +42,8 @@ const c = es ? {
     ['Ventilación', 'Ventiladores integrados en la estructura de bambú.', 'climatizacion'],
     ['Refrigeración por agua', 'Sistema de agua integrado para refrescar en exteriores.', 'climatizacion'],
   ],
-  decoEyebrow: 'Decoración',
-  decoBtn: 'Ver decoración textil tensada',
+  decoEyebrow: 'Sombra y decoración',
+  decoBtn: 'Ver sombra y decoración textil',
   lampBtn: 'Ver lámparas e iluminación',
   projTitle: 'Proyectos',
   projLead: 'Montajes reales de Stretch. Cada ficha reúne las fotos de una misma instalación.',
@@ -58,18 +58,18 @@ const c = es ? {
   description: 'Stretch designs, builds and installs modular bamboo systems with its own connectors, a world first, plus tensioned fabric decor and lamps for events, hospitality and outdoor spaces.',
   eyebrow: 'Stretch · We take your event further',
   h1: 'Modular bamboo systems, designed and built by us.',
-  lead: 'Bamboo structures assembled in modules with our own steel connectors, a world first. For hospitality, events and outdoor spaces, for sale or hire.',
+  lead: 'Natural bamboo joined with our own steel connectors, a pioneering system and a world first. Very stable, durable and safe structures for hospitality, events and outdoor spaces, for sale or hire.',
   heroBtn2: 'See the modular systems',
   introTitle: 'Stretch is what we do',
   intro: 'We stretch bamboo and fabric into spaces, and we stretch every event a little further. We specialise in bamboo structures: we design them, build them in Barcelos, Portugal, and install them with our own team, then complete the space with tensioned fabric decor and lamps.',
   strip: [
     { label: 'Specialism', value: 'Modular bamboo systems' },
-    { label: 'Connectors', value: 'Our own system' },
+    { label: 'Connectors', value: 'Pioneering system' },
     { label: 'Manufacturing', value: 'Barcelos, Portugal' },
     { label: 'Options', value: 'Buy or hire' },
   ],
   mainEyebrow: 'Main product',
-  mainPoints: ['Steel connectors made in-house, a world first', 'Modules that combine: cubes, frames, tripods and canopies', 'Bespoke design, including in 3D', 'Installation by our own team'],
+  mainPoints: ['Pioneering connectors made in-house, a world first', 'Very stable, highly durable and safe structures', 'Modules that fit together: cubes, frames, tripods and canopies', 'Bespoke 3D design and installation by our own team'],
   mainBtn: 'Explore the modular systems',
   solTitle: 'Covers, ventilation and cooling',
   solLead: 'Each modular system is completed to suit the space.',
@@ -79,8 +79,8 @@ const c = es ? {
     ['Ventilation', 'Fans built into the bamboo structure.', 'climatizacion'],
     ['Water cooling', 'A built-in water system to cool outdoor spaces.', 'climatizacion'],
   ],
-  decoEyebrow: 'Decoration',
-  decoBtn: 'See tensioned fabric decor',
+  decoEyebrow: 'Shade and decoration',
+  decoBtn: 'See shade and fabric decor',
   lampBtn: 'See lamps and lighting',
   projTitle: 'Projects',
   projLead: 'Real Stretch installations. Each page brings together the photos of one installation.',
@@ -97,7 +97,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
 <Base lang={lang} page="home" title={c.title} description={c.description} waTopic={B.waTopic} product={B.formValue}>
   <!-- 1. Imagen principal -->
   <section class="hero">
-    <div class="hero__img"><Photo {...ph('cuboMontaje', lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" position="center 35%" /></div>
+    <div class="hero__img"><Photo {...ph('montajeConector', lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" position="center 30%" /></div>
     <div class="wrap hero__panelwrap">
       <div class="hero__panel">
         <p class="mono">{c.eyebrow}</p>
@@ -124,8 +124,8 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
   <section class="main">
     <div class="wrap main__grid">
       <div class="main__imgs">
-        <Photo {...ph('cono', lang)} ratio="3 / 4" lang={lang} class="tall" sizes="(max-width: 900px) 100vw, 30vw" />
-        <Photo {...ph('conector', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" position="center 40%" />
+        <Photo {...ph('cuboMontaje', lang)} ratio="3 / 4" lang={lang} class="tall" sizes="(max-width: 900px) 100vw, 30vw" />
+        <Photo {...ph('canasBases', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" />
         <figure class="main__render"><Photo {...ph('modular1', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" /><figcaption class="mono">{es ? 'Modelo en 3D' : '3D model'}</figcaption></figure>
       </div>
       <div class="main__text">
@@ -169,7 +169,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
     <div class="wrap lamp__grid">
       <a class="lamp__img" href={url('decor', lang)}><Photo {...ph('lampSalon', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" /></a>
       <div class="lamp__text">
-        <p class="mono">04 · {c.decoEyebrow}</p>
+        <p class="mono">04 · {es ? 'Decoración' : 'Decoration'}</p>
         <h2><a href={url('decor', lang)}>{D.h1}</a></h2>
         <p>{D.lead}</p>
         <CtaRow lang={lang} product={D.formValue} topic={D.waTopic} tone="light" />
@@ -199,7 +199,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
       </div>
       <div class="co__imgs">
         <Photo {...ph('conectoresTaller', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" />
-        <Photo {...ph('canas', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" />
+        <Photo {...ph('conectoresMarca', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" position="40% center" />
         <Photo {...ph('conoMontaje', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" />
       </div>
     </div>
