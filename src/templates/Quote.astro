@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { company, ui, url, type Lang } from '../i18n/site';
+import { company, ui, url, waLink, type Lang } from '../i18n/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -108,7 +108,7 @@ const c = es
         <p class="mono">{c.aside}</p>
         <ul>
           <li><a href={company.phoneHref}>{company.phone}</a></li>
-          <li><a href={company.whatsapp}>{t.whatsapp}</a></li>
+          <li><a href={waLink(lang)}>WhatsApp {company.whatsapp[lang].display}</a></li>
           <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
         </ul>
       </aside>

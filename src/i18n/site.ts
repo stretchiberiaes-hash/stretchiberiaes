@@ -9,7 +9,12 @@ export const company = {
   shortName: 'Stretch',
   phone: '+351 917 224 866',
   phoneHref: 'tel:+351917224866',
-  whatsapp: 'https://wa.me/351917224866',
+  // WhatsApp por idioma: la web española usa el móvil de España (confirmado
+  // por Xana el 8 dic 2026); la inglesa mantiene el de Portugal.
+  whatsapp: {
+    es: { display: '+34 697 774 602', url: 'https://wa.me/34697774602' },
+    en: { display: '+351 917 224 866', url: 'https://wa.me/351917224866' },
+  },
   // Email actual publicado en stretch.pt. Cambiar a info@stretchiberia.es
   // cuando el buzón de IONOS esté activo.
   email: 'stretch.iberia@gmail.com',
@@ -55,6 +60,7 @@ export const ui = {
     other: 'EN',
     otherLabel: 'English',
     whatsapp: 'Escríbenos por WhatsApp',
+    whatsappShort: 'WhatsApp',
     whatsappText: 'Hola, quiero información sobre',
     footerLine: 'Estructuras de bambú y carpas elásticas, fabricadas a medida.',
     factory: 'Fábrica',
@@ -85,6 +91,7 @@ export const ui = {
     other: 'ES',
     otherLabel: 'Español',
     whatsapp: 'Message us on WhatsApp',
+    whatsappShort: 'WhatsApp',
     whatsappText: 'Hello, I would like information about',
     footerLine: 'Bamboo structures and stretch tents, made to measure.',
     factory: 'Factory',
@@ -104,3 +111,7 @@ export const ui = {
 };
 
 export const url = (key: RouteKey, lang: Lang) => routes[key][lang];
+
+// Enlace de WhatsApp con mensaje inicial opcional.
+export const waLink = (lang: Lang, text?: string) =>
+  company.whatsapp[lang].url + (text ? `?text=${encodeURIComponent(text)}` : '');

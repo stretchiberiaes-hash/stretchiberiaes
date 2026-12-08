@@ -5,7 +5,8 @@ import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-stretch.webp';
-import { company, routes, ui, url, type Lang, type RouteKey } from '../i18n/site';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { company, routes, ui, url, waLink, type Lang, type RouteKey } from '../i18n/site';
 
 interface Props {
   lang: Lang;
@@ -100,7 +101,7 @@ const orgSchema = {
             <p class="mono">{t.contact}</p>
             <ul>
               <li><a href={company.phoneHref}>{company.phone}</a></li>
-              <li><a href={company.whatsapp}>{t.whatsapp}</a></li>
+              <li><a href={waLink(lang)}>WhatsApp {company.whatsapp[lang].display}</a></li>
               <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
             </ul>
           </div>
@@ -123,6 +124,7 @@ const orgSchema = {
         <p class="ftr__copy mono">© {new Date().getFullYear()} Stretch Organic Structures</p>
       </div>
     </footer>
+    <WhatsAppFloat lang={lang} />
   </body>
 </html>
 

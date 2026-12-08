@@ -4,8 +4,10 @@ import Photo from '../components/Photo.astro';
 import DataStrip from '../components/DataStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Pending from '../components/Pending.astro';
-import { company, ui, type Lang } from '../i18n/site';
+import { company, ui, waLink, type Lang } from '../i18n/site';
 import { ph, type PhotoKey } from '../i18n/photos';
+import { videos } from '../i18n/videos';
+import YouTube from '../components/YouTube.astro';
 
 type Kind = 'projects' | 'about' | 'contact' | 'legal' | 'privacy' | 'cookies';
 interface Props { lang: Lang; kind: Kind }
@@ -62,6 +64,15 @@ const isLegal = kind === 'legal' || kind === 'privacy' || kind === 'cookies';
         </div>
       )}
 
+      {kind === 'projects' && (videos.length > 0 || import.meta.env.PUBLIC_PREVIEW !== 'false') && (
+        <div class="stack">
+          <div class="sec-head"><span class="mono">{es ? 'Vídeo' : 'Video'}</span><h2>{es ? 'Vídeos' : 'Videos'}</h2></div>
+          {videos.length > 0
+            ? <div class="grid-2">{videos.map((v) => <YouTube id={v.id} title={v[lang]} lang={lang} />)}</div>
+            : <Pending text={es ? 'Vídeos de montajes y eventos: subirlos al canal de YouTube de Stretch y pasar los enlaces.' : 'Installation and event videos: upload them to the Stretch YouTube channel and send the links.'} />}
+        </div>
+      )}
+
       {kind === 'about' && (
         <>
           <DataStrip items={[
@@ -79,7 +90,7 @@ const isLegal = kind === 'legal' || kind === 'privacy' || kind === 'cookies';
       {kind === 'contact' && (
         <dl class="contact">
           <div><dt class="mono">{es ? 'Teléfono' : 'Phone'}</dt><dd><a href={company.phoneHref}>{company.phone}</a></dd></div>
-          <div><dt class="mono">WhatsApp</dt><dd><a href={company.whatsapp}>{t.whatsapp}</a></dd></div>
+          <div><dt class="mono">WhatsApp</dt><dd><a href={waLink(lang)}>{company.whatsapp[lang].display}</a></dd></div>
           <div><dt class="mono">Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
           <div><dt class="mono">{t.factory}</dt><dd>{company.factory}</dd></div>
           <div><dt class="mono">{t.office}</dt><dd>{company.office}</dd></div>

@@ -1,9 +1,9 @@
 ---
-import { company, ui, url, type Lang } from '../i18n/site';
+import { ui, url, waLink, type Lang } from '../i18n/site';
 interface Props { lang: Lang; title: string; text: string; topic?: string }
 const { lang, title, text, topic = '' } = Astro.props;
 const t = ui[lang];
-const wa = `${company.whatsapp}?text=${encodeURIComponent(`${t.whatsappText} ${topic}`.trim())}`;
+const wa = waLink(lang, `${t.whatsappText} ${topic}`.trim());
 ---
 <section class="cta">
   <div class="wrap cta__in">
