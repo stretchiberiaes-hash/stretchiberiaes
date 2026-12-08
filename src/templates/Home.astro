@@ -90,13 +90,13 @@ const c = es ? {
   ctaText: 'Tell us which space you want to cover or what event you are planning. We will reply with a proposal and a quote, with no obligation. On WhatsApp, by phone or through the form.',
 };
 const solImg = [{ k: 'cuboNoche', pos: 'center' }, { k: 'lona2', pos: 'center' }, { k: 'ventilacion', pos: 'center 25%' }] as const;
-const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', 'calle-velas-amarillas-rosas-azules']
+const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terraza-pabellon-bambu-tipi', 'estructura-bambu-cono-textil', 'calle-velas-amarillas-rosas-azules', 'terraza-lycras-forma-sol']
   .map((s) => projects.find((p) => p.slug.es === s)!).filter(Boolean);
 ---
 <Base lang={lang} page="home" title={c.title} description={c.description} waTopic={B.waTopic} product={B.formValue}>
   <!-- 1. Imagen principal -->
   <section class="hero">
-    <div class="hero__img"><Photo {...ph('cuboMontaje', lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" position="center 35%" /></div>
+    <div class="hero__img"><Photo {...ph('florTarde', lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" position="center 40%" /></div>
     <div class="wrap hero__panelwrap">
       <div class="hero__panel">
         <p class="mono">{c.eyebrow}</p>
@@ -136,6 +136,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
         <a class="link-arrow light" href={url('bamboo', lang)}>{c.mainBtn} →</a>
       </div>
     </div>
+    <div class="wrap hstrip">{(['lona1', 'cuboMontaje', 'pabellon', 'conectoresPila'] as const).map((k) => <a href={url('bamboo', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
   </section>
 
   <!-- 4. Cubiertas, ventilación y refrigeración -->
@@ -161,6 +162,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
       </div>
       <a class="deco__img" href={url('lycra', lang)}><Photo {...ph('calleColoresCenital', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 58vw" /></a>
     </div>
+    <div class="wrap hstrip">{(['plazaMediodia', 'girasol', 'lycraSol', 'triangulos'] as const).map((k) => <a href={url('lycra', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
   </section>
 
   <!-- 6. Luminarias -->
@@ -175,6 +177,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
         <a class="link-arrow light" href={url('decor', lang)}>{c.lampBtn} →</a>
       </div>
     </div>
+    <div class="wrap hstrip">{(['ventilacion', 'lampSalon', 'lampFlores', 'lampVertical'] as const).map((k) => <a href={url('decor', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
   </section>
 
   <!-- 7. Proyectos -->
@@ -266,6 +269,8 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
   .btn--light { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
   .btn--light:hover { background: #e0a96d; border-color: #e0a96d; color: var(--negro); }
   @media (max-width: 900px) { .deco__grid, .lamp__grid { grid-template-columns: 1fr; } .deco__img { order: -1; } }
+  .hstrip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); margin-top: var(--s4); }
+  @media (max-width: 700px) { .hstrip { grid-template-columns: 1fr 1fr; } }
   .more { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
   .sol__cta { margin-top: var(--s4); }
   .hero__panel .link-arrow { justify-self: start; }

@@ -52,7 +52,7 @@ const c = es ? {
           <h2><a href={url(k, lang)}>{d.h1}</a></h2>
           <p>{d.lead}</p>
           {p.gallery.length > 0 && <div class="d-line__thumbs">
-            {p.gallery.slice(0, 3).map((g) => <Photo {...ph(g, lang)} ratio="1 / 1" lang={lang} sizes="120px" />)}
+            {p.gallery.slice(0, 4).map((g) => <Photo {...ph(g, lang)} ratio="1 / 1" lang={lang} sizes="120px" />)}
           </div>}
           <div class="actions">
             <a class="btn" href={url(k, lang)}>{c.see}: {d.h1}</a>

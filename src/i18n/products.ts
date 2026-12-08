@@ -38,7 +38,7 @@ export const products: Record<ProductKey, Product> = {
   bamboo: {
     hero: 'lona1',
     layout: 'full',
-    gallery: ['lona2', 'lona3', 'cuboMar', 'cuboInterior', 'conoMontaje', 'canasContenedor'],
+    gallery: ['lona3', 'cuboMar', 'cuboInterior', 'pabellon', 'pabellon2', 'conoMontaje', 'plazaMediodia', 'plazaAtardecer', 'canasContenedor', 'canasContenedor2', 'canas', 'conectores'],
     es: {
       title: 'Sistemas modulares de bambú con conectores propios',
       description: 'Sistemas modulares de bambú de Stretch: estructuras con conectores metálicos de fabricación propia, una novedad a nivel mundial, con cubiertas de PVC stretch o textil elástico, ventilación y refrigeración. Venta y alquiler.',
@@ -128,7 +128,7 @@ export const products: Record<ProductKey, Product> = {
   lycra: {
     hero: 'florDia',
     layout: 'full',
-    gallery: ['plazaMediodia', 'plazaAtardecer', 'girasol', 'montajeConector', 'calleColoresCenital', 'lycraSol'],
+    gallery: ['plazaMediodia', 'plazaAtardecer', 'girasol', 'montajeConector', 'calleColoresCenital', 'lycraSol', 'calleColores2', 'triangulos', 'calleRoja', 'calleAzul', 'cupula', 'ondas'],
     es: {
       title: 'Sombra y decoración textil tensada para calles, fiestas y terrazas',
       description: 'Lycra stretch tensada de Stretch: sombra y decoración en una sola instalación para calles, fiestas de pueblo y ciudad, ferias, eventos y terrazas de verano. Venta y alquiler.',
