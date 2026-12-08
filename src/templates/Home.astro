@@ -54,14 +54,14 @@ const c = es ? {
   ctaTitle: 'Llevemos tu evento a otro nivel',
   ctaText: 'Cuéntanos qué espacio quieres cubrir o qué evento preparas. Te respondemos con una propuesta y un presupuesto, sin compromiso. Por WhatsApp, por teléfono o con el formulario.',
 } : {
-  title: 'Stretch | Modular bamboo systems, fabric decor and lighting',
-  description: 'Stretch designs, builds and installs modular bamboo systems with its own connectors, a world first, plus tensioned fabric decor and lighting for events, hospitality and outdoor spaces.',
+  title: 'Stretch | Modular bamboo systems, fabric decor and luminarias',
+  description: 'Stretch designs, builds and installs modular bamboo systems with its own connectors, a world first, plus tensioned fabric decor and luminarias for events, hospitality and outdoor spaces.',
   eyebrow: 'Stretch · We take your event further',
   h1: 'Modular bamboo systems, designed and built by us.',
   lead: 'Natural bamboo joined with our own steel connectors, a pioneering system and a world first. Very stable, durable and safe structures for hospitality, events and outdoor spaces, for sale or hire.',
   heroBtn2: 'See the modular systems',
   introTitle: 'Stretch is what we do',
-  intro: 'We stretch bamboo and fabric into spaces, and we stretch every event a little further. We specialise in bamboo structures: we design them, build them in Barcelos, Portugal, and install them with our own team, then complete the space with tensioned fabric decor and lighting.',
+  intro: 'We stretch bamboo and fabric into spaces, and we stretch every event a little further. We specialise in bamboo structures: we design them, build them in Barcelos, Portugal, and install them with our own team, then complete the space with tensioned fabric decor and luminarias.',
   strip: [
     { label: 'Specialism', value: 'Modular bamboo systems' },
     { label: 'Connectors', value: 'Pioneering system' },
@@ -81,7 +81,7 @@ const c = es ? {
   ],
   decoEyebrow: 'Shade and decoration',
   decoBtn: 'See shade and fabric decor',
-  lampBtn: 'See lighting',
+  lampBtn: 'See luminarias',
   projTitle: 'Projects',
   projLead: 'Real Stretch installations. Each page brings together the photos of one installation.',
   projLink: 'See all projects',
@@ -97,7 +97,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
 <Base lang={lang} page="home" title={c.title} description={c.description} waTopic={B.waTopic} product={B.formValue}>
   <!-- 1. Imagen principal -->
   <section class="hero">
-    <div class="hero__img"><Photo {...ph('montajeConector', lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" position="center 30%" /></div>
+    <div class="hero__img"><Photo {...ph('cuboMontaje', lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" position="center 35%" /></div>
     <div class="wrap hero__panelwrap">
       <div class="hero__panel">
         <p class="mono">{c.eyebrow}</p>
@@ -124,7 +124,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
   <section class="main">
     <div class="wrap main__grid">
       <div class="main__imgs">
-        <Photo {...ph('cuboMontaje', lang)} ratio="3 / 4" lang={lang} class="tall" sizes="(max-width: 900px) 100vw, 30vw" />
+        <Photo {...ph('cono', lang)} ratio="3 / 4" lang={lang} class="tall" sizes="(max-width: 900px) 100vw, 30vw" />
         <Photo {...ph('canasBases', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" />
         <figure class="main__render"><Photo {...ph('modular1', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" /><figcaption class="mono">{es ? 'Modelo en 3D' : '3D model'}</figcaption></figure>
       </div>
