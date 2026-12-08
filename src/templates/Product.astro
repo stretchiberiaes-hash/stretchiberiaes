@@ -3,166 +3,182 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import DataStrip from '../components/DataStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
+import InlineCta from '../components/InlineCta.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import Pending from '../components/Pending.astro';
-import { url, type Lang } from '../i18n/site';
-import { ph, type PhotoKey } from '../i18n/photos';
+import { url, quoteUrl, waLink, ui, company, type Lang, type ProductKey } from '../i18n/site';
+import { ph } from '../i18n/photos';
+import { products } from '../i18n/products';
+import { projects } from '../i18n/projects';
 
-interface Props { lang: Lang; kind: 'bamboo' | 'tents' }
+interface Props { lang: Lang; kind: ProductKey }
 const { lang, kind } = Astro.props;
+const t = ui[lang];
+const es = lang === 'es';
+const P = products[kind];
+const d = P[lang];
+const related = projects.filter((p) => p.products.includes(kind)).slice(0, 3);
+const site = Astro.site!.toString().replace(/\/$/, '');
 
-const steps = {
-  es: [
-    ['Nos cuentas el proyecto', 'Lugar, uso previsto, medidas aproximadas y si quieres comprar o alquilar.'],
-    ['Te enviamos una propuesta', 'Con la solución que encaja en tu espacio, el presupuesto y el plazo.'],
-    ['Cerramos los detalles', 'Ajustamos contigo medidas, colores y fechas antes de empezar.'],
+const L = es
+  ? { buy: 'Comprar', hire: 'Alquilar', buyBtn: 'Presupuesto de compra', hireBtn: 'Consultar disponibilidad', gallery: 'Fotos', projects: 'Proyectos con esta solución', allProjects: 'Ver todos los proyectos', icta: 'Cuéntanos cómo es tu espacio y te proponemos una solución a medida.', ictaBtn: 'Solicitar información', modes: 'Compra o alquiler', buyMode: 'Compra', hireMode: 'Alquiler' }
+  : { buy: 'Buy', hire: 'Hire', buyBtn: 'Purchase quote', hireBtn: 'Check availability', gallery: 'Photos', projects: 'Projects using this solution', allProjects: 'See all projects', icta: 'Tell us about your space and we will propose a made-to-measure solution.', ictaBtn: 'Get in touch', modes: 'Buy or hire', buyMode: 'Buy', hireMode: 'Hire' };
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: d.h1,
+  serviceType: d.h1,
+  description: d.description,
+  provider: { '@id': site + '/#org' },
+  url: site + url(kind, lang),
+  offers: [
+    { '@type': 'Offer', businessFunction: 'http://purl.org/goodrelations/v1#Sell', availability: 'https://schema.org/InStock' },
+    { '@type': 'Offer', businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', availability: 'https://schema.org/InStock' },
   ],
-  en: [
-    ['Tell us about the project', 'Location, intended use, rough dimensions and whether you want to buy or hire.'],
-    ['We send you a proposal', 'With the solution that fits your space, a quote and a lead time.'],
-    ['We agree the details', 'Sizes, colours and dates are confirmed with you before we start.'],
-  ],
-}[lang];
-
-const data = {
-  bamboo: {
-    es: {
-      title: 'Estructuras de bambú',
-      description: 'Estructuras de bambú y tejido a medida para eventos y espacios exteriores. Venta y alquiler. Pide presupuesto a Stretch.',
-      eyebrow: 'Línea principal',
-      h1: 'Estructuras de bambú',
-      lead: 'Bambú y tejido en una misma estructura. Es nuestro producto principal y cada estructura se hace a medida.',
-      photo: 'Estructura de bambú montada, vista completa',
-      strip: [
-        { label: 'Material', value: 'Bambú y tejido' },
-        { label: 'Medidas', value: 'A medida' },
-        { label: 'Modalidad', value: 'Venta o alquiler' },
-        { label: 'Plazo', value: 'Según presupuesto' },
-      ],
-      gallery: ['Conector con la marca Stretch', 'Pabellón de bambú', 'Cañas de bambú'],
-      pending: 'Descripción del sistema de bambú, formas y medidas habituales, tejidos y colores disponibles, y fichas técnicas.',
-      topic: 'las estructuras de bambú',
-      ctaTitle: 'Cuéntanos dónde la quieres montar',
-      ctaText: 'Con el lugar y el uso previsto te proponemos una estructura de bambú a medida.',
-    },
-    en: {
-      title: 'Bamboo structures',
-      description: 'Made-to-measure bamboo and fabric structures for events and outdoor spaces. For sale or hire. Request a quote from Stretch.',
-      eyebrow: 'Main line',
-      h1: 'Bamboo structures',
-      lead: 'Bamboo and fabric in a single structure. It is our main product, and every structure is made to measure.',
-      photo: 'Bamboo structure installed, full view',
-      strip: [
-        { label: 'Material', value: 'Bamboo and fabric' },
-        { label: 'Sizes', value: 'Made to measure' },
-        { label: 'Options', value: 'Buy or hire' },
-        { label: 'Lead time', value: 'Quoted per project' },
-      ],
-      gallery: ['Connector with the Stretch mark', 'Bamboo pavilion', 'Bamboo poles'],
-      pending: 'Description of the bamboo system, usual shapes and sizes, fabrics and colours, and technical data sheets.',
-      topic: 'bamboo structures',
-      ctaTitle: 'Tell us where you want it',
-      ctaText: 'With the location and intended use, we will propose a made-to-measure bamboo structure.',
-    },
-  },
-  tents: {
-    es: {
-      title: 'Carpas elásticas',
-      description: 'Carpas elásticas tipo beduina, de tejido flexible e impermeable, a medida. Venta y alquiler para eventos y espacios exteriores.',
-      eyebrow: 'Tejido elástico',
-      h1: 'Carpas elásticas',
-      lead: 'También llamadas carpas beduinas o stretch tents. Un tejido flexible e impermeable que se monta en muchas formas distintas, según el terreno y el evento.',
-      photo: 'Carpa elástica montada, vista general',
-      strip: [
-        { label: 'Tejido', value: 'Flexible e impermeable' },
-        { label: 'Medidas', value: 'A medida' },
-        { label: 'Modalidad', value: 'Venta o alquiler' },
-        { label: 'Plazo', value: 'Según presupuesto' },
-      ],
-      gallery: ['Lycras en forma de sol', 'Lycras triangulares', 'Lycras en el taller'],
-      pending: 'Formas y medidas estándar, colores disponibles, accesorios y fichas técnicas del tejido.',
-      topic: 'las carpas elásticas',
-      ctaTitle: 'Cuéntanos qué necesitas cubrir',
-      ctaText: 'Con la superficie, el lugar y la fecha te preparamos una propuesta.',
-    },
-    en: {
-      title: 'Stretch tents',
-      description: 'Made-to-measure stretch tents, also known as Bedouin tents, in flexible waterproof fabric. For sale or hire for events and outdoor spaces.',
-      eyebrow: 'Stretch tents',
-      h1: 'Stretch tents',
-      lead: 'Also known as Bedouin tents. A flexible, waterproof fabric that can be pitched in many different shapes to suit the ground and the event.',
-      photo: 'Stretch tent installed, wide view',
-      strip: [
-        { label: 'Fabric', value: 'Flexible, waterproof' },
-        { label: 'Sizes', value: 'Made to measure' },
-        { label: 'Options', value: 'Buy or hire' },
-        { label: 'Lead time', value: 'Quoted per project' },
-      ],
-      gallery: ['Lycra in a sunburst', 'Triangular lycra pieces', 'Lycra in the workshop'],
-      pending: 'Standard shapes and sizes, available colours, accessories and fabric data sheets.',
-      topic: 'stretch tents',
-      ctaTitle: 'Tell us what you need to cover',
-      ctaText: 'With the area, the venue and the date we can put a proposal together.',
-    },
-  },
-}[kind][lang];
-
-const heroKey: PhotoKey | null = kind === 'bamboo' ? 'florDia' : 'bosque';
-const galleryKeys: (PhotoKey | null)[] = kind === 'bamboo' ? ['conector', 'pabellon2', 'canas'] : ['lycraSol', 'triangulos', 'ondas'];
-
-const labels = lang === 'es'
-  ? { how: 'Cómo trabajamos', gallery: 'Galería', buy: 'Comprar', hire: 'Alquilar' }
-  : { how: 'How we work', gallery: 'Gallery', buy: 'Buy', hire: 'Hire' };
+};
 ---
-<Base lang={lang} page={kind} title={data.title} description={data.description}>
-  <section class="p-hero">
-    <div class="wrap p-hero__grid">
-      <div class="p-hero__text">
-        <p class="mono">{data.eyebrow}</p>
-        <h1>{data.h1}</h1>
-        <p class="lead">{data.lead}</p>
-        <div class="p-hero__links">
-          <a class="btn" href={url('quote', lang)}>{lang === 'es' ? 'Pedir presupuesto' : 'Request a quote'}</a>
-          <a class="link-arrow" href={url('sale', lang)}>{labels.buy} →</a>
-          <a class="link-arrow" href={url('hire', lang)}>{labels.hire} →</a>
+<Base lang={lang} page={kind} title={d.title} description={d.description} waTopic={d.waTopic} product={d.formValue}
+  crumbs={[[d.h1, url(kind, lang)]]} schema={[serviceSchema]}>
+
+  {P.layout === 'full' ? (
+    <section class="ph-full">
+      <div class="ph-full__img"><Photo {...ph(P.hero, lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" /></div>
+      <div class="wrap ph-full__grid">
+        <div>
+          <p class="mono">{d.eyebrow}</p>
+          <h1>{d.h1}</h1>
+        </div>
+        <div class="ph-full__side">
+          <p class="lead">{d.lead}</p>
+          <div class="actions">
+            <a class="btn" href={quoteUrl(lang, d.formValue)}>{t.cta}</a>
+            <a class="btn btn--ghost" href={waLink(lang, d.waTopic)} target="_blank" rel="noopener">{t.whatsapp}</a>
+          </div>
         </div>
       </div>
-      <Photo label={data.photo} ratio="4 / 3" lang={lang} {...(heroKey ? ph(heroKey, lang) : {})} eager />
+    </section>
+  ) : (
+    <section class="ph-split">
+      <div class="wrap ph-split__grid">
+        <div class="ph-split__text">
+          <p class="mono">{d.eyebrow}</p>
+          <h1>{d.h1}</h1>
+          <p class="lead">{d.lead}</p>
+          <div class="actions">
+            <a class="btn" href={quoteUrl(lang, d.formValue)}>{t.cta}</a>
+            <a class="btn btn--ghost" href={waLink(lang, d.waTopic)} target="_blank" rel="noopener">{t.whatsapp}</a>
+          </div>
+        </div>
+        <Photo {...ph(P.hero, lang)} ratio="4 / 3" lang={lang} eager />
+      </div>
+    </section>
+  )}
+
+  <div class="wrap"><DataStrip items={d.strip} /></div>
+
+  <section class="section intro">
+    <div class="wrap intro__grid">
+      <h2>{d.introTitle}</h2>
+      <div class="intro__body">{d.intro.map((p) => <p>{p}</p>)}</div>
     </div>
-    <div class="wrap"><DataStrip items={data.strip} /></div>
   </section>
 
-  <section class="section">
+  <section class="section section--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">01</span><h2>{labels.how}</h2></div>
-      <ol class="steps">
-        {steps.map(([t, d], i) => (
-          <li><span class="mono">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
-        ))}
+      <div class="sec-head"><span class="mono">01</span><h2>{d.usesTitle}</h2></div>
+      <ol class="uses">
+        {d.uses.map(([h, p], i) => <li><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}
       </ol>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="sec-head"><span class="mono">02</span><h2>{labels.gallery}</h2></div>
-      <div class="grid-3">
-        {data.gallery.map((g, i) => { const k = galleryKeys[i]; return <Photo label={g} ratio="3 / 4" lang={lang} {...(k ? ph(k, lang) : {})} />; })}
+  {P.gallery.length > 0 && (
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">02</span><h2>{L.gallery}</h2></div>
+        <div class:list={['gal', `gal--${P.gallery.length}`]}>
+          {P.gallery.map((k) => <Photo {...ph(k, lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />)}
+        </div>
       </div>
-      <div style="margin-top: var(--s3)"><Pending text={data.pending} /></div>
+    </section>
+  )}
+  {d.pending && <div class="wrap pend"><Pending text={d.pending} /></div>}
+
+  <InlineCta lang={lang} text={L.icta} button={L.ictaBtn} topic={d.waTopic} product={d.formValue} />
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div>
+        <div class="sec-head sec-head--stack"><span class="mono">03</span><h2>{L.modes}</h2></div>
+        <div class="modes">
+          <div>
+            <h3>{L.buy}</h3>
+            <p>{d.buyText}</p>
+            <a class="btn" href={quoteUrl(lang, d.formValue, L.buyMode)}>{L.buyBtn}</a>
+          </div>
+          <div>
+            <h3>{L.hire}</h3>
+            <p>{d.hireText}</p>
+            <a class="btn btn--ghost" href={quoteUrl(lang, d.formValue, L.hireMode)}>{L.hireBtn}</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head sec-head--stack"><span class="mono">04</span><h2>{d.factsTitle}</h2></div>
+        <ul class="facts">{d.facts.map((f) => <li>{f}</li>)}</ul>
+        <p class="tel">{es ? 'Si prefieres hablarlo por teléfono:' : 'If you would rather talk it through:'} <a href={company.phoneHref}>{company.phone}</a></p>
+      </div>
     </div>
   </section>
 
-  <CtaBand lang={lang} title={data.ctaTitle} text={data.ctaText} topic={data.topic} />
+  {related.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">05</span><h2>{L.projects}</h2></div>
+        <div class="grid-3">{related.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+        <p class="more"><a class="link-arrow" href={url('projects', lang)}>{L.allProjects} →</a></p>
+      </div>
+    </section>
+  )}
+
+  <CtaBand lang={lang} title={d.ctaTitle} text={d.ctaText} topic={d.waTopic} product={d.formValue} />
 </Base>
 
 <style>
-  .p-hero { padding: var(--s5) 0 0; }
-  .p-hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: end; margin-bottom: var(--s5); }
-  .p-hero__text { display: grid; gap: var(--s3); }
-  .p-hero__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
-  @media (max-width: 900px) { .p-hero__grid { grid-template-columns: 1fr; gap: var(--s4); } }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
-  .steps li { border-top: 1px solid var(--negro); padding-top: var(--s2); display: grid; gap: 10px; align-content: start; }
-  .steps p { color: var(--texto-2); }
-  @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+  .ph-full__img :global(.photo) { aspect-ratio: auto !important; height: min(70vh, 50vw); }
+  .ph-full__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); padding-top: var(--s4); padding-bottom: var(--s4); align-items: end; }
+  .ph-full__side { display: grid; gap: var(--s3); }
+  .ph-split { padding: var(--s4) 0 var(--s4); }
+  .ph-split__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--s5); align-items: end; }
+  .ph-split__text { display: grid; gap: var(--s3); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 900px) {
+    .ph-full__img :global(.photo) { height: 62vw; }
+    .ph-full__grid, .ph-split__grid { grid-template-columns: 1fr; gap: var(--s3); }
+  }
+  .intro__grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--s5); }
+  .intro__body { display: grid; gap: var(--s2); font-size: 19px; color: var(--texto-2); }
+  @media (max-width: 900px) { .intro__grid { grid-template-columns: 1fr; gap: var(--s3); } }
+  .uses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  .uses li { border-top: 1px solid var(--negro); padding-top: var(--s2); display: grid; gap: 10px; align-content: start; }
+  .uses h3 { font-size: 19px; }
+  .uses p { color: var(--texto-2); font-size: 15px; }
+  @media (max-width: 1000px) { .uses { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .uses { grid-template-columns: 1fr; } }
+  .gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); }
+  .gal--3 { grid-template-columns: repeat(3, 1fr); }
+  .gal--4 > :global(:first-child) { grid-row: span 1; }
+  @media (max-width: 900px) { .gal, .gal--3 { grid-template-columns: 1fr 1fr; } }
+  .pend { margin-top: var(--s3); }
+  .sec-head--stack { grid-template-columns: 1fr; gap: var(--s1); margin-bottom: var(--s3); }
+  .modes { display: grid; gap: var(--s3); }
+  .modes > div { border-top: 1px solid var(--negro); padding-top: var(--s2); display: grid; gap: 12px; justify-items: start; }
+  .modes p { color: var(--texto-2); }
+  .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--negro); }
+  .facts li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--linea); position: relative; }
+  .facts li::before { content: ''; position: absolute; left: 0; top: 24px; width: 12px; height: 1px; background: var(--bambu); }
+  .tel { margin-top: var(--s3); color: var(--texto-2); }
+  .tel a { color: var(--negro); }
+  .more { margin-top: var(--s4); }
 </style>

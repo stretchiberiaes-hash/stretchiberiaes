@@ -23,6 +23,10 @@ import calleRoja from '../assets/fotos/calle-velas-rojas.jpg';
 import calleNoche from '../assets/fotos/calle-velas-noche.jpg';
 import ondas from '../assets/fotos/lycra-ondas-taller.jpg';
 import cupula from '../assets/fotos/cupula-laberinto-rojo.jpg';
+import calleAzul from '../assets/fotos/calle-velas-azules.jpg';
+import velaAzul from '../assets/fotos/montaje-vela-azul.jpg';
+import florPlaza2 from '../assets/fotos/bambu-flor-plaza-2.jpg';
+import poster3d from '../assets/fotos/diseno-3d-poster.jpg';
 
 export const photos = {
   pabellon: { src: pabellon, es: 'Pabellón de bambú con cubierta textil y un tipi de bambú en una terraza urbana', en: 'Bamboo pavilion with a fabric roof and a bamboo tipi on a city rooftop terrace' },
@@ -46,6 +50,10 @@ export const photos = {
   calleNoche: { src: calleNoche, es: 'Calle al anochecer con velas de colores tendidas entre las fachadas', en: 'Street at dusk with coloured sails strung between the facades' },
   ondas: { src: ondas, es: 'Lycras de colores tensadas en ondas sobre una estructura de varilla, en el taller', en: 'Coloured lycra stretched in waves over a rod frame, in the workshop' },
   cupula: { src: cupula, es: 'Interior de una cúpula geodésica con paneles de tela roja estampada que forman un laberinto, con visitantes', en: 'Inside a geodesic dome with printed red fabric panels forming a maze, with visitors' },
+  calleAzul: { src: calleAzul, es: 'Calle de casas blancas con velas azules y de colores tendidas entre las fachadas', en: 'Street of white houses with blue and coloured sails strung between the facades' },
+  velaAzul: { src: velaAzul, es: 'Montaje de una vela azul con andamio', en: 'Installing a blue sail from scaffolding' },
+  florPlaza2: { src: florPlaza2, es: 'Lona con una flor pintada sobre una estructura de bambú, vista desde abajo', en: 'Canopy painted with a flower on a bamboo frame, seen from below' },
+  poster3d: { src: poster3d, es: 'Diseño en 3D de una cubierta textil en el ordenador', en: '3D design of a fabric canopy on screen' },
   canas: { src: canas, es: 'Cañas de bambú apiladas en un contenedor', en: 'Bamboo poles stacked in a shipping container' },
 };
 

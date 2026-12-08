@@ -1,9 +1,9 @@
 ---
-import { ui, url, waLink, type Lang } from '../i18n/site';
-interface Props { lang: Lang; title: string; text: string; topic?: string }
-const { lang, title, text, topic = '' } = Astro.props;
+// Llamada a la acción al final de cada página: presupuesto, WhatsApp y llamada.
+import { company, ui, quoteUrl, waLink, type Lang } from '../i18n/site';
+interface Props { lang: Lang; title: string; text: string; topic?: string; product?: string; mode?: string; button?: string }
+const { lang, title, text, topic, product, mode, button } = Astro.props;
 const t = ui[lang];
-const wa = waLink(lang, `${t.whatsappText} ${topic}`.trim());
 ---
 <section class="cta">
   <div class="wrap cta__in">
@@ -11,9 +11,12 @@ const wa = waLink(lang, `${t.whatsappText} ${topic}`.trim());
       <h2>{title}</h2>
       <p class="lead">{text}</p>
     </div>
-    <div class="cta__actions">
-      <a class="btn" href={url('quote', lang)}>{t.cta}</a>
-      <a class="btn btn--ghost" href={wa}>{t.whatsapp}</a>
+    <div class="cta__side">
+      <div class="cta__actions">
+        <a class="btn" href={quoteUrl(lang, product, mode)}>{button ?? t.cta}</a>
+        <a class="btn btn--ghost" href={waLink(lang, topic)} target="_blank" rel="noopener">{t.whatsapp}</a>
+      </div>
+      <a class="cta__tel" href={company.phoneHref}>{t.call}: {company.phone}</a>
     </div>
   </div>
 </section>
@@ -21,10 +24,13 @@ const wa = waLink(lang, `${t.whatsappText} ${topic}`.trim());
 <style>
   .cta { background: var(--negro); color: var(--hueso); padding: var(--s5) 0; margin-top: var(--s6); }
   .cta .lead { color: var(--piedra); margin-top: var(--s2); }
-  .cta__in { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s4); align-items: end; }
+  .cta__in { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s4); align-items: end; }
+  .cta__side { display: grid; gap: var(--s2); justify-items: end; }
   .cta__actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
   .cta .btn { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
   .cta .btn:hover { background: var(--bambu); color: var(--hueso); border-color: var(--bambu); }
   .cta .btn--ghost { background: transparent; color: var(--hueso); border-color: var(--hueso); }
-  @media (max-width: 900px) { .cta__in { grid-template-columns: 1fr; } .cta__actions { justify-content: flex-start; } }
+  .cta__tel { color: var(--piedra); text-decoration: none; font-size: 15px; }
+  .cta__tel:hover { color: var(--hueso); }
+  @media (max-width: 900px) { .cta__in { grid-template-columns: 1fr; } .cta__side, .cta__actions { justify-items: start; justify-content: flex-start; } }
 </style>

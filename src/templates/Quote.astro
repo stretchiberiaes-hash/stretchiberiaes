@@ -1,114 +1,129 @@
 ---
 import Base from '../layouts/Base.astro';
+import Pending from '../components/Pending.astro';
 import { company, ui, url, waLink, type Lang } from '../i18n/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const es = lang === 'es';
+// Servicio de recepción del formulario (Formspree o similar). Si no está
+// configurado, el envío abre el correo del visitante con la solicitud ya
+// escrita para stretch.iberia@gmail.com. Nunca se simula un envío.
+const endpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) || '';
+const preview = import.meta.env.PUBLIC_PREVIEW !== 'false';
 
-const c = es
-  ? {
-      title: 'Pedir presupuesto',
-      description: 'Pide presupuesto para una estructura de bambú o una carpa elástica, en venta o alquiler. Te contestamos con una propuesta.',
-      h1: 'Pedir presupuesto',
-      lead: 'Cuanta más información nos des, más ajustada será la propuesta. Los campos marcados con * son obligatorios.',
-      notReady: 'Formulario en preparación: todavía no envía mensajes. Mientras tanto, escríbenos por WhatsApp o llámanos.',
-      s1: 'Sobre ti', s2: 'Sobre el proyecto',
-      name: 'Nombre', company: 'Empresa (opcional)', email: 'Email', phone: 'Teléfono',
-      product: 'Qué te interesa', productOpts: ['Estructura de bambú', 'Carpa elástica', 'Aún no lo sé', 'Otro'],
-      mode: 'Venta o alquiler', modeOpts: ['Compra', 'Alquiler', 'Aún no lo sé'],
-      type: 'Tipo de evento o proyecto', typePh: 'Boda, festival, terraza de un hotel...',
-      place: 'Ubicación', placePh: 'Ciudad o zona',
-      date: 'Fecha (si la tienes)', people: 'Número aproximado de personas',
-      size: 'Medidas o superficie (si la sabes)', sizePh: 'Por ejemplo, 10 × 15 m o 150 m²',
-      msg: 'Cuéntanos lo que necesites',
-      privacy: 'He leído la', privacyLink: 'política de privacidad',
-      send: 'Enviar solicitud',
-      aside: 'Contacto directo',
-    }
-  : {
-      title: 'Request a quote',
-      description: 'Request a quote for a bamboo structure or stretch tent, to buy or hire. We will reply with a proposal.',
-      h1: 'Request a quote',
-      lead: 'The more you tell us, the more accurate the proposal. Fields marked * are required.',
-      notReady: 'Form in progress: it does not send messages yet. In the meantime, message us on WhatsApp or give us a call.',
-      s1: 'About you', s2: 'About the project',
-      name: 'Name', company: 'Company (optional)', email: 'Email', phone: 'Phone',
-      product: 'What are you interested in', productOpts: ['Bamboo structure', 'Stretch tent', 'Not sure yet', 'Other'],
-      mode: 'Buy or hire', modeOpts: ['Buy', 'Hire', 'Not sure yet'],
-      type: 'Type of event or project', typePh: 'Wedding, festival, hotel terrace...',
-      place: 'Location', placePh: 'Town or area',
-      date: 'Date (if you have one)', people: 'Approximate number of guests',
-      size: 'Size or area (if you know it)', sizePh: 'For example, 10 × 15 m or 150 m²',
-      msg: 'Anything else we should know',
-      privacy: 'I have read the', privacyLink: 'privacy policy',
-      send: 'Send request',
-      aside: 'Contact us directly',
-    };
+const c = es ? {
+  title: 'Solicitar presupuesto',
+  description: 'Pide presupuesto a Stretch para una estructura de bambú, una carpa elástica, lycras o decoración, en compra, alquiler o a medida. Te contestamos con una propuesta.',
+  h1: 'Solicitar presupuesto',
+  lead: 'Cuéntanos lo básico y te respondemos con una propuesta. Los campos con * son obligatorios.',
+  name: 'Nombre', company: 'Empresa', companyHint: '(si procede)', email: 'Email', phone: 'Teléfono',
+  product: 'Qué te interesa',
+  productOpts: ['Estructura de bambú', 'Carpa elástica', 'Lycras y sombra', 'Iluminación y decoración', 'Proyecto a medida', 'Aún no lo sé'],
+  mode: 'Modalidad', modeOpts: ['Compra', 'Alquiler', 'Solución a medida', 'Aún no lo sé'],
+  place: 'Ubicación del proyecto', placePh: 'Ciudad o zona',
+  date: 'Fecha prevista', dateHint: '(si la hay)',
+  msg: 'Qué necesitas', msgPh: 'Tipo de evento o espacio, número aproximado de personas, medidas o superficie, colores... Lo que sepas.',
+  privacy: 'He leído y acepto la', privacyLink: 'política de privacidad',
+  privacyNote: 'Usamos tus datos solo para responder a esta solicitud.',
+  send: 'Enviar solicitud',
+  sending: 'Enviando...',
+  ok: 'Solicitud enviada. Te responderemos lo antes posible.',
+  err: 'No se ha podido enviar. Escríbenos por WhatsApp o llámanos y lo vemos enseguida.',
+  mailNote: `Al enviar se abrirá tu programa de correo con la solicitud ya escrita para ${company.email}. Solo tienes que darle a enviar.`,
+  mailDone: 'Se ha abierto tu correo con la solicitud. Si no se ha abierto, escríbenos por WhatsApp o llámanos.',
+  subject: 'Solicitud de presupuesto desde la web',
+  invalid: { required: 'Este campo es obligatorio.', email: 'Escribe un email válido.', privacy: 'Tienes que aceptar la política de privacidad.' },
+  aside: 'Prefieres hablar?', asideText: 'Llámanos o escríbenos por WhatsApp.',
+  formPending: 'Falta conectar el servicio que recibe el formulario (Formspree u otro). Mientras tanto, el envío abre el correo del visitante con el mensaje preparado.',
+} : {
+  title: 'Request a quote',
+  description: 'Request a quote from Stretch for a bamboo structure, stretch tent, Lycra or decor, to buy, hire or made to measure. We will reply with a proposal.',
+  h1: 'Request a quote',
+  lead: 'Tell us the basics and we will reply with a proposal. Fields marked * are required.',
+  name: 'Name', company: 'Company', companyHint: '(if applicable)', email: 'Email', phone: 'Phone',
+  product: 'What are you interested in',
+  productOpts: ['Bamboo structure', 'Stretch tent', 'Lycra and shade sails', 'Lighting and decor', 'Bespoke project', 'Not sure yet'],
+  mode: 'Option', modeOpts: ['Buy', 'Hire', 'Bespoke solution', 'Not sure yet'],
+  place: 'Project location', placePh: 'Town or area',
+  date: 'Expected date', dateHint: '(if known)',
+  msg: 'What you need', msgPh: 'Type of event or space, approximate guest numbers, dimensions or area, colours... Whatever you know.',
+  privacy: 'I have read and accept the', privacyLink: 'privacy policy',
+  privacyNote: 'We only use your details to reply to this request.',
+  send: 'Send request',
+  sending: 'Sending...',
+  ok: 'Request sent. We will get back to you as soon as possible.',
+  err: 'It could not be sent. Message us on WhatsApp or give us a call and we will sort it out.',
+  mailNote: `When you send, your email app will open with the request already written to ${company.email}. Just press send.`,
+  mailDone: 'Your email app has opened with the request. If it did not, message us on WhatsApp or give us a call.',
+  subject: 'Quote request from the website',
+  invalid: { required: 'This field is required.', email: 'Please enter a valid email.', privacy: 'Please accept the privacy policy.' },
+  aside: 'Rather talk?', asideText: 'Call us or message us on WhatsApp.',
+  formPending: 'The form delivery service (Formspree or similar) still needs to be connected. Until then, sending opens the visitor\'s email app with the message ready.',
+};
+const labels = { name: c.name, company: c.company, email: c.email, phone: c.phone, product: c.product, mode: c.mode, place: c.place, date: c.date, message: c.msg };
 ---
-<Base lang={lang} page="quote" title={c.title} description={c.description}>
+<Base lang={lang} page="quote" title={c.title} description={c.description} waTopic={es ? 'un presupuesto' : 'a quote'} crumbs={[[c.h1, url('quote', lang)]]}>
   <section class="q">
     <div class="wrap q__grid">
       <div>
         <h1>{c.h1}</h1>
         <p class="lead">{c.lead}</p>
 
-        <form class="form" id="quote-form" novalidate={false}>
-          <fieldset>
-            <legend class="mono">01 · {c.s1}</legend>
-            <div class="row">
-              <label>{c.name} *<input name="name" autocomplete="name" required /></label>
-              <label>{c.company}<input name="company" autocomplete="organization" /></label>
-            </div>
-            <div class="row">
-              <label>{c.email} *<input type="email" name="email" autocomplete="email" required /></label>
-              <label>{c.phone}<input type="tel" name="phone" autocomplete="tel" /></label>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend class="mono">02 · {c.s2}</legend>
-            <div class="row">
-              <label>{c.product} *
-                <select name="product" required>
-                  <option value=""></option>
-                  {c.productOpts.map((o) => <option>{o}</option>)}
-                </select>
-              </label>
-              <label>{c.mode} *
-                <select name="mode" required>
-                  <option value=""></option>
-                  {c.modeOpts.map((o) => <option>{o}</option>)}
-                </select>
-              </label>
-            </div>
-            <div class="row">
-              <label>{c.type}<input name="type" placeholder={c.typePh} /></label>
-              <label>{c.place} *<input name="place" placeholder={c.placePh} required /></label>
-            </div>
-            <div class="row">
-              <label>{c.date}<input type="date" name="date" /></label>
-              <label>{c.people}<input type="number" name="people" min="1" step="1" inputmode="numeric" /></label>
-            </div>
-            <label>{c.size}<input name="size" placeholder={c.sizePh} /></label>
-            <label>{c.msg}<textarea name="message" rows="5"></textarea></label>
-          </fieldset>
+        <form class="form" id="quote-form" novalidate
+          data-endpoint={endpoint} data-email={company.email} data-subject={c.subject}
+          data-ok={c.ok} data-err={c.err} data-maildone={c.mailDone} data-sending={c.sending}
+          data-req={c.invalid.required} data-mailbad={c.invalid.email} data-priv={c.invalid.privacy}
+          data-labels={JSON.stringify(labels)}>
+          <div class="row">
+            <label>{c.name} *<input name="name" autocomplete="name" required /></label>
+            <label><span>{c.company} <small>{c.companyHint}</small></span><input name="company" autocomplete="organization" /></label>
+          </div>
+          <div class="row">
+            <label>{c.email} *<input type="email" name="email" autocomplete="email" required /></label>
+            <label>{c.phone} *<input type="tel" name="phone" autocomplete="tel" required /></label>
+          </div>
+          <div class="row">
+            <label>{c.product} *
+              <select name="product" required>
+                <option value=""></option>
+                {c.productOpts.map((o) => <option>{o}</option>)}
+              </select>
+            </label>
+            <label>{c.mode} *
+              <select name="mode" required>
+                <option value=""></option>
+                {c.modeOpts.map((o) => <option>{o}</option>)}
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>{c.place} *<input name="place" placeholder={c.placePh} required /></label>
+            <label><span>{c.date} <small>{c.dateHint}</small></span><input type="date" name="date" /></label>
+          </div>
+          <label>{c.msg} *<textarea name="message" rows="6" placeholder={c.msgPh} required></textarea></label>
 
           <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
 
-          <label class="check"><input type="checkbox" name="privacy" required /> <span>{c.privacy} <a href={url('privacy', lang)}>{c.privacyLink}</a> *</span></label>
+          <div class="priv">
+            <label class="check"><input type="checkbox" name="privacy" required /> <span>{c.privacy} <a href={url('privacy', lang)} target="_blank">{c.privacyLink}</a> *</span></label>
+            <p class="note">{c.privacyNote}</p>
+          </div>
 
+          {!endpoint && <p class="note">{c.mailNote}</p>}
           <button class="btn" type="submit">{c.send}</button>
-          <p class="notice" id="quote-notice" role="status" hidden>{c.notReady}</p>
+          <p class="status" id="quote-status" role="status" aria-live="polite" hidden></p>
         </form>
+        {!endpoint && preview && <div class="pend"><Pending text={c.formPending} /></div>}
       </div>
 
       <aside class="q__aside">
         <p class="mono">{c.aside}</p>
+        <p>{c.asideText}</p>
         <ul>
-          <li><a href={company.phoneHref}>{company.phone}</a></li>
-          <li><a href={waLink(lang)}>WhatsApp {company.whatsapp[lang].display}</a></li>
+          <li><a href={company.phoneHref}>{t.call}: {company.phone}</a></li>
+          <li><a href={waLink(lang, es ? 'un presupuesto' : 'a quote')} target="_blank" rel="noopener">{t.whatsapp}</a></li>
           <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
         </ul>
       </aside>
@@ -117,39 +132,116 @@ const c = es
 </Base>
 
 <script>
-  // El envío real se conectará en la Fase 6 (función del alojamiento,
-  // filtro antispam y email). Hasta entonces el formulario no envía nada.
   const form = document.getElementById('quote-form') as HTMLFormElement | null;
-  const notice = document.getElementById('quote-notice');
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    if (notice) notice.hidden = false;
-  });
+  const status = document.getElementById('quote-status') as HTMLElement | null;
+  if (form && status) {
+    const ds = form.dataset;
+    const labels = JSON.parse(ds.labels || '{}');
+    const w = window as any;
+
+    // Rellena producto y modalidad si vienen en el enlace (?producto=...&modo=...)
+    const params = new URLSearchParams(location.search);
+    const setSel = (name: string, val: string | null) => {
+      if (!val) return;
+      const sel = form.elements.namedItem(name) as HTMLSelectElement | null;
+      if (!sel) return;
+      const opt = Array.from(sel.options).find((o) => o.text.toLowerCase() === val.toLowerCase());
+      if (opt) sel.value = opt.value || opt.text;
+    };
+    setSel('product', params.get('producto'));
+    setSel('mode', params.get('modo'));
+
+    // Mensajes de validación en el idioma de la página
+    const msgFor = (el: HTMLInputElement) => {
+      if (el.type === 'checkbox') return ds.priv!;
+      if (el.validity.valueMissing) return ds.req!;
+      if (el.validity.typeMismatch) return ds.mailbad!;
+      return '';
+    };
+    form.querySelectorAll<HTMLInputElement>('input, select, textarea').forEach((el) => {
+      el.addEventListener('invalid', () => el.setCustomValidity(msgFor(el)));
+      el.addEventListener('input', () => el.setCustomValidity(''));
+      el.addEventListener('change', () => el.setCustomValidity(''));
+    });
+
+    const show = (text: string, kind: 'ok' | 'err' | 'info') => {
+      status.hidden = false;
+      status.textContent = text;
+      status.className = `status status--${kind}`;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      if (data.get('website')) return; // antispam
+      data.delete('website');
+      const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+
+      if (ds.endpoint) {
+        btn.disabled = true;
+        const old = btn.textContent;
+        btn.textContent = ds.sending!;
+        try {
+          data.set('_subject', ds.subject!);
+          data.set('page', location.pathname);
+          const res = await fetch(ds.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+          show(ds.ok!, 'ok');
+          form.reset();
+          w.stretchTrack?.('generate_lead', { form: 'quote', page: location.pathname });
+        } catch {
+          show(ds.err!, 'err');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = old;
+        }
+        return;
+      }
+
+      // Sin servicio de envío: correo del visitante con el mensaje preparado.
+      const lines: string[] = [];
+      for (const [k, v] of data.entries()) {
+        if (k === 'privacy' || !v) continue;
+        lines.push(`${labels[k] ?? k}: ${v}`);
+      }
+      const href = `mailto:${ds.email}?subject=${encodeURIComponent(ds.subject!)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      w.stretchTrack?.('quote_email_opened', { page: location.pathname });
+      location.href = href;
+      show(ds.maildone!, 'info');
+    });
+  }
 </script>
 
 <style>
-  .q { padding: var(--s5) 0; }
+  .q { padding: var(--s3) 0 var(--s5); }
   .q__grid { display: grid; grid-template-columns: 1fr 300px; gap: var(--s5); }
   .q h1 { margin-bottom: var(--s3); }
-  .form { display: grid; gap: var(--s4); margin-top: var(--s4); max-width: 760px; }
-  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s3); border-top: 1px solid var(--negro); padding-top: var(--s3); }
-  legend { padding: 0; margin-bottom: var(--s2); float: left; width: 100%; }
+  .form { display: grid; gap: var(--s3); margin-top: var(--s4); max-width: 760px; border-top: 1px solid var(--negro); padding-top: var(--s4); }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
   label { display: grid; gap: 6px; font-size: 14px; color: var(--texto-2); }
+  small { font-size: 13px; color: var(--texto-3); }
   input, select, textarea {
     font: inherit; font-size: 16px; color: var(--texto);
     background: #fff; border: 1px solid var(--piedra); border-radius: 0;
     padding: 12px 14px; width: 100%;
   }
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--bambu); outline-offset: 0; border-color: var(--bambu); }
+  .priv { display: grid; gap: 6px; }
   .check { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--texto); }
-  .check input { width: 18px; height: 18px; }
+  .check input { width: 18px; height: 18px; flex: none; }
+  .note { font-size: 14px; color: var(--texto-3); }
   .hp { position: absolute; left: -9999px; }
   .btn { justify-self: start; cursor: pointer; font-family: inherit; }
-  .notice { border: 1px dashed var(--bambu); background: #f3f4ee; padding: 12px 16px; font-size: 15px; }
-  .q__aside { border-top: 1px solid var(--negro); padding-top: var(--s2); align-self: start; position: sticky; top: 110px; }
-  .q__aside ul { list-style: none; margin: 12px 0 0; padding: 0; line-height: 2.1; }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .status { padding: 12px 16px; font-size: 15px; border: 1px solid var(--linea); }
+  .status--ok { border-color: var(--bambu); background: #eef1e6; }
+  .status--err { border-color: #a33; background: #fbebeb; }
+  .status--info { border-color: var(--piedra); background: #f1f0eb; }
+  .pend { margin-top: var(--s3); max-width: 760px; }
+  .q__aside { border-top: 1px solid var(--negro); padding-top: var(--s2); align-self: start; position: sticky; top: 110px; display: grid; gap: 8px; }
+  .q__aside p:not(.mono) { color: var(--texto-2); font-size: 15px; }
+  .q__aside ul { list-style: none; margin: 4px 0 0; padding: 0; line-height: 2.1; }
   .q__aside a { text-decoration: none; border-bottom: 1px solid var(--linea); }
   @media (max-width: 900px) { .q__grid { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; } .q__aside { position: static; } }
 </style>

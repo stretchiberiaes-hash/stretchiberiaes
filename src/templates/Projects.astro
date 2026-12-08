@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Pending from '../components/Pending.astro';
+import YouTube from '../components/YouTube.astro';
+import { url, ui, productKeys, type Lang } from '../i18n/site';
+import { projects } from '../i18n/projects';
+import { products } from '../i18n/products';
+import { videos } from '../i18n/videos';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const preview = import.meta.env.PUBLIC_PREVIEW !== 'false';
+const t = ui[lang];
+const groups = productKeys
+  .map((k) => ({ k, label: t.productNav.find(([key]) => key === k)![1], items: projects.filter((p) => p.category === k) }))
+  .filter((g) => g.items.length);
+---
+<Base lang={lang} page="projects"
+  title={es ? 'Proyectos: estructuras de bambú, carpas elásticas y lycras' : 'Projects: bamboo structures, stretch tents and Lycra'}
+  description={es ? 'Montajes reales de Stretch: estructuras de bambú, carpas elásticas, lycras de sombra y escenografía textil en terrazas, plazas, calles y recintos de eventos.' : 'Real Stretch installations: bamboo structures, stretch tents, Lycra shade sails and textile set design on terraces, squares, streets and event sites.'}
+  waTopic={es ? 'un proyecto parecido a los de la web' : 'a project like the ones on the website'}
+  crumbs={[[es ? 'Proyectos' : 'Projects', url('projects', lang)]]}>
+  <section class="p-head">
+    <div class="wrap">
+      <h1>{es ? 'Proyectos' : 'Projects'}</h1>
+      <p class="lead">{es ? 'Montajes reales hechos por nuestro equipo. Cada ficha reúne las fotos de una misma instalación y explica qué se usó.' : 'Real installations by our own team. Each page brings together the photos of one installation and explains what was used.'}</p>
+      <nav class="filter" aria-label={es ? 'Categorías' : 'Categories'}>
+        {groups.map((g) => <a href={`#${g.k}`}>{g.label} <span class="mono">{g.items.length}</span></a>)}
+      </nav>
+    </div>
+  </section>
+
+  {groups.map((g, i) => (
+    <section class="section section--tight" id={g.k}>
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">0{i + 1}</span><div><h2>{g.label}</h2><p class="sub"><a class="link-arrow" href={url(g.k, lang)}>{es ? 'Ver la solución' : 'See the solution'} →</a></p></div></div>
+        <div class="grid-3">{g.items.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+      </div>
+    </section>
+  ))}
+
+  {(videos.length > 0 || preview) && (
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">{es ? 'Vídeo' : 'Video'}</span><h2>{es ? 'Vídeos' : 'Videos'}</h2></div>
+        {videos.length > 0
+          ? <div class="grid-2">{videos.map((v) => <YouTube id={v.id} title={v[lang]} lang={lang} />)}</div>
+          : <Pending text={es ? 'Vídeos de montajes: subirlos al canal de YouTube de Stretch y pasar los enlaces. Esta sección no aparece en la web publicada mientras no haya vídeos.' : 'Installation videos: upload them to the Stretch YouTube channel and send the links. This section does not appear on the live site until there are videos.'} />}
+      </div>
+    </section>
+  )}
+  {preview && <div class="wrap"><Pending text={es ? 'Para completar las fichas: lugar, fecha, tipo de evento y permiso de cada cliente.' : 'To complete the project pages: location, date, type of event and each client\'s permission.'} /></div>}
+
+  <CtaBand lang={lang}
+    title={es ? 'Quieres algo parecido' : 'Want something similar'}
+    text={es ? 'Dinos qué proyecto te ha gustado y cómo es tu espacio. Te proponemos una instalación adaptada.' : 'Tell us which project caught your eye and what your space is like. We will propose an installation to suit it.'}
+    topic={es ? 'un proyecto parecido a los de la web' : 'a project like the ones on the website'}
+    button={es ? 'Solicitar presupuesto' : 'Request a quote'} />
+</Base>
+
+<style>
+  .p-head { padding: var(--s4) 0 var(--s4); }
+  .p-head .wrap { display: grid; gap: var(--s3); }
+  .filter { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s1); }
+  .filter a { text-decoration: none; border: 1px solid var(--linea); padding: 8px 14px; font-size: 15px; }
+  .filter a:hover { border-color: var(--negro); }
+  .filter .mono { margin-left: 6px; }
+  .sub { margin-top: var(--s2); }
+</style>

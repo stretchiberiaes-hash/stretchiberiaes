@@ -4,10 +4,11 @@
 interface Props { text: string }
 const { text } = Astro.props;
 const preview = import.meta.env.PUBLIC_PREVIEW !== 'false';
+const en = Astro.url.pathname.startsWith('/en/');
 ---
 {preview && (
   <aside class="pending">
-    <span class="mono">Pendiente</span>
+    <span class="mono">{en ? 'Pending' : 'Pendiente'}</span>
     <span>{text}</span>
   </aside>
 )}

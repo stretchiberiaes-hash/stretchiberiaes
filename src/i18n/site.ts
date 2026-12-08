@@ -1,22 +1,21 @@
 // Datos de empresa y rutas. Todo lo que aparece aquí está verificado en
-// stretch.pt o confirmado por Stretch (ver documento maestro). No añadir
-// datos sin confirmar.
+// stretch.pt, en el catálogo de Stretch o confirmado por Xana (ver documento
+// maestro). No añadir datos sin confirmar.
 
 export type Lang = 'es' | 'en';
+
+// Teléfono comercial único (confirmado por Xana el 8 dic 2026): se usa para
+// llamadas y WhatsApp en todas las páginas y en los dos idiomas.
+const PHONE_E164 = '+34697774602';
 
 export const company = {
   name: 'Stretch Organic Structures',
   shortName: 'Stretch',
-  phone: '+351 917 224 866',
-  phoneHref: 'tel:+351917224866',
-  // WhatsApp por idioma: la web española usa el móvil de España (confirmado
-  // por Xana el 8 dic 2026); la inglesa mantiene el de Portugal.
-  whatsapp: {
-    es: { display: '+34 697 774 602', url: 'https://wa.me/34697774602' },
-    en: { display: '+351 917 224 866', url: 'https://wa.me/351917224866' },
-  },
-  // Email actual publicado en stretch.pt. Cambiar a info@stretchiberia.es
-  // cuando el buzón de IONOS esté activo.
+  phone: '+34 697 774 602',
+  phoneE164: PHONE_E164,
+  phoneHref: `tel:${PHONE_E164}`,
+  whatsappBase: `https://wa.me/${PHONE_E164.replace('+', '')}`,
+  // Email confirmado. Cambiar a info@stretchiberia.es si se crea ese buzón.
   email: 'stretch.iberia@gmail.com',
   factory: 'Barcelos, Portugal',
   office: 'Seixal, Portugal',
@@ -32,10 +31,13 @@ export const routes = {
   home: { es: '/es/', en: '/en/' },
   bamboo: { es: '/es/estructuras-bambu/', en: '/en/bamboo-structures/' },
   tents: { es: '/es/carpas-elasticas/', en: '/en/stretch-tents/' },
+  lycra: { es: '/es/lonas-lycra/', en: '/en/lycra-shade-sails/' },
+  decor: { es: '/es/iluminacion-decoracion/', en: '/en/lighting-decor/' },
   sale: { es: '/es/venta-carpas/', en: '/en/stretch-tents-for-sale/' },
   hire: { es: '/es/alquiler-carpas/', en: '/en/stretch-tent-hire/' },
   projects: { es: '/es/proyectos/', en: '/en/projects/' },
   about: { es: '/es/sobre-stretch/', en: '/en/about/' },
+  faq: { es: '/es/preguntas-frecuentes/', en: '/en/faq/' },
   quote: { es: '/es/presupuesto/', en: '/en/quote/' },
   contact: { es: '/es/contacto/', en: '/en/contact/' },
   legal: { es: '/es/aviso-legal/', en: '/en/legal-notice/' },
@@ -44,74 +46,120 @@ export const routes = {
 } as const;
 
 export type RouteKey = keyof typeof routes;
+export type ProductKey = 'bamboo' | 'tents' | 'lycra' | 'decor';
+export const productKeys: ProductKey[] = ['bamboo', 'tents', 'lycra', 'decor'];
 
 export const ui = {
   es: {
-    nav: [
+    products: 'Productos',
+    productNav: [
       ['bamboo', 'Estructuras de bambú'],
       ['tents', 'Carpas elásticas'],
-      ['sale', 'Venta'],
+      ['lycra', 'Lycras y sombra'],
+      ['decor', 'Iluminación y decoración'],
+    ] as [RouteKey, string][],
+    nav: [
+      ['sale', 'Fabricación y venta'],
       ['hire', 'Alquiler'],
       ['projects', 'Proyectos'],
       ['about', 'Sobre Stretch'],
     ] as [RouteKey, string][],
     cta: 'Pedir presupuesto',
+    ctaShort: 'Presupuesto',
+    call: 'Llamar',
     menu: 'Menú',
     other: 'EN',
     otherLabel: 'English',
-    whatsapp: 'Escríbenos por WhatsApp',
+    whatsapp: 'Contactar por WhatsApp',
     whatsappShort: 'WhatsApp',
-    whatsappText: 'Hola, quiero información sobre',
-    footerLine: 'Estructuras de bambú y carpas elásticas, fabricadas a medida.',
+    whatsappHello: 'Hola, os escribo desde la web de Stretch.',
+    whatsappAbout: 'Me interesa:',
+    footerLine: 'Diseño, fabricación, venta, alquiler y montaje de estructuras de bambú, carpas elásticas y lycras.',
     factory: 'Fábrica',
     office: 'Oficina',
     contact: 'Contacto',
+    company: 'Empresa',
     legal: 'Legal',
+    companyLinks: [
+      ['about', 'Sobre Stretch'],
+      ['projects', 'Proyectos'],
+      ['faq', 'Preguntas frecuentes'],
+      ['contact', 'Contacto'],
+    ] as [RouteKey, string][],
     legalLinks: [
       ['legal', 'Aviso legal'],
       ['privacy', 'Privacidad'],
       ['cookies', 'Cookies'],
     ] as [RouteKey, string][],
-    pt: 'Versão em português',
-    preview: 'Vista previa privada. Contenido y fotos en preparación.',
+    pt: 'Versão em português (stretch.pt)',
+    preview: 'Vista previa privada. No está publicada.',
     photoPending: 'Foto pendiente',
     skip: 'Saltar al contenido',
+    home: 'Inicio',
   },
   en: {
-    nav: [
+    products: 'Products',
+    productNav: [
       ['bamboo', 'Bamboo structures'],
       ['tents', 'Stretch tents'],
-      ['sale', 'Buy'],
+      ['lycra', 'Lycra and shade sails'],
+      ['decor', 'Lighting and decor'],
+    ] as [RouteKey, string][],
+    nav: [
+      ['sale', 'Manufacturing and sales'],
       ['hire', 'Hire'],
       ['projects', 'Projects'],
       ['about', 'About'],
     ] as [RouteKey, string][],
     cta: 'Request a quote',
+    ctaShort: 'Get a quote',
+    call: 'Call',
     menu: 'Menu',
     other: 'ES',
     otherLabel: 'Español',
-    whatsapp: 'Message us on WhatsApp',
+    whatsapp: 'Contact us on WhatsApp',
     whatsappShort: 'WhatsApp',
-    whatsappText: 'Hello, I would like information about',
-    footerLine: 'Bamboo structures and stretch tents, made to measure.',
+    whatsappHello: 'Hello, I am writing from the Stretch website.',
+    whatsappAbout: 'I am interested in:',
+    footerLine: 'Design, manufacture, sale, hire and installation of bamboo structures, stretch tents and Lycra.',
     factory: 'Factory',
     office: 'Office',
     contact: 'Contact',
+    company: 'Company',
     legal: 'Legal',
+    companyLinks: [
+      ['about', 'About Stretch'],
+      ['projects', 'Projects'],
+      ['faq', 'FAQ'],
+      ['contact', 'Contact'],
+    ] as [RouteKey, string][],
     legalLinks: [
       ['legal', 'Legal notice'],
       ['privacy', 'Privacy'],
       ['cookies', 'Cookies'],
     ] as [RouteKey, string][],
-    pt: 'Versão em português',
-    preview: 'Private preview. Content and photos in progress.',
+    pt: 'Versão em português (stretch.pt)',
+    preview: 'Private preview. Not published.',
     photoPending: 'Photo pending',
     skip: 'Skip to content',
+    home: 'Home',
   },
 };
 
 export const url = (key: RouteKey, lang: Lang) => routes[key][lang];
 
-// Enlace de WhatsApp con mensaje inicial opcional.
-export const waLink = (lang: Lang, text?: string) =>
-  company.whatsapp[lang].url + (text ? `?text=${encodeURIComponent(text)}` : '');
+// Enlace del formulario con el producto y la modalidad ya elegidos.
+export const quoteUrl = (lang: Lang, product?: string, mode?: string) => {
+  const q = new URLSearchParams();
+  if (product) q.set('producto', product);
+  if (mode) q.set('modo', mode);
+  const s = q.toString();
+  return routes.quote[lang] + (s ? `?${s}` : '');
+};
+
+// Enlace de WhatsApp con un mensaje inicial adaptado a la página.
+export const waLink = (lang: Lang, topic?: string) => {
+  const t = ui[lang];
+  const text = topic ? `${t.whatsappHello} ${t.whatsappAbout} ${topic}.` : t.whatsappHello;
+  return `${company.whatsappBase}?text=${encodeURIComponent(text)}`;
+};

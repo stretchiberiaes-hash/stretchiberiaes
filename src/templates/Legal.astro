@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Pending from '../components/Pending.astro';
+import { url, company, type Lang } from '../i18n/site';
+
+interface Props { lang: Lang; kind: 'legal' | 'privacy' | 'cookies' }
+const { lang, kind } = Astro.props;
+const es = lang === 'es';
+const missing = es
+  ? 'Faltan la razón social, el NIF y el domicilio fiscal de la empresa. Sin estos datos el aviso legal no está completo y la web no debe publicarse.'
+  : 'The company\'s legal name, tax number and registered address are missing. Without them the legal notice is incomplete and the site must not go live.';
+
+const T = {
+  legal: es ? 'Aviso legal' : 'Legal notice',
+  privacy: es ? 'Política de privacidad' : 'Privacy policy',
+  cookies: es ? 'Política de cookies' : 'Cookie policy',
+}[kind];
+---
+<Base lang={lang} page={kind} title={T} description={es ? `${T} de Stretch Organic Structures.` : `${T} for Stretch Organic Structures.`} crumbs={[[T, url(kind, lang)]]}>
+  <section class="legal">
+    <div class="wrap">
+      <h1>{T}</h1>
+      <div class="txt">
+        {kind === 'legal' && (es ? (
+          <>
+            <h2>Titular del sitio web</h2>
+            <p>Este sitio web, stretchiberia.es, pertenece a Stretch Organic Structures.</p>
+            <Pending text={missing} />
+            <p>Contacto: {company.email} · {company.phone}.</p>
+            <h2>Objeto</h2>
+            <p>El sitio informa sobre las estructuras de bambú, carpas elásticas, lycras, iluminación y decoración que Stretch diseña, fabrica, vende, alquila y monta, y permite solicitar presupuesto.</p>
+            <h2>Propiedad intelectual</h2>
+            <p>Los textos, fotografías, vídeos, logotipos y diseño de este sitio pertenecen a Stretch Organic Structures o se usan con autorización. No se pueden reproducir sin permiso por escrito.</p>
+            <h2>Responsabilidad</h2>
+            <p>La información de la web es orientativa. Precios, plazos y características de cada trabajo se concretan en el presupuesto.</p>
+            <h2>Enlaces</h2>
+            <p>La web enlaza con servicios de terceros como WhatsApp o YouTube. Stretch no es responsable de su contenido ni de sus políticas.</p>
+          </>
+        ) : (
+          <>
+            <h2>Website owner</h2>
+            <p>This website, stretchiberia.es, belongs to Stretch Organic Structures.</p>
+            <Pending text={missing} />
+            <p>Contact: {company.email} · {company.phone}.</p>
+            <h2>Purpose</h2>
+            <p>The site provides information about the bamboo structures, stretch tents, Lycra, lighting and decor that Stretch designs, manufactures, sells, hires out and installs, and lets visitors request a quote.</p>
+            <h2>Intellectual property</h2>
+            <p>The text, photographs, videos, logos and design of this site belong to Stretch Organic Structures or are used with permission. They may not be reproduced without written consent.</p>
+            <h2>Liability</h2>
+            <p>The information on this site is for guidance. Prices, lead times and specifications for each job are set out in the quote.</p>
+            <h2>Links</h2>
+            <p>The site links to third-party services such as WhatsApp and YouTube. Stretch is not responsible for their content or policies.</p>
+          </>
+        ))}
+
+        {kind === 'privacy' && (es ? (
+          <>
+            <h2>Responsable del tratamiento</h2>
+            <p>Stretch Organic Structures. Contacto: {company.email} · {company.phone}.</p>
+            <Pending text={missing} />
+            <h2>Qué datos recogemos</h2>
+            <p>Los que nos das al pedir presupuesto o al contactar con nosotros: nombre, empresa, email, teléfono, ubicación y fecha del proyecto, y la descripción de lo que necesitas.</p>
+            <h2>Para qué los usamos</h2>
+            <p>Solo para responder a tu solicitud, preparar el presupuesto y, si lo aceptas, gestionar el trabajo. No los usamos para enviarte publicidad ni los cedemos a terceros para ese fin.</p>
+            <h2>Base legal</h2>
+            <p>Tu consentimiento al enviar la solicitud y, si contratas, la ejecución del contrato.</p>
+            <h2>Cuánto tiempo los guardamos</h2>
+            <p>Mientras dure la relación y, después, el tiempo que exija la ley para atender posibles responsabilidades.</p>
+            <h2>Quién más puede tratarlos</h2>
+            <p>Los proveedores que usamos para recibir los mensajes (correo electrónico y, si se activa, el servicio de envío del formulario). Si nos escribes por WhatsApp, se aplica también la política de privacidad de WhatsApp.</p>
+            <h2>Tus derechos</h2>
+            <p>Puedes pedir el acceso, la rectificación, la supresión, la limitación o la portabilidad de tus datos, u oponerte a su tratamiento, escribiendo a {company.email}. También puedes reclamar ante la autoridad de protección de datos que corresponda.</p>
+          </>
+        ) : (
+          <>
+            <h2>Data controller</h2>
+            <p>Stretch Organic Structures. Contact: {company.email} · {company.phone}.</p>
+            <Pending text={missing} />
+            <h2>What data we collect</h2>
+            <p>The data you give us when requesting a quote or contacting us: name, company, email, phone, project location and date, and the description of what you need.</p>
+            <h2>What we use it for</h2>
+            <p>Only to reply to your request, prepare the quote and, if you accept, manage the job. We do not use it for advertising or pass it to third parties for that purpose.</p>
+            <h2>Legal basis</h2>
+            <p>Your consent when you send the request and, if you go ahead, the performance of the contract.</p>
+            <h2>How long we keep it</h2>
+            <p>For as long as the relationship lasts and, after that, for the period required by law.</p>
+            <h2>Who else may process it</h2>
+            <p>The providers we use to receive messages (email and, once enabled, the form delivery service). If you message us on WhatsApp, WhatsApp's own privacy policy also applies.</p>
+            <h2>Your rights</h2>
+            <p>You can request access to, correction, deletion, restriction or portability of your data, or object to its processing, by writing to {company.email}. You can also complain to the relevant data protection authority.</p>
+          </>
+        ))}
+
+        {kind === 'cookies' && (es ? (
+          <>
+            <h2>Qué usa esta web</h2>
+            <p>La web no instala cookies publicitarias. Guarda en tu navegador si has aceptado o rechazado la medición, para no volver a preguntarte.</p>
+            <h2>Medición de visitas</h2>
+            <p>Si se activa Google Analytics, solo se carga después de que lo aceptes en el aviso de cookies. Sirve para saber cuántas personas visitan la web y qué páginas consultan. Puedes rechazarlo y la web funciona igual.</p>
+            <h2>Vídeos</h2>
+            <p>Los vídeos de YouTube se cargan desde youtube-nocookie.com y solo cuando pulsas para verlos.</p>
+            <h2>Cómo cambiar tu elección</h2>
+            <p>Borra los datos de este sitio en tu navegador y la web te volverá a preguntar.</p>
+          </>
+        ) : (
+          <>
+            <h2>What this site uses</h2>
+            <p>This site does not set advertising cookies. It stores in your browser whether you accepted or declined analytics, so you are not asked again.</p>
+            <h2>Analytics</h2>
+            <p>If Google Analytics is enabled, it only loads after you accept it in the cookie notice. It tells us how many people visit the site and which pages they read. You can decline and the site works just the same.</p>
+            <h2>Videos</h2>
+            <p>YouTube videos load from youtube-nocookie.com and only when you click to play them.</p>
+            <h2>Changing your choice</h2>
+            <p>Clear this site's data in your browser and you will be asked again.</p>
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { padding: var(--s3) 0 var(--s5); }
+  .txt { max-width: 760px; margin-top: var(--s4); display: grid; gap: var(--s2); }
+  .txt h2 { font-size: 22px; margin-top: var(--s3); }
+  .txt p { color: var(--texto-2); }
+</style>

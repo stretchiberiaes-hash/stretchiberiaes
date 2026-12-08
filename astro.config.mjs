@@ -8,5 +8,5 @@ export default defineConfig({
   site: 'https://stretchiberia.es',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
 });

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Pending from '../components/Pending.astro';
+import { url, quoteUrl, waLink, ui, company, type Lang } from '../i18n/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const t = ui[lang];
+---
+<Base lang={lang} page="contact"
+  title={es ? 'Contacto' : 'Contact'}
+  description={es ? `Contacta con Stretch por teléfono o WhatsApp (${company.phone}) o por email. Fábrica en Barcelos y oficina en Seixal, Portugal.` : `Contact Stretch by phone or WhatsApp (${company.phone}) or email. Factory in Barcelos and office in Seixal, Portugal.`}
+  waTopic={es ? 'un proyecto' : 'a project'} crumbs={[[es ? 'Contacto' : 'Contact', url('contact', lang)]]}>
+  <section class="c-head">
+    <div class="wrap c-grid">
+      <div>
+        <h1>{es ? 'Contacto' : 'Contact'}</h1>
+        <p class="lead">{es ? 'Llámanos, escríbenos por WhatsApp o envíanos la solicitud de presupuesto. Si ya tienes fecha, lugar o medidas, el formulario es la vía más rápida.' : 'Call us, message us on WhatsApp or send a quote request. If you already have a date, venue or dimensions, the form is the quickest way.'}</p>
+        <div class="actions">
+          <a class="btn" href={quoteUrl(lang)}>{t.cta}</a>
+          <a class="btn btn--ghost" href={waLink(lang)} target="_blank" rel="noopener">{t.whatsapp}</a>
+        </div>
+      </div>
+      <dl class="contact">
+        <div><dt class="mono">{es ? 'Teléfono' : 'Phone'}</dt><dd><a href={company.phoneHref}>{company.phone}</a></dd></div>
+        <div><dt class="mono">WhatsApp</dt><dd><a href={waLink(lang)} target="_blank" rel="noopener">{company.phone}</a></dd></div>
+        <div><dt class="mono">Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
+        <div><dt class="mono">{t.factory}</dt><dd>{company.factory}</dd></div>
+        <div><dt class="mono">{t.office}</dt><dd>{company.office}</dd></div>
+      </dl>
+    </div>
+    <div class="wrap pend"><Pending text={es ? 'Direcciones completas de fábrica y oficina y horario de atención.' : 'Full factory and office addresses and opening hours.'} /></div>
+  </section>
+  <CtaBand lang={lang} title={es ? 'Cuéntanos tu proyecto' : 'Tell us about your project'} text={es ? 'Te respondemos con una propuesta y un presupuesto, sin compromiso.' : 'We will reply with a proposal and a quote, with no obligation.'} topic={es ? 'un proyecto' : 'a project'} />
+</Base>
+
+<style>
+  .c-head { padding: var(--s3) 0 0; }
+  .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: start; }
+  .c-grid > div { display: grid; gap: var(--s3); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact { margin: 0; border-top: 1px solid var(--negro); }
+  .contact > div { display: grid; grid-template-columns: 140px 1fr; padding: 18px 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
+  .contact dd { margin: 0; font-size: 20px; }
+  .contact a { text-decoration: none; border-bottom: 1px solid var(--negro); }
+  .contact a:hover { color: var(--bambu); border-color: var(--bambu); }
+  .pend { margin-top: var(--s4); }
+  @media (max-width: 900px) { .c-grid { grid-template-columns: 1fr; gap: var(--s4); } }
+  @media (max-width: 560px) { .contact > div { grid-template-columns: 1fr; gap: 4px; } }
+</style>

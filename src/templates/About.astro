@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import DataStrip from '../components/DataStrip.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Pending from '../components/Pending.astro';
+import { url, productKeys, company, type Lang } from '../i18n/site';
+import { ph } from '../i18n/photos';
+import { products } from '../i18n/products';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const c = es ? {
+  title: 'Sobre Stretch: diseño, fabricación y montaje de estructuras textiles',
+  description: 'Stretch Organic Structures diseña, fabrica y monta estructuras de bambú, carpas elásticas y lycras. Fábrica en Barcelos y oficina en Seixal (Portugal). Trabajamos en todo Portugal y fuera del país.',
+  h1: 'Sobre Stretch',
+  lead: 'Stretch Organic Structures diseña, fabrica, vende, alquila y monta estructuras de bambú, carpas elásticas y lycras tensadas.',
+  strip: [
+    { label: 'Fábrica', value: company.factory },
+    { label: 'Oficina', value: 'Seixal, zona de Lisboa' },
+    { label: 'Ámbito', value: 'Portugal e internacional' },
+    { label: 'Modalidad', value: 'Venta o alquiler' },
+  ],
+  whoTitle: 'Quiénes somos',
+  who: [
+    'Somos un equipo que trabaja con bambú y tejido tensado. Los proyectos se preparan desde la oficina de Seixal, en la zona de Lisboa; se fabrican en nuestra fábrica de Barcelos, en el norte de Portugal; y los monta nuestro propio equipo.',
+    'Trabajamos en todo Portugal y también fuera del país, en eventos, hostelería, espacios públicos y proyectos a medida.',
+  ],
+  howTitle: 'Cómo trabajamos',
+  how: [
+    ['Diseño', 'Cada estructura parte del lugar y del uso. Medimos, proponemos y, cuando hace falta, modelamos la estructura en 3D.'],
+    ['Fabricación', 'En Barcelos fabricamos las carpas y preparamos las estructuras de bambú y los conectores metálicos galvanizados que las unen.'],
+    ['Montaje', 'El montaje lo hace nuestro equipo, desde la estructura hasta el tensado del tejido y la iluminación.'],
+  ],
+  linesTitle: 'Lo que hacemos',
+  pending: 'Para completar esta página: año de inicio e historia de la empresa, fotos del equipo y de la fábrica de Barcelos.',
+  ctaTitle: 'Cuéntanos tu proyecto',
+  ctaText: 'Te respondemos con una propuesta y un presupuesto, sin compromiso.',
+} : {
+  title: 'About Stretch: design, manufacture and installation of textile structures',
+  description: 'Stretch Organic Structures designs, builds and installs bamboo structures, stretch tents and Lycra. Factory in Barcelos and office in Seixal, Portugal. We work across Portugal and abroad.',
+  h1: 'About Stretch',
+  lead: 'Stretch Organic Structures designs, manufactures, sells, hires out and installs bamboo structures, stretch tents and tensioned Lycra.',
+  strip: [
+    { label: 'Factory', value: company.factory },
+    { label: 'Office', value: 'Seixal, Lisbon area' },
+    { label: 'Coverage', value: 'Portugal and abroad' },
+    { label: 'Options', value: 'Buy or hire' },
+  ],
+  whoTitle: 'Who we are',
+  who: [
+    'We are a team that works with bamboo and tensioned fabric. Projects are prepared at our office in Seixal, in the Lisbon area; built at our factory in Barcelos, in the north of Portugal; and installed by our own team.',
+    'We work across Portugal and abroad, on events, hospitality, public spaces and bespoke projects.',
+  ],
+  howTitle: 'How we work',
+  how: [
+    ['Design', 'Every structure starts from the site and its use. We measure, propose and, where needed, model the structure in 3D.'],
+    ['Manufacture', 'In Barcelos we make the tents and prepare the bamboo structures and the galvanised steel connectors that join them.'],
+    ['Installation', 'Our own team installs everything, from the frame to tensioning the fabric and the lighting.'],
+  ],
+  linesTitle: 'What we make',
+  pending: 'To complete this page: year founded and company story, photos of the team and the Barcelos factory.',
+  ctaTitle: 'Tell us about your project',
+  ctaText: 'We will reply with a proposal and a quote, with no obligation.',
+};
+const howImgs = ['conectoresTaller', 'conectores', 'montajeRojas'] as const;
+---
+<Base lang={lang} page="about" title={c.title} description={c.description} waTopic={es ? 'un proyecto' : 'a project'} crumbs={[[c.h1, url('about', lang)]]}>
+  <section class="a-head">
+    <div class="wrap a-head__grid">
+      <div>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+      </div>
+      <Photo {...ph('canas', lang)} ratio="4 / 5" lang={lang} eager sizes="(max-width: 900px) 100vw, 40vw" />
+    </div>
+  </section>
+  <div class="wrap"><DataStrip items={c.strip} /></div>
+
+  <section class="section">
+    <div class="wrap who">
+      <h2>{c.whoTitle}</h2>
+      <div class="who__body">{c.who.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">01</span><h2>{c.howTitle}</h2></div>
+      <ol class="how">
+        {c.how.map(([h, p], i) => (
+          <li>
+            <Photo {...ph(howImgs[i], lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 33vw" />
+            <span class="mono">0{i + 1}</span>
+            <h3>{h}</h3>
+            <p>{p}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="extra"><Photo {...ph('velaAzul', lang)} ratio="16 / 7" lang={lang} sizes="100vw" position="center 40%" /></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">02</span><h2>{c.linesTitle}</h2></div>
+      <ul class="lines">
+        {productKeys.map((k) => <li><a href={url(k, lang)}><strong>{products[k][lang].h1}</strong><span>{products[k][lang].lead}</span><span aria-hidden="true">→</span></a></li>)}
+      </ul>
+      <div class="pend"><Pending text={c.pending} /></div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={c.ctaTitle} text={c.ctaText} topic={es ? 'un proyecto' : 'a project'} />
+</Base>
+
+<style>
+  .a-head { padding: var(--s3) 0 var(--s4); }
+  .a-head__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s5); align-items: end; }
+  .a-head__grid > div { display: grid; gap: var(--s3); }
+  @media (max-width: 900px) { .a-head__grid { grid-template-columns: 1fr; gap: var(--s3); } }
+  .who { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--s5); }
+  .who__body { display: grid; gap: var(--s2); font-size: 19px; color: var(--texto-2); }
+  @media (max-width: 900px) { .who { grid-template-columns: 1fr; gap: var(--s3); } }
+  .how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .how li { display: grid; gap: 10px; align-content: start; }
+  .how .mono { margin-top: 8px; }
+  .how p { color: var(--texto-2); font-size: 16px; }
+  @media (max-width: 900px) { .how { grid-template-columns: 1fr; } }
+  .extra { margin-top: var(--s4); }
+  .lines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--negro); }
+  .lines a { display: grid; grid-template-columns: 260px 1fr auto; gap: var(--s3); padding: 20px 0; border-bottom: 1px solid var(--linea); text-decoration: none; align-items: baseline; }
+  .lines a:hover strong { color: var(--bambu); }
+  .lines strong { font-weight: 500; font-size: 20px; }
+  .lines span { color: var(--texto-2); font-size: 15px; }
+  @media (max-width: 700px) { .lines a { grid-template-columns: 1fr; gap: 6px; } }
+  .pend { margin-top: var(--s4); }
+</style>
