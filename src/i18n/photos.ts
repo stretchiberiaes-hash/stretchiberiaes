@@ -22,6 +22,7 @@ import triangulos from '../assets/fotos/lycra-triangulos-aerea.jpg';
 import calleRoja from '../assets/fotos/calle-velas-rojas.jpg';
 import calleNoche from '../assets/fotos/calle-velas-noche.jpg';
 import ondas from '../assets/fotos/lycra-ondas-taller.jpg';
+import cupula from '../assets/fotos/cupula-laberinto-rojo.jpg';
 
 export const photos = {
   pabellon: { src: pabellon, es: 'Pabellón de bambú con cubierta textil y un tipi de bambú en una terraza urbana', en: 'Bamboo pavilion with a fabric roof and a bamboo tipi on a city rooftop terrace' },
@@ -44,6 +45,7 @@ export const photos = {
   calleRoja: { src: calleRoja, es: 'Calle empinada con velas rojas, naranjas y amarillas tendidas entre las casas', en: 'Steep street with red, orange and yellow sails strung between the houses' },
   calleNoche: { src: calleNoche, es: 'Calle al anochecer con velas de colores tendidas entre las fachadas', en: 'Street at dusk with coloured sails strung between the facades' },
   ondas: { src: ondas, es: 'Lycras de colores tensadas en ondas sobre una estructura de varilla, en el taller', en: 'Coloured lycra stretched in waves over a rod frame, in the workshop' },
+  cupula: { src: cupula, es: 'Interior de una cúpula geodésica con paneles de tela roja estampada que forman un laberinto, con visitantes', en: 'Inside a geodesic dome with printed red fabric panels forming a maze, with visitors' },
   canas: { src: canas, es: 'Cañas de bambú apiladas en un contenedor', en: 'Bamboo poles stacked in a shipping container' },
 };
 
