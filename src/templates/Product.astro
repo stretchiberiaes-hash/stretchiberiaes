@@ -85,6 +85,40 @@ const serviceSchema = {
     </div>
   </section>
 
+  {kind === 'bamboo' && (
+    <section class="conn">
+      <div class="wrap conn__grid">
+        <div class="conn__text">
+          <p class="mono">{es ? 'Novedad a nivel mundial · Fabricación propia' : 'A world first · Made in-house'}</p>
+          <h2>{es ? 'Conectores Stretch: el sistema que convierte el bambú en una estructura modular' : 'Stretch connectors: the system that turns bamboo into a modular structure'}</h2>
+          {es ? (
+            <>
+              <p>Hemos desarrollado nuestro propio sistema de conectores metálicos para bambú y lo fabricamos en Barcelos. Es una novedad a nivel mundial: las cañas encajan en piezas de acero galvanizado que unen pilares, vigas y diagonales, y la estructura se monta por módulos.</p>
+              <p>Así conseguimos construcciones de bambú seguras, que se combinan en cubos, pórticos, trípodes o cubiertas de varios módulos, y que se desmontan para volver a montarse en otro lugar.</p>
+            </>
+          ) : (
+            <>
+              <p>We have developed our own steel connector system for bamboo, and we make it in Barcelos. It is a world first: the poles fit into galvanised steel pieces that join posts, beams and braces, and the structure is assembled in modules.</p>
+              <p>The result is safe bamboo construction that can be combined into cubes, frames, tripods or multi-module canopies, and taken down to be put up again somewhere else.</p>
+            </>
+          )}
+          <ul>
+            <li>{es ? 'Diseñados y fabricados por Stretch' : 'Designed and made by Stretch'}</li>
+            <li>{es ? 'Acero galvanizado' : 'Galvanised steel'}</li>
+            <li>{es ? 'Uniones para cubos, pórticos en A, trípodes y cubiertas modulares' : 'Joints for cubes, A-frames, tripods and modular canopies'}</li>
+            <li>{es ? 'Cada pieza lleva grabada la marca Stretch' : 'Every piece is engraved with the Stretch mark'}</li>
+          </ul>
+          <a class="btn btn--light" href={quoteUrl(lang, d.formValue)}>{es ? 'Diseñemos tu estructura' : 'Let us design your structure'}</a>
+        </div>
+        <div class="conn__imgs">
+          <Photo {...ph('conectoresTaller', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
+          <Photo {...ph('conector', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
+          <Photo {...ph('cuboMontaje', lang)} ratio="16 / 9" lang={lang} class="wide" sizes="(max-width: 900px) 100vw, 50vw" />
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section section--tight">
     <div class="wrap">
       <div class="sec-head"><span class="mono">01</span><h2>{d.usesTitle}</h2></div>
@@ -109,8 +143,8 @@ const serviceSchema = {
       <div class="wrap">
         <div class="sec-head"><span class="mono">03</span><div><h2>{es ? 'Sistema modular' : 'Modular system'}</h2>
           <p class="lead sub">{es
-            ? 'Las estructuras se montan por módulos de bambú unidos con conectores metálicos: cubos, pórticos en A, trípodes con cono textil y cubiertas de varios módulos. Se combinan según el espacio y las diseñamos en 3D antes de fabricarlas.'
-            : 'Structures are built from bamboo modules joined with steel connectors: cubes, A-frames, tripods with fabric cones and multi-module canopies. They are combined to suit the space, and we design them in 3D before building them.'}</p></div></div>
+            ? 'Con los conectores Stretch, las estructuras se montan por módulos: cubos, pórticos en A, trípodes con cono textil y cubiertas de varios módulos. Se combinan según el espacio y las diseñamos en 3D antes de fabricarlas.'
+            : 'With Stretch connectors, structures are built in modules: cubes, A-frames, tripods with fabric cones and multi-module canopies. They are combined to suit the space, and we design them in 3D before building them.'}</p></div></div>
         <div class="mod-grid">
           {(['modular1', 'modular2', 'modularPlanta'] as const).map((k) => (
             <figure>
@@ -177,6 +211,19 @@ const serviceSchema = {
     .ph-full__img :global(.photo) { height: 62vw; }
     .ph-full__grid, .ph-split__grid { grid-template-columns: 1fr; gap: var(--s3); }
   }
+  .conn { background: var(--negro); color: var(--hueso); padding: var(--s6) 0; }
+  .conn .mono { color: #a6b37f; }
+  .conn__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: center; }
+  .conn__text { display: grid; gap: var(--s3); justify-items: start; }
+  .conn__text p:not(.mono) { color: var(--piedra); font-size: 18px; }
+  .conn__text ul { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid #3a3a37; }
+  .conn__text li { padding: 12px 0 12px 24px; border-bottom: 1px solid #3a3a37; position: relative; }
+  .conn__text li::before { content: ''; position: absolute; left: 0; top: 23px; width: 12px; height: 1px; background: #a6b37f; }
+  .btn--light { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
+  .btn--light:hover { background: #a6b37f; border-color: #a6b37f; color: var(--negro); }
+  .conn__imgs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .conn__imgs :global(.wide) { grid-column: span 2; }
+  @media (max-width: 900px) { .conn__grid { grid-template-columns: 1fr; } }
   .intro__grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--s5); }
   .intro__body { display: grid; gap: var(--s2); font-size: 19px; color: var(--texto-2); }
   @media (max-width: 900px) { .intro__grid { grid-template-columns: 1fr; gap: var(--s3); } }

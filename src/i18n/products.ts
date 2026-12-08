@@ -38,13 +38,13 @@ export const products: Record<ProductKey, Product> = {
   bamboo: {
     hero: 'plazaAtardecer',
     layout: 'full',
-    gallery: ['cuboNoche', 'cono', 'cuboInterior', 'pabellon', 'conector', 'canas'],
+    gallery: ['cuboNoche', 'cono', 'cuboInterior', 'pabellon', 'cuboMar', 'canas'],
     es: {
       title: 'Estructuras de bambú para eventos y espacios exteriores',
-      description: 'Estructuras de bambú y tejido diseñadas y fabricadas a medida por Stretch. Pabellones, cubiertas y zonas de sombra para eventos, terrazas y espacios públicos. Venta y alquiler.',
+      description: 'Estructuras modulares de bambú con conectores metálicos de fabricación propia, una novedad mundial de Stretch. Pabellones, cubiertas y zonas de sombra para eventos, terrazas y espacios públicos. Venta y alquiler.',
       eyebrow: 'Producto principal',
       h1: 'Estructuras de bambú',
-      lead: 'Bambú, tejido y conectores metálicos en una sola estructura. La diseñamos para el espacio concreto, la fabricamos y la montamos.',
+      lead: 'Bambú, tejido y nuestro propio sistema de conectores metálicos, una novedad a nivel mundial. Diseñamos cada estructura para su espacio, la fabricamos y la montamos.',
       formValue: 'Estructura de bambú',
       waTopic: 'estructuras de bambú',
       strip: [
@@ -55,7 +55,7 @@ export const products: Record<ProductKey, Product> = {
       ],
       introTitle: 'Cómo es una estructura de bambú de Stretch',
       intro: [
-        'Trabajamos con cañas de bambú enteras, unidas con conectores metálicos galvanizados. Sobre esa estructura se tensan lonas, lycras o tejidos pintados, según lo que tenga que hacer: dar sombra, cubrir una zona o decorar.',
+        'Trabajamos con cañas de bambú enteras, unidas con los conectores metálicos galvanizados que diseñamos y fabricamos nosotros. Sobre esa estructura se tensan lonas, lycras o tejidos pintados, según lo que tenga que hacer: dar sombra, cubrir una zona o decorar.',
         'No hay un modelo de catálogo cerrado. Cada estructura parte de las medidas del lugar, del uso que va a tener y del aspecto que se busca. Por eso empezamos siempre con un presupuesto.',
       ],
       usesTitle: 'Dónde se usan',
@@ -69,6 +69,7 @@ export const products: Record<ProductKey, Product> = {
       facts: [
         'Diseño de la estructura a partir de las medidas y el uso previsto.',
         'Fabricación propia, con fábrica en Barcelos (Portugal).',
+        'Sistema de conectores metálicos propio, una novedad a nivel mundial.',
         'Montaje por nuestro equipo.',
         'Venta para instalación propia o alquiler para un evento concreto.',
         'Combinación con lycras, lonas pintadas, iluminación y mobiliario.',
@@ -81,10 +82,10 @@ export const products: Record<ProductKey, Product> = {
     },
     en: {
       title: 'Bamboo event structures and outdoor pavilions',
-      description: 'Custom bamboo and fabric structures designed and built by Stretch. Pavilions, canopies and shade structures for events, terraces and public spaces. For sale or hire.',
+      description: 'Modular bamboo structures with steel connectors made in-house by Stretch, a world first. Pavilions, canopies and shade structures for events, terraces and public spaces. For sale or hire.',
       eyebrow: 'Main product',
       h1: 'Bamboo structures',
-      lead: 'Bamboo, fabric and steel connectors in a single structure. We design it for the specific site, build it and install it.',
+      lead: 'Bamboo, fabric and our own steel connector system, a world first. We design each structure for its site, build it and install it.',
       formValue: 'Bamboo structure',
       waTopic: 'bamboo structures',
       strip: [
@@ -95,7 +96,7 @@ export const products: Record<ProductKey, Product> = {
       ],
       introTitle: 'What a Stretch bamboo structure is',
       intro: [
-        'We work with whole bamboo poles joined by galvanised steel connectors. Canvas, Lycra or painted fabric is then tensioned over the frame, depending on the job: shade, cover or decoration.',
+        'We work with whole bamboo poles joined by galvanised steel connectors that we design and make ourselves. Canvas, Lycra or painted fabric is then tensioned over the frame, depending on the job: shade, cover or decoration.',
         'There is no fixed catalogue model. Each structure starts from the site dimensions, how it will be used and the look you want, which is why every project begins with a quote.',
       ],
       usesTitle: 'Where they are used',
@@ -109,6 +110,7 @@ export const products: Record<ProductKey, Product> = {
       facts: [
         'Structure design based on the site dimensions and intended use.',
         'In-house manufacturing at our factory in Barcelos, Portugal.',
+        'Our own steel connector system, a world first.',
         'Installation by our own team.',
         'Purchase for your own site, or hire for a specific event.',
         'Combined with Lycra, painted canopies, lighting and furniture.',
