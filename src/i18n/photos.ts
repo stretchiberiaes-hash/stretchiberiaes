@@ -26,6 +26,18 @@ import cupula from '../assets/fotos/cupula-laberinto-rojo.jpg';
 import calleAzul from '../assets/fotos/calle-velas-azules.jpg';
 import velaAzul from '../assets/fotos/montaje-vela-azul.jpg';
 import florPlaza2 from '../assets/fotos/bambu-flor-plaza-2.jpg';
+import conoMontaje from '../assets/fotos/cono-bambu-montaje.jpg';
+import cuboNoche from '../assets/fotos/cubo-bambu-noche.jpg';
+import cuboInterior from '../assets/fotos/cubo-bambu-interior.jpg';
+import cuboMar from '../assets/fotos/cubo-bambu-mar.jpg';
+import cuboMontaje from '../assets/fotos/cubo-bambu-montaje-festival.jpg';
+import calleColores1 from '../assets/fotos/calle-colores-1.jpg';
+import calleColores2 from '../assets/fotos/calle-colores-2.jpg';
+import calleColoresCenital from '../assets/fotos/calle-colores-cenital.jpg';
+import cono from '../assets/fotos/cono-bambu.jpg';
+import modular1 from '../assets/fotos/modular-3d-1.jpg';
+import modular2 from '../assets/fotos/modular-3d-2.jpg';
+import modularPlanta from '../assets/fotos/modular-3d-planta.jpg';
 import poster3d from '../assets/fotos/diseno-3d-poster.jpg';
 
 export const photos = {
@@ -54,6 +66,18 @@ export const photos = {
   velaAzul: { src: velaAzul, es: 'Montaje de una vela azul con andamio', en: 'Installing a blue sail from scaffolding' },
   florPlaza2: { src: florPlaza2, es: 'Lona con una flor pintada sobre una estructura de bambú, vista desde abajo', en: 'Canopy painted with a flower on a bamboo frame, seen from below' },
   poster3d: { src: poster3d, es: 'Diseño en 3D de una cubierta textil en el ordenador', en: '3D design of a fabric canopy on screen' },
+  conoMontaje: { src: conoMontaje, es: 'Montaje de una estructura triangular de bambú con un cono de tela, con un operario en una escalera', en: 'Installing a triangular bamboo structure with a fabric cone, with a worker on a ladder' },
+  cuboNoche: { src: cuboNoche, es: 'Cubos de bambú con tela blanca tensada sobre una zona lounge, de noche', en: 'Bamboo cubes with tensioned white fabric over a lounge area at night' },
+  cuboInterior: { src: cuboInterior, es: 'Cubo de bambú con lycra blanca tensada sobre sofás de palés en un pabellón interior', en: 'Bamboo cube with white Lycra tensioned over pallet sofas inside an event hall' },
+  cuboMar: { src: cuboMar, es: 'Cubos de bambú con tela blanca en una zona lounge junto al mar, entre pinos', en: 'Bamboo cubes with white fabric in a seaside lounge area among pine trees' },
+  cuboMontaje: { src: cuboMontaje, es: 'Montaje de un cubo de bambú con conectores metálicos sobre una tarima en un recinto de festival', en: 'Assembling a bamboo cube with steel connectors on a platform at a festival site' },
+  calleColores1: { src: calleColores1, es: 'Calle peatonal cubierta con velas amarillas, rosas y azules, vista desde arriba', en: 'Pedestrian street covered with yellow, pink and blue sails, seen from above' },
+  calleColores2: { src: calleColores2, es: 'Velas amarillas, rosas y azules tendidas a lo largo de una calle comercial', en: 'Yellow, pink and blue sails strung along a shopping street' },
+  calleColoresCenital: { src: calleColoresCenital, es: 'Vista cenital de velas amarillas, rosas y azules sobre una calle', en: 'Overhead view of yellow, pink and blue sails over a street' },
+  cono: { src: cono, es: 'Estructura triangular de bambú con un gran cono de tela suspendido, rodeada de bancos de madera', en: 'Triangular bamboo structure with a large suspended fabric cone, surrounded by timber benches' },
+  modular1: { src: modular1, es: 'Modelo en 3D de varias estructuras modulares de bambú: cubos, pórticos, tipis y cubiertas', en: '3D model of several modular bamboo structures: cubes, frames, tipis and canopies' },
+  modular2: { src: modular2, es: 'Modelo en 3D de estructuras modulares de bambú vistas desde arriba en perspectiva', en: '3D model of modular bamboo structures seen from above in perspective' },
+  modularPlanta: { src: modularPlanta, es: 'Planta en 3D de estructuras modulares de bambú', en: '3D plan view of modular bamboo structures' },
   canas: { src: canas, es: 'Cañas de bambú apiladas en un contenedor', en: 'Bamboo poles stacked in a shipping container' },
 };
 

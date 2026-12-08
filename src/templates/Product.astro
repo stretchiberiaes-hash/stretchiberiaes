@@ -15,6 +15,7 @@ interface Props { lang: Lang; kind: ProductKey }
 const { lang, kind } = Astro.props;
 const t = ui[lang];
 const es = lang === 'es';
+const off = kind === 'bamboo' ? 1 : 0;
 const P = products[kind];
 const d = P[lang];
 const related = projects.filter((p) => p.products.includes(kind)).slice(0, 3);
@@ -103,6 +104,25 @@ const serviceSchema = {
       </div>
     </section>
   )}
+  {kind === 'bamboo' && (
+    <section class="section section--tight modular">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">03</span><div><h2>{es ? 'Sistema modular' : 'Modular system'}</h2>
+          <p class="lead sub">{es
+            ? 'Las estructuras se montan por módulos de bambú unidos con conectores metálicos: cubos, pórticos en A, trípodes con cono textil y cubiertas de varios módulos. Se combinan según el espacio y las diseñamos en 3D antes de fabricarlas.'
+            : 'Structures are built from bamboo modules joined with steel connectors: cubes, A-frames, tripods with fabric cones and multi-module canopies. They are combined to suit the space, and we design them in 3D before building them.'}</p></div></div>
+        <div class="mod-grid">
+          {(['modular1', 'modular2', 'modularPlanta'] as const).map((k) => (
+            <figure>
+              <Photo {...ph(k, lang)} ratio="1080 / 763" lang={lang} sizes="(max-width: 900px) 100vw, 33vw" />
+              <figcaption class="mono">{es ? 'Modelo en 3D' : '3D model'}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="mod-note">{es ? 'Imágenes de diseño, no fotografías de montajes.' : 'Design images, not photographs of installations.'}</p>
+      </div>
+    </section>
+  )}
   {d.pending && <div class="wrap pend"><Pending text={d.pending} /></div>}
 
   <InlineCta lang={lang} text={L.icta} button={L.ictaBtn} topic={d.waTopic} product={d.formValue} />
@@ -110,7 +130,7 @@ const serviceSchema = {
   <section class="section">
     <div class="wrap grid-2">
       <div>
-        <div class="sec-head sec-head--stack"><span class="mono">03</span><h2>{L.modes}</h2></div>
+        <div class="sec-head sec-head--stack"><span class="mono">0{3 + off}</span><h2>{L.modes}</h2></div>
         <div class="modes">
           <div>
             <h3>{L.buy}</h3>
@@ -125,7 +145,7 @@ const serviceSchema = {
         </div>
       </div>
       <div>
-        <div class="sec-head sec-head--stack"><span class="mono">04</span><h2>{d.factsTitle}</h2></div>
+        <div class="sec-head sec-head--stack"><span class="mono">0{4 + off}</span><h2>{d.factsTitle}</h2></div>
         <ul class="facts">{d.facts.map((f) => <li>{f}</li>)}</ul>
         <p class="tel">{es ? 'Si prefieres hablarlo por teléfono:' : 'If you would rather talk it through:'} <a href={company.phoneHref}>{company.phone}</a></p>
       </div>
@@ -135,7 +155,7 @@ const serviceSchema = {
   {related.length > 0 && (
     <section class="section">
       <div class="wrap">
-        <div class="sec-head"><span class="mono">05</span><h2>{L.projects}</h2></div>
+        <div class="sec-head"><span class="mono">0{5 + off}</span><h2>{L.projects}</h2></div>
         <div class="grid-3">{related.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
         <p class="more"><a class="link-arrow" href={url('projects', lang)}>{L.allProjects} →</a></p>
       </div>
@@ -170,6 +190,16 @@ const serviceSchema = {
   .gal--3 { grid-template-columns: repeat(3, 1fr); }
   .gal--4 > :global(:first-child) { grid-row: span 1; }
   @media (max-width: 900px) { .gal, .gal--3 { grid-template-columns: 1fr 1fr; } }
+  .modular { background: #fff; }
+  .sub { margin-top: var(--s2); max-width: 760px; }
+  .mod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .mod-grid figure { margin: 0; display: grid; gap: 8px; }
+  .mod-grid :global(.photo) { background: #fff; }
+  .mod-grid :global(img) { object-fit: contain !important; }
+  .mod-note { margin-top: var(--s2); font-size: 14px; color: var(--texto-3); }
+  @media (max-width: 900px) { .mod-grid { grid-template-columns: 1fr; } }
+  .gal--6 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .gal--6 { grid-template-columns: 1fr 1fr; } }
   .pend { margin-top: var(--s3); }
   .sec-head--stack { grid-template-columns: 1fr; gap: var(--s1); margin-bottom: var(--s3); }
   .modes { display: grid; gap: var(--s3); }

@@ -64,7 +64,7 @@ const c = es ? {
   ctaTitle: 'Tell us about your project',
   ctaText: 'We will reply with a proposal and a quote, with no obligation.',
 };
-const howImgs = ['conectoresTaller', 'conectores', 'montajeRojas'] as const;
+const howImgs = ['conectoresTaller', 'conectores', 'conoMontaje'] as const;
 ---
 <Base lang={lang} page="about" title={c.title} description={c.description} waTopic={es ? 'un proyecto' : 'a project'} crumbs={[[c.h1, url('about', lang)]]}>
   <section class="a-head">
@@ -98,7 +98,7 @@ const howImgs = ['conectoresTaller', 'conectores', 'montajeRojas'] as const;
           </li>
         ))}
       </ol>
-      <div class="extra"><Photo {...ph('velaAzul', lang)} ratio="16 / 7" lang={lang} sizes="100vw" position="center 40%" /></div>
+      <div class="extra"><Photo {...ph('cuboMontaje', lang)} ratio="16 / 7" lang={lang} sizes="100vw" position="center 45%" /></div>
     </div>
   </section>
 

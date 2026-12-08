@@ -38,7 +38,7 @@ export const products: Record<ProductKey, Product> = {
   bamboo: {
     hero: 'plazaAtardecer',
     layout: 'full',
-    gallery: ['pabellon', 'conector', 'terrazaNoche', 'canas'],
+    gallery: ['cuboNoche', 'cono', 'cuboInterior', 'pabellon', 'conector', 'canas'],
     es: {
       title: 'Estructuras de bambú para eventos y espacios exteriores',
       description: 'Estructuras de bambú y tejido diseñadas y fabricadas a medida por Stretch. Pabellones, cubiertas y zonas de sombra para eventos, terrazas y espacios públicos. Venta y alquiler.',
@@ -62,7 +62,7 @@ export const products: Record<ProductKey, Product> = {
       uses: [
         ['Terrazas y azoteas', 'Pabellones y zonas cubiertas para hostelería o eventos privados.'],
         ['Plazas y calles', 'Cubiertas de sombra con lonas y velas sobre estructura de bambú.'],
-        ['Eventos y festivales', 'Zonas de estar, barras y escenarios con una estética natural.'],
+        ['Eventos y festivales', 'Zonas lounge, barras y escenarios, al aire libre o en interiores.'],
         ['Instalaciones permanentes', 'Estructuras que se quedan montadas durante toda la temporada o de forma fija.'],
       ],
       factsTitle: 'Lo que ofrecemos',
@@ -77,7 +77,7 @@ export const products: Record<ProductKey, Product> = {
       hireText: 'Para un evento con fecha y lugar. Te proponemos la estructura y te detallamos en el presupuesto lo que incluye.',
       ctaTitle: 'Diseñemos tu estructura de bambú',
       ctaText: 'Cuéntanos el lugar, las medidas aproximadas y para qué la quieres. Te respondemos con una propuesta.',
-      pending: 'Fotos nuevas por incorporar: estructuras cúbicas de bambú con textiles, estructuras triangulares con conos suspendidos y bambú con iluminación.',
+      pending: 'Por confirmar: las fotos de las estructuras con ventiladores y nebulización llevan una marca de edición con IA. Hacen falta los originales sin modificar para incluir esa solución.',
     },
     en: {
       title: 'Bamboo event structures and outdoor pavilions',
@@ -102,7 +102,7 @@ export const products: Record<ProductKey, Product> = {
       uses: [
         ['Terraces and rooftops', 'Pavilions and covered areas for hospitality or private events.'],
         ['Squares and streets', 'Shade canopies with fabric and sails on a bamboo frame.'],
-        ['Events and festivals', 'Lounge areas, bars and stages with a natural look.'],
+        ['Events and festivals', 'Lounge areas, bars and stages, outdoors or indoors.'],
         ['Permanent installations', 'Structures that stay up for the whole season or for good.'],
       ],
       factsTitle: 'What we offer',
@@ -202,9 +202,9 @@ export const products: Record<ProductKey, Product> = {
     },
   },
   lycra: {
-    hero: 'triangulos',
+    hero: 'calleColores1',
     layout: 'full',
-    gallery: ['lycraSol', 'calleRoja', 'calleAzul', 'calleNoche'],
+    gallery: ['calleColoresCenital', 'lycraSol', 'triangulos', 'calleRoja', 'calleAzul', 'calleNoche'],
     es: {
       title: 'Lycras tensadas y velas de sombra para eventos y espacios exteriores',
       description: 'Lycras tensadas de Stretch para sombra, protección de la lluvia y decoración. Velas para calles, terrazas y recintos de eventos, en varios colores y formas. Venta y alquiler.',
@@ -243,7 +243,6 @@ export const products: Record<ProductKey, Product> = {
       hireText: 'Para un evento, una feria o una temporada concreta.',
       ctaTitle: 'Cuéntanos qué espacio quieres cubrir',
       ctaText: 'Con unas fotos del lugar y las medidas aproximadas te proponemos colores y disposición.',
-      pending: 'Fotos nuevas por incorporar: instalaciones textiles blancas y de colores.',
     },
     en: {
       title: 'Lycra shade sails and tensile fabric for events and outdoor spaces',
@@ -288,7 +287,7 @@ export const products: Record<ProductKey, Product> = {
   decor: {
     hero: 'ondas',
     layout: 'split',
-    gallery: ['terrazaNoche', 'cupula', 'bosque'],
+    gallery: ['terrazaNoche', 'cupula', 'cuboInterior', 'bosque'],
     es: {
       title: 'Iluminación, escenografía y mobiliario para eventos',
       description: 'Linternas, escenografía textil, mobiliario de palés y alfombras de Stretch para completar estructuras de bambú, carpas y lycras en eventos y espacios.',
