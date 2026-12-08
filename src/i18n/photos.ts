@@ -12,6 +12,7 @@ import plazaAtardecer from '../assets/fotos/plaza-aerea-atardecer.jpg';
 import terrazaNoche from '../assets/fotos/terraza-noche-velas.jpg';
 import montajeRojas from '../assets/fotos/montaje-velas-rojas.jpg';
 import conector from '../assets/fotos/conector-stretch.jpg';
+import ventilacion from '../assets/fotos/ventilacion-bambu-1.jpg';
 import conectores from '../assets/fotos/conectores-galvanizados.jpg';
 import conectoresTaller from '../assets/fotos/conectores-taller.jpg';
 import canas from '../assets/fotos/canas-bambu.jpg';
@@ -55,6 +56,7 @@ export const photos = {
   plazaAtardecer: { src: plazaAtardecer, es: 'Vista aérea al atardecer de una estructura de bambú con lonas y velas', en: 'Aerial view at sunset of a bamboo structure with canopies and sails' },
   terrazaNoche: { src: terrazaNoche, es: 'Terraza de noche con lonas tensadas sobre mástiles de bambú y linternas encendidas', en: 'Terrace at night with fabric stretched over bamboo masts and lit lanterns' },
   montajeRojas: { src: montajeRojas, es: 'Equipo montando una estructura de bambú con lonas rojas', en: 'Team installing a bamboo structure with red canopies' },
+  ventilacion: { src: ventilacion, es: 'Estructuras de bambú con ventiladores integrados en la parte alta y farolillos, en una terraza al atardecer', en: 'Bamboo structures with built-in overhead fans and lanterns on a terrace at dusk' },
   conector: { src: conector, es: 'Conector metálico grabado con www.stretch.pt sobre una caña de bambú', en: 'Metal connector engraved with www.stretch.pt on a bamboo pole' },
   conectores: { src: conectores, es: 'Conectores galvanizados para estructuras de bambú', en: 'Galvanised connectors for bamboo structures' },
   conectoresTaller: { src: conectoresTaller, es: 'Conectores metálicos en el taller', en: 'Metal connectors in the workshop' },
@@ -71,8 +73,8 @@ export const photos = {
   florPlaza2: { src: florPlaza2, es: 'Lona con una flor pintada sobre una estructura de bambú, vista desde abajo', en: 'Canopy painted with a flower on a bamboo frame, seen from below' },
   poster3d: { src: poster3d, es: 'Diseño en 3D de una cubierta textil en el ordenador', en: '3D design of a fabric canopy on screen' },
   conoMontaje: { src: conoMontaje, es: 'Montaje de una estructura triangular de bambú con un cono de tela, con un operario en una escalera', en: 'Installing a triangular bamboo structure with a fabric cone, with a worker on a ladder' },
-  cuboNoche: { src: cuboNoche, es: 'Cubos de bambú con cubierta blanca tensada sobre una zona lounge, de noche', en: 'Bamboo cubes with tensioned white covers over a lounge area at night' },
-  cuboInterior: { src: cuboInterior, es: 'Cubo de bambú con cubierta blanca tensada sobre sofás de palés en un pabellón interior', en: 'Bamboo cube with a tensioned white cover over pallet sofas inside an event hall' },
+  cuboNoche: { src: cuboNoche, es: 'Cubos de bambú con cubierta textil elástica blanca sobre una zona lounge, de noche', en: 'Bamboo cubes with white elastic fabric covers over a lounge area at night' },
+  cuboInterior: { src: cuboInterior, es: 'Cubo de bambú con cubierta textil elástica blanca sobre sofás de palés en un pabellón interior', en: 'Bamboo cube with a white elastic fabric cover over pallet sofas inside an event hall' },
   cuboMar: { src: cuboMar, es: 'Cubos de bambú con cubierta blanca en una zona lounge junto al mar, entre pinos', en: 'Bamboo cubes with white covers in a seaside lounge area among pine trees' },
   cuboMontaje: { src: cuboMontaje, es: 'Montaje de un cubo de bambú con conectores metálicos sobre una tarima en un recinto de festival', en: 'Assembling a bamboo cube with steel connectors on a platform at a festival site' },
   calleColores1: { src: calleColores1, es: 'Calle peatonal cubierta con velas amarillas, rosas y azules, vista desde arriba', en: 'Pedestrian street covered with yellow, pink and blue sails, seen from above' },

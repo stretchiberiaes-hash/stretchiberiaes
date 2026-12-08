@@ -126,18 +126,21 @@ const serviceSchema = {
           <p class="lead sub">{es ? 'La estructura de bambú es la base. Sobre ella se añade la cubierta y, cuando hace falta, la ventilación y la refrigeración.' : 'The bamboo structure is the base. The cover is added on top and, where needed, ventilation and cooling.'}</p></div></div>
         <div class="sol__grid">
           <div class="sol__group">
+            <Photo {...ph('cono', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
             <p class="mono">{es ? 'Estructura' : 'Structure'}</p>
             <h3>{es ? 'Estructuras modulares de bambú' : 'Modular bamboo structures'}</h3>
             <p>{es ? 'Cubos, pórticos en A, trípodes y cubiertas de varios módulos, unidos con los conectores Stretch.' : 'Cubes, A-frames, tripods and multi-module canopies, joined with Stretch connectors.'}</p>
           </div>
           <div class="sol__group" id="cubiertas">
+            <Photo {...ph('cuboNoche', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
             <p class="mono">{es ? 'Cubiertas' : 'Covers'}</p>
-            <h3>{es ? 'Cubiertas de PVC stretch' : 'Stretch PVC covers'}</h3>
-            <p>{es ? 'Cubierta de PVC stretch tensada sobre la estructura.' : 'Stretch PVC cover tensioned over the structure.'}</p>
             <h3>{es ? 'Cubiertas textiles elásticas' : 'Elastic fabric covers'}</h3>
             <p>{es ? 'Tejido elástico tensado sobre la estructura, en blanco o en color.' : 'Elastic fabric tensioned over the structure, in white or in colour.'}</p>
+            <h3>{es ? 'Cubiertas de PVC stretch' : 'Stretch PVC covers'}</h3>
+            <p>{es ? 'Cubierta de PVC stretch tensada sobre la estructura.' : 'Stretch PVC cover tensioned over the structure.'}</p>
           </div>
           <div class="sol__group" id="climatizacion">
+            <Photo {...ph('ventilacion', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
             <p class="mono">{es ? 'Climatización' : 'Climate'}</p>
             <h3>{es ? 'Ventilación' : 'Ventilation'}</h3>
             <p>{es ? 'Ventiladores integrados en la propia estructura de bambú para mover el aire en las zonas de estar.' : 'Fans built into the bamboo structure itself to move air through seating areas.'}</p>

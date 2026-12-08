@@ -38,7 +38,7 @@ export const products: Record<ProductKey, Product> = {
   bamboo: {
     hero: 'plazaAtardecer',
     layout: 'full',
-    gallery: ['cuboNoche', 'cono', 'cuboInterior', 'pabellon', 'cuboMar', 'canas'],
+    gallery: ['cuboMar', 'cuboInterior', 'pabellon', 'pabellon2', 'conoMontaje', 'canas'],
     es: {
       title: 'Sistemas modulares de bambú con conectores propios',
       description: 'Sistemas modulares de bambú de Stretch: estructuras con conectores metálicos de fabricación propia, una novedad a nivel mundial, con cubiertas de PVC stretch o textil elástico, ventilación y refrigeración. Venta y alquiler.',
@@ -78,7 +78,7 @@ export const products: Record<ProductKey, Product> = {
       hireText: 'Para un evento con fecha y lugar. Te proponemos la estructura y te detallamos en el presupuesto lo que incluye.',
       ctaTitle: 'Diseñemos tu estructura de bambú',
       ctaText: 'Cuéntanos el lugar, las medidas aproximadas y para qué la quieres. Te respondemos con una propuesta.',
-      pending: 'Pendiente de Stretch: qué fotos corresponden a cubiertas de PVC stretch y cuáles a textil elástico; tecnología exacta de la refrigeración por agua; fotos originales, sin marca de edición, de los sistemas de ventilación y refrigeración.',
+      pending: 'Pendiente de Stretch: fotos de alguna cubierta de PVC stretch montada (las cubiertas de las fotos actuales son textil elástico).',
     },
     en: {
       title: 'Modular bamboo systems with our own connectors',
