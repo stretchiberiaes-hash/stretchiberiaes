@@ -191,7 +191,7 @@ const serviceSchema = {
   {P.gallery.length > 0 && (
     <section class="section section--tight">
       <div class="wrap">
-        <div class="sec-head"><span class="mono">02</span><h2>{L.gallery}</h2></div>
+        <div class="sec-head"><span class="mono">02</span><h2>{kind === 'decor' ? (es ? 'Lámparas decorativas' : 'Decorative lamps') : L.gallery}</h2></div>
         <div class:list={['gal', `gal--${P.gallery.length}`]}>
           {P.gallery.map((k) => <Photo {...ph(k, lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />)}
         </div>

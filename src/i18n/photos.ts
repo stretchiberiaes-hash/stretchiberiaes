@@ -16,6 +16,10 @@ import ventilacion from '../assets/fotos/ventilacion-bambu-1.jpg';
 import conectores from '../assets/fotos/conectores-galvanizados.jpg';
 import conectoresTaller from '../assets/fotos/conectores-taller.jpg';
 import canas from '../assets/fotos/canas-bambu.jpg';
+import lampFlores from '../assets/fotos/lamparas-flores.jpg';
+import lampSalon from '../assets/fotos/lamparas-rojas-salon.jpg';
+import lampDetalle from '../assets/fotos/lamparas-rojas-detalle.jpg';
+import lampVertical from '../assets/fotos/lamparas-rojas-vertical.jpg';
 import montajeConector from '../assets/fotos/montaje-conector-velas.jpg';
 import canasBases from '../assets/fotos/canas-con-bases.jpg';
 import conectoresMarca from '../assets/fotos/conectores-marca.jpg';
@@ -94,6 +98,10 @@ export const photos = {
   baseAnclaje: { src: baseAnclaje, es: 'Placa base con conector inclinado para el arranque de un pilar de bambú', en: 'Base plate with an angled connector for the foot of a bamboo post' },
   baseAnclaje2: { src: baseAnclaje2, es: 'Placa base con conector inclinado sobre una tarima de madera', en: 'Base plate with an angled connector on a timber deck' },
   canasCamion: { src: canasCamion, es: 'Cañas de bambú de gran diámetro cargadas en un camión', en: 'Large-diameter bamboo poles loaded on a truck' },
+  lampFlores: { src: lampFlores, es: 'Farolillos de tela con estampado de flores y flecos colgados del techo de un restaurante', en: 'Fabric lanterns with a floral print and fringes hanging from a restaurant ceiling' },
+  lampSalon: { src: lampSalon, es: 'Farolillos rojos colgados bajo una cubierta acristalada en un restaurante', en: 'Red lanterns hanging under a glazed roof in a restaurant' },
+  lampDetalle: { src: lampDetalle, es: 'Farolillos rojos y dorados colgados en cadena junto a la barra de un restaurante', en: 'Strings of red and gold lanterns hanging by a restaurant bar' },
+  lampVertical: { src: lampVertical, es: 'Hileras de farolillos rojos a lo largo del techo de un restaurante', en: 'Rows of red lanterns along a restaurant ceiling' },
   canas: { src: canas, es: 'Cañas de bambú apiladas en un contenedor', en: 'Bamboo poles stacked in a shipping container' },
 };
 

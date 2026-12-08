@@ -91,6 +91,7 @@ const c = es ? {
   ctaTitle: 'Let us take your event further',
   ctaText: 'Tell us which space you want to cover or what event you are planning. We will reply with a proposal and a quote, with no obligation. On WhatsApp, by phone or through the form.',
 };
+const solImg = [{ k: 'cuboNoche', pos: 'center' }, { k: 'modular2', pos: 'center' }, { k: 'ventilacion', pos: 'center 25%' }, { k: 'ventilacion', pos: 'center 100%' }] as const;
 const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', 'calle-velas-amarillas-rosas-azules']
   .map((s) => projects.find((p) => p.slug.es === s)!).filter(Boolean);
 ---
@@ -144,7 +145,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
     <div class="wrap">
       <div class="sec-head"><span class="mono">02</span><div><h2>{c.solTitle}</h2><p class="lead sub">{c.solLead}</p></div></div>
       <ul class="sol__list">
-        {c.sol.map(([h, p, a]) => <li><a href={`${url('bamboo', lang)}#${a}`}><h3>{h}</h3><p>{p}</p><span class="link-arrow">{es ? 'Ver' : 'View'} →</span></a></li>)}
+        {c.sol.map(([h, p, a], i) => <li><a href={`${url('bamboo', lang)}#${a}`}><figure class="sol__fig"><Photo {...ph(solImg[i].k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 1000px) 50vw, 25vw" position={solImg[i].pos} />{solImg[i].k === 'modular2' && <figcaption class="mono">{es ? 'Modelo en 3D' : '3D model'}</figcaption>}</figure><h3>{h}</h3><p>{p}</p><span class="link-arrow">{es ? 'Ver' : 'View'} →</span></a></li>)}
       </ul>
       <div class="sol__cta"><CtaRow lang={lang} product={B.formValue} topic={B.waTopic} button={es ? 'Consultar una solución' : 'Ask about a solution'} /></div>
     </div>
@@ -246,6 +247,8 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
   .sol__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
   .sol__list a { display: grid; gap: 10px; border-top: 1px solid var(--negro); padding-top: var(--s2); text-decoration: none; height: 100%; align-content: start; }
   .sol__list h3 { font-size: 20px; }
+  .sol__fig { margin: 0 0 6px; position: relative; background: #fff; }
+  .sol__fig figcaption { position: absolute; left: 8px; bottom: 6px; font-size: 11px; color: #555; }
   .sol__list p { color: var(--texto-2); font-size: 15px; }
   .sol__list a:hover h3 { color: var(--bambu); }
   @media (max-width: 1000px) { .sol__list { grid-template-columns: 1fr 1fr; } }
