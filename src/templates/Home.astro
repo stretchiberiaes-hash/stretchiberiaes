@@ -89,7 +89,7 @@ const c = es ? {
   ctaTitle: 'Let us take your event further',
   ctaText: 'Tell us which space you want to cover or what event you are planning. We will reply with a proposal and a quote, with no obligation. On WhatsApp, by phone or through the form.',
 };
-const solImg = [{ k: 'cuboNoche', pos: 'center' }, { k: 'lona2', pos: 'center' }, { k: 'ventilacion', pos: 'center 25%' }] as const;
+const solImg = [{ k: 'plazaMediodia', pos: 'center' }, { k: 'lona2', pos: 'center' }, { k: 'ventilacion', pos: 'center 25%' }] as const;
 const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terraza-pabellon-bambu-tipi', 'estructura-bambu-cono-textil', 'calle-velas-amarillas-rosas-azules', 'terraza-lycras-forma-sol']
   .map((s) => projects.find((p) => p.slug.es === s)!).filter(Boolean);
 ---
@@ -168,7 +168,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
   <!-- 6. Luminarias -->
   <section class="lamp">
     <div class:list={['wrap lamp__grid', !products.decor.hero && 'lamp__grid--solo']}>
-      <a class="lamp__img" href={url('decor', lang)}><Photo {...ph('luminariaDiseno', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" position="center 40%" /><span class="mono lamp__cap">{es ? 'Imagen de diseño' : 'Design image'}</span></a>
+      <a class="lamp__img" href={url('decor', lang)}><Photo {...ph('cuboNoche', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" position="center 35%" /></a>
       <div class="lamp__text">
         <p class="mono">04 · {es ? 'Decoración' : 'Decoration'}</p>
         <h2><a href={url('decor', lang)}>{D.h1}</a></h2>
@@ -177,7 +177,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
         <a class="link-arrow light" href={url('decor', lang)}>{c.lampBtn} →</a>
       </div>
     </div>
-    <div class="wrap hstrip">{(['ventilacion', 'lampSalon', 'lampFlores', 'lampVertical'] as const).map((k) => <a href={url('decor', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
+    <div class="wrap hstrip">{(['ventilacion', 'luminariaDiseno', 'lampSalon', 'lampFlores'] as const).map((k) => <a href={url('decor', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
   </section>
 
   <!-- 7. Proyectos -->

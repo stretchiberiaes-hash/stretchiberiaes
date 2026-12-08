@@ -38,7 +38,7 @@ export const products: Record<ProductKey, Product> = {
   bamboo: {
     hero: 'lona1',
     layout: 'full',
-    gallery: ['lona3', 'cuboMar', 'cuboInterior', 'pabellon', 'pabellon2', 'conoMontaje', 'plazaMediodia', 'plazaAtardecer', 'canasContenedor', 'canasContenedor2', 'canas', 'conectores'],
+    gallery: ['lona3', 'cuboMar', 'cuboInterior', 'pabellon', 'pabellon2', 'conoMontaje', 'florMontaje', 'plazaAtardecer', 'canasContenedor', 'canasContenedor2', 'canas', 'conectores'],
     es: {
       title: 'Sistemas modulares de bambú con conectores propios',
       description: 'Sistemas modulares de bambú de Stretch: estructuras con conectores metálicos de fabricación propia, una novedad a nivel mundial, con cubiertas de PVC stretch o textil elástico, ventilación y refrigeración. Venta y alquiler.',

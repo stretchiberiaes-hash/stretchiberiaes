@@ -158,7 +158,7 @@ const serviceSchema = {
             <p>{es ? 'Cubos, pórticos en A, trípodes y cubiertas de varios módulos, unidos con los conectores Stretch.' : 'Cubes, A-frames, tripods and multi-module canopies, joined with Stretch connectors.'}</p>
           </div>
           <div class="sol__group" id="cubiertas">
-            <Photo {...ph('cuboNoche', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
+            <Photo {...ph('plazaMediodia', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
             <p class="mono">{es ? 'Cubiertas' : 'Covers'}</p>
             <h3>{es ? 'Cubiertas textiles elásticas' : 'Elastic fabric covers'}</h3>
             <p>{es ? 'Tejido elástico tensado sobre la estructura, en blanco o en color.' : 'Elastic fabric tensioned over the structure, in white or in colour.'}</p>
@@ -195,7 +195,7 @@ const serviceSchema = {
   {kind === 'decor' && (
     <section class="section section--tight">
       <div class="wrap lum">
-        <div><h2>{es ? 'Luminarias con pantallas' : 'Luminarias with shades'}</h2><p class="lead sub">{es ? 'La misma estructura de bambú, con pantallas de fibra natural alrededor de la luz.' : 'The same bamboo structure, with natural-fibre shades around the light.'}</p></div>
+        <figure><Photo {...ph('cuboNoche', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Luminaria de noche' : 'Luminaria at night'}</figcaption></figure>
         <figure><Photo {...ph('luminariaDiseno', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Imagen de diseño, con pantallas de fibra natural' : 'Design image, with natural-fibre shades'}</figcaption></figure>
       </div>
     </section>

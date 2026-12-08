@@ -39,7 +39,7 @@ export const projects: Project[] = [
   {
     slug: { es: 'cubos-bambu-zona-lounge', en: 'bamboo-cubes-lounge-area' },
     category: 'bamboo',
-    products: ['bamboo'],
+    products: ['bamboo', 'decor'],
     cover: 'cuboNoche',
     photos: ['cuboNoche', 'cuboMar'],
     setting: { es: 'Exterior · día y noche', en: 'Outdoor · day and night' },
