@@ -117,7 +117,7 @@ export const photos = {
   lona3: { src: lona3, es: 'Estructura de bambú con conectores sosteniendo una lona stretch delante de un escenario', en: 'Bamboo structure with connectors holding up a stretch canvas in front of a stage' },
   canasContenedor: { src: canasContenedor, es: 'Cañas de bambú de gran diámetro cargadas en un contenedor', en: 'Large-diameter bamboo poles loaded in a container' },
   canasContenedor2: { src: canasContenedor2, es: 'Contenedor lleno de cañas de bambú', en: 'A container full of bamboo poles' },
-  luminariaDiseno: { src: luminariaDiseno, es: 'Imagen de diseño de luminarias de bambú con pantallas de fibra natural, luz y refrigeración', en: 'Design image of bamboo luminarias with natural-fibre shades, light and cooling' },
+  luminariaDiseno: { src: luminariaDiseno, es: 'Nuevo modelo de luminaria de bambú con pantallas de fibra natural, luz y refrigeración', en: 'New bamboo luminaria model with natural-fibre shades, light and cooling' },
   canas: { src: canas, es: 'Cañas de bambú apiladas en un contenedor', en: 'Bamboo poles stacked in a shipping container' },
 };
 
