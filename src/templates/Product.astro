@@ -4,6 +4,7 @@ import Photo from '../components/Photo.astro';
 import DataStrip from '../components/DataStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import InlineCta from '../components/InlineCta.astro';
+import CtaRow from '../components/CtaRow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Pending from '../components/Pending.astro';
 import { url, quoteUrl, waLink, ui, company, type Lang, type ProductKey } from '../i18n/site';
@@ -52,10 +53,7 @@ const serviceSchema = {
         </div>
         <div class="ph-full__side">
           <p class="lead">{d.lead}</p>
-          <div class="actions">
-            <a class="btn" href={quoteUrl(lang, d.formValue)}>{t.cta}</a>
-            <a class="btn btn--ghost" href={waLink(lang, d.waTopic)} target="_blank" rel="noopener">{t.whatsapp}</a>
-          </div>
+          <CtaRow lang={lang} product={d.formValue} topic={d.waTopic} />
         </div>
       </div>
     </section>
@@ -66,10 +64,7 @@ const serviceSchema = {
           <p class="mono">{d.eyebrow}</p>
           <h1>{d.h1}</h1>
           <p class="lead">{d.lead}</p>
-          <div class="actions">
-            <a class="btn" href={quoteUrl(lang, d.formValue)}>{t.cta}</a>
-            <a class="btn btn--ghost" href={waLink(lang, d.waTopic)} target="_blank" rel="noopener">{t.whatsapp}</a>
-          </div>
+          <CtaRow lang={lang} product={d.formValue} topic={d.waTopic} />
         </div>
         <Photo {...ph(P.hero, lang)} ratio="4 / 3" lang={lang} eager />
       </div>
@@ -81,10 +76,38 @@ const serviceSchema = {
   <section class="section intro">
     <div class="wrap intro__grid">
       <h2>{d.introTitle}</h2>
-      <div class="intro__body">{d.intro.map((p) => <p>{p}</p>)}</div>
+      <div class="intro__body">
+        {d.intro.map((p) => <p>{p}</p>)}
+        {kind === 'bamboo' && (
+          <figure class="intro__fig">
+            <Photo {...ph('cuboMontaje', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 60vw" />
+            <figcaption class="mono">{es ? 'Cañas de bambú enteras unidas con los conectores Stretch' : 'Whole bamboo poles joined with Stretch connectors'}</figcaption>
+          </figure>
+        )}
+      </div>
     </div>
   </section>
 
+  {kind === 'bamboo' && (
+    <section class="section section--tight modular">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">{es ? 'Módulos' : 'Modules'}</span><div><h2>{es ? 'Cómo encajan los módulos' : 'How the modules fit together'}</h2>
+          <p class="lead sub">{es
+            ? 'Con los conectores Stretch, las estructuras se montan por módulos: cubos, pórticos en A, trípodes con cono textil y cubiertas de varios módulos. Se combinan según el espacio y las diseñamos en 3D antes de fabricarlas.'
+            : 'With Stretch connectors, structures are built in modules: cubes, A-frames, tripods with fabric cones and multi-module canopies. They are combined to suit the space, and we design them in 3D before building them.'}</p></div></div>
+        <div class="mod-grid">
+          {(['modular1', 'modular2', 'modularPlanta'] as const).map((k) => (
+            <figure>
+              <Photo {...ph(k, lang)} ratio="1080 / 763" lang={lang} sizes="(max-width: 900px) 100vw, 33vw" />
+              <figcaption class="mono">{es ? 'Modelo en 3D' : '3D model'}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="mod-note">{es ? 'Imágenes de diseño, no fotografías de montajes.' : 'Design images, not photographs of installations.'}</p>
+        <div class="mod-cta"><CtaRow lang={lang} product={d.formValue} topic={d.waTopic} button={es ? 'Diseñar mi estructura' : 'Design my structure'} /></div>
+      </div>
+    </section>
+  )}
   {kind === 'bamboo' && (
     <section class="conn">
       <div class="wrap conn__grid">
@@ -108,12 +131,12 @@ const serviceSchema = {
             <li>{es ? 'Uniones para cubos, pórticos en A, trípodes y cubiertas modulares' : 'Joints for cubes, A-frames, tripods and modular canopies'}</li>
             <li>{es ? 'Cada pieza lleva grabada la marca Stretch' : 'Every piece is engraved with the Stretch mark'}</li>
           </ul>
-          <a class="btn btn--light" href={quoteUrl(lang, d.formValue)}>{es ? 'Diseñemos tu estructura' : 'Let us design your structure'}</a>
+          <CtaRow lang={lang} product={d.formValue} topic={d.waTopic} tone="light" button={es ? 'Diseñemos tu estructura' : 'Let us design your structure'} />
         </div>
         <div class="conn__imgs">
           <Photo {...ph('conectoresTaller', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
           <Photo {...ph('conector', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
-          <Photo {...ph('cuboMontaje', lang)} ratio="16 / 9" lang={lang} class="wide" sizes="(max-width: 900px) 100vw, 50vw" />
+          <Photo {...ph('conectores', lang)} ratio="16 / 9" lang={lang} class="wide" sizes="(max-width: 900px) 100vw, 50vw" position="center 40%" />
         </div>
       </div>
     </section>
@@ -148,7 +171,7 @@ const serviceSchema = {
             <p>{es ? 'Sistema de agua integrado en la estructura para refrescar el ambiente en exteriores.' : 'A water system built into the structure to cool the air outdoors.'}</p>
           </div>
         </div>
-        <div class="sol__cta"><a class="btn" href={quoteUrl(lang, d.formValue)}>{es ? 'Consultar una solución' : 'Ask about a solution'}</a></div>
+        <div class="sol__cta"><CtaRow lang={lang} product={d.formValue} topic={d.waTopic} button={es ? 'Consultar una solución' : 'Ask about a solution'} /></div>
       </div>
     </section>
   )}
@@ -169,25 +192,6 @@ const serviceSchema = {
         <div class:list={['gal', `gal--${P.gallery.length}`]}>
           {P.gallery.map((k) => <Photo {...ph(k, lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />)}
         </div>
-      </div>
-    </section>
-  )}
-  {kind === 'bamboo' && (
-    <section class="section section--tight modular">
-      <div class="wrap">
-        <div class="sec-head"><span class="mono">03</span><div><h2>{es ? 'Sistema modular' : 'Modular system'}</h2>
-          <p class="lead sub">{es
-            ? 'Con los conectores Stretch, las estructuras se montan por módulos: cubos, pórticos en A, trípodes con cono textil y cubiertas de varios módulos. Se combinan según el espacio y las diseñamos en 3D antes de fabricarlas.'
-            : 'With Stretch connectors, structures are built in modules: cubes, A-frames, tripods with fabric cones and multi-module canopies. They are combined to suit the space, and we design them in 3D before building them.'}</p></div></div>
-        <div class="mod-grid">
-          {(['modular1', 'modular2', 'modularPlanta'] as const).map((k) => (
-            <figure>
-              <Photo {...ph(k, lang)} ratio="1080 / 763" lang={lang} sizes="(max-width: 900px) 100vw, 33vw" />
-              <figcaption class="mono">{es ? 'Modelo en 3D' : '3D model'}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <p class="mod-note">{es ? 'Imágenes de diseño, no fotografías de montajes.' : 'Design images, not photographs of installations.'}</p>
       </div>
     </section>
   )}
@@ -299,4 +303,7 @@ const serviceSchema = {
   .tel { margin-top: var(--s3); color: var(--texto-2); }
   .tel a { color: var(--negro); }
   .more { margin-top: var(--s4); }
+  .intro__fig { margin: var(--s3) 0 0; display: grid; gap: 8px; }
+  .intro__fig figcaption { color: var(--texto-2); font-size: 12px; }
+  .mod-cta { margin-top: var(--s3); }
 </style>

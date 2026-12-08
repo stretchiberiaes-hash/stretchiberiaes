@@ -36,9 +36,9 @@ type Product = {
 
 export const products: Record<ProductKey, Product> = {
   bamboo: {
-    hero: 'plazaAtardecer',
+    hero: 'florDia',
     layout: 'full',
-    gallery: ['cuboMar', 'cuboInterior', 'pabellon', 'pabellon2', 'conoMontaje', 'canas'],
+    gallery: ['cuboMar', 'cuboInterior', 'pabellon2', 'conoMontaje', 'canas', 'plazaAtardecer'],
     es: {
       title: 'Sistemas modulares de bambú con conectores propios',
       description: 'Sistemas modulares de bambú de Stretch: estructuras con conectores metálicos de fabricación propia, una novedad a nivel mundial, con cubiertas de PVC stretch o textil elástico, ventilación y refrigeración. Venta y alquiler.',

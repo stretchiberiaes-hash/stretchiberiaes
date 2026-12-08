@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import DataStrip from '../components/DataStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
+import CtaRow from '../components/CtaRow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { url, quoteUrl, waLink, ui, type Lang } from '../i18n/site';
 import { ph } from '../i18n/photos';
@@ -18,12 +19,12 @@ const B = products.bamboo[lang], L = products.lycra[lang], D = products.decor[la
 const c = es ? {
   title: 'Stretch | Sistemas modulares de bambú, decoración textil y lámparas',
   description: 'Stretch diseña, fabrica y monta sistemas modulares de bambú con conectores propios, una novedad a nivel mundial, además de decoración textil tensada y lámparas para eventos, hostelería y espacios exteriores.',
-  eyebrow: 'Stretch · Organic Structures',
+  eyebrow: 'Stretch · Estiramos tu evento a otro nivel',
   h1: 'Sistemas modulares de bambú, diseñados y fabricados por nosotros.',
   lead: 'Estructuras de bambú que se montan por módulos con nuestros propios conectores metálicos, una novedad a nivel mundial. Para hostelería, eventos y espacios exteriores, en venta o en alquiler.',
   heroBtn2: 'Ver los sistemas modulares',
-  introTitle: 'Qué es Stretch',
-  intro: 'Stretch es una empresa especializada en estructuras de bambú. Las diseñamos, las fabricamos en nuestra fábrica de Barcelos (Portugal) y las montamos con nuestro equipo. Completamos los espacios con decoración textil tensada y lámparas.',
+  introTitle: 'Stretch significa estirar',
+  intro: 'Y es lo que hacemos: estiramos el bambú y el tejido hasta convertirlos en espacios, y llevamos cada evento un poco más lejos. Somos especialistas en estructuras de bambú. Las diseñamos, las fabricamos en Barcelos (Portugal) y las montamos con nuestro equipo, y completamos los espacios con decoración textil tensada y lámparas.',
   strip: [
     { label: 'Especialidad', value: 'Sistemas modulares de bambú' },
     { label: 'Conectores', value: 'Sistema propio' },
@@ -50,17 +51,17 @@ const c = es ? {
   coTitle: 'La empresa',
   coText: 'Diseñamos cada estructura a partir del lugar y del uso. En Barcelos fabricamos las estructuras y los conectores, y nuestro equipo lo monta, sea una terraza, una calle, un pabellón o un recinto de festival.',
   coLink: 'Sobre Stretch',
-  ctaTitle: 'Solicita tu presupuesto',
-  ctaText: 'Cuéntanos qué espacio quieres cubrir o qué evento preparas. Te respondemos con una propuesta y un presupuesto, sin compromiso.',
+  ctaTitle: 'Llevemos tu evento a otro nivel',
+  ctaText: 'Cuéntanos qué espacio quieres cubrir o qué evento preparas. Te respondemos con una propuesta y un presupuesto, sin compromiso. Por WhatsApp, por teléfono o con el formulario.',
 } : {
   title: 'Stretch | Modular bamboo systems, fabric decor and lamps',
   description: 'Stretch designs, builds and installs modular bamboo systems with its own connectors, a world first, plus tensioned fabric decor and lamps for events, hospitality and outdoor spaces.',
-  eyebrow: 'Stretch · Organic Structures',
+  eyebrow: 'Stretch · We take your event further',
   h1: 'Modular bamboo systems, designed and built by us.',
   lead: 'Bamboo structures assembled in modules with our own steel connectors, a world first. For hospitality, events and outdoor spaces, for sale or hire.',
   heroBtn2: 'See the modular systems',
-  introTitle: 'What Stretch is',
-  intro: 'Stretch is a company specialising in bamboo structures. We design them, build them at our factory in Barcelos, Portugal, and install them with our own team. We complete spaces with tensioned fabric decor and lamps.',
+  introTitle: 'Stretch is what we do',
+  intro: 'We stretch bamboo and fabric into spaces, and we stretch every event a little further. We specialise in bamboo structures: we design them, build them in Barcelos, Portugal, and install them with our own team, then complete the space with tensioned fabric decor and lamps.',
   strip: [
     { label: 'Specialism', value: 'Modular bamboo systems' },
     { label: 'Connectors', value: 'Our own system' },
@@ -87,8 +88,8 @@ const c = es ? {
   coTitle: 'The company',
   coText: 'We design every structure from its site and use. In Barcelos we make the structures and connectors, and our own team installs them, whether on a terrace, a street, an event hall or a festival ground.',
   coLink: 'About Stretch',
-  ctaTitle: 'Request your quote',
-  ctaText: 'Tell us which space you want to cover or what event you are planning. We will reply with a proposal and a quote, with no obligation.',
+  ctaTitle: 'Let us take your event further',
+  ctaText: 'Tell us which space you want to cover or what event you are planning. We will reply with a proposal and a quote, with no obligation. On WhatsApp, by phone or through the form.',
 };
 const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', 'calle-velas-amarillas-rosas-azules']
   .map((s) => projects.find((p) => p.slug.es === s)!).filter(Boolean);
@@ -102,10 +103,8 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
         <p class="mono">{c.eyebrow}</p>
         <h1>{c.h1}</h1>
         <p class="lead">{c.lead}</p>
-        <div class="actions">
-          <a class="btn" href={quoteUrl(lang, B.formValue)}>{t.cta}</a>
-          <a class="btn btn--ghost" href={url('bamboo', lang)}>{c.heroBtn2}</a>
-        </div>
+        <CtaRow lang={lang} product={B.formValue} topic={B.waTopic} />
+        <a class="link-arrow" href={url('bamboo', lang)}>{c.heroBtn2} →</a>
       </div>
     </div>
   </section>
@@ -126,18 +125,16 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
     <div class="wrap main__grid">
       <div class="main__imgs">
         <Photo {...ph('cono', lang)} ratio="3 / 4" lang={lang} class="tall" sizes="(max-width: 900px) 100vw, 30vw" />
-        <Photo {...ph('cuboNoche', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" />
-        <Photo {...ph('cuboInterior', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" position="center 30%" />
+        <Photo {...ph('conector', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" position="center 40%" />
+        <figure class="main__render"><Photo {...ph('modular1', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" /><figcaption class="mono">{es ? 'Modelo en 3D' : '3D model'}</figcaption></figure>
       </div>
       <div class="main__text">
         <p class="mono">01 · {c.mainEyebrow}</p>
         <h2><a href={url('bamboo', lang)}>{B.h1}</a></h2>
         <p class="main__lead">{B.lead}</p>
         <ul>{c.mainPoints.map((m) => <li>{m}</li>)}</ul>
-        <div class="actions">
-          <a class="btn" href={url('bamboo', lang)}>{c.mainBtn}</a>
-          <a class="link-arrow" href={quoteUrl(lang, B.formValue)}>{t.cta} →</a>
-        </div>
+        <CtaRow lang={lang} product={B.formValue} topic={B.waTopic} tone="light" />
+        <a class="link-arrow light" href={url('bamboo', lang)}>{c.mainBtn} →</a>
       </div>
     </div>
   </section>
@@ -149,6 +146,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
       <ul class="sol__list">
         {c.sol.map(([h, p, a]) => <li><a href={`${url('bamboo', lang)}#${a}`}><h3>{h}</h3><p>{p}</p><span class="link-arrow">{es ? 'Ver' : 'View'} →</span></a></li>)}
       </ul>
+      <div class="sol__cta"><CtaRow lang={lang} product={B.formValue} topic={B.waTopic} button={es ? 'Consultar una solución' : 'Ask about a solution'} /></div>
     </div>
   </section>
 
@@ -159,10 +157,8 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
         <p class="mono">03 · {c.decoEyebrow}</p>
         <h2><a href={url('lycra', lang)}>{L.h1}</a></h2>
         <p>{L.lead}</p>
-        <div class="actions">
-          <a class="btn" href={url('lycra', lang)}>{c.decoBtn}</a>
-          <a class="link-arrow" href={quoteUrl(lang, L.formValue)}>{t.cta} →</a>
-        </div>
+        <CtaRow lang={lang} product={L.formValue} topic={L.waTopic} />
+        <a class="link-arrow" href={url('lycra', lang)}>{c.decoBtn} →</a>
       </div>
       <a class="deco__img" href={url('lycra', lang)}><Photo {...ph('calleColoresCenital', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 58vw" /></a>
     </div>
@@ -176,10 +172,8 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
         <p class="mono">04 · {c.decoEyebrow}</p>
         <h2><a href={url('decor', lang)}>{D.h1}</a></h2>
         <p>{D.lead}</p>
-        <div class="actions">
-          <a class="btn btn--light" href={url('decor', lang)}>{c.lampBtn}</a>
-          <a class="link-arrow light" href={quoteUrl(lang, D.formValue)}>{t.cta} →</a>
-        </div>
+        <CtaRow lang={lang} product={D.formValue} topic={D.waTopic} tone="light" />
+        <a class="link-arrow light" href={url('decor', lang)}>{c.lampBtn} →</a>
       </div>
     </div>
   </section>
@@ -189,7 +183,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
     <div class="wrap">
       <div class="sec-head"><span class="mono">05</span><div><h2>{c.projTitle}</h2><p class="lead sub">{c.projLead}</p></div></div>
       <div class="grid-3">{featured.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
-      <p class="more"><a class="link-arrow" href={url('projects', lang)}>{c.projLink} →</a></p>
+      <div class="more"><CtaRow lang={lang} product={B.formValue} topic={B.waTopic} /><a class="link-arrow" href={url('projects', lang)}>{c.projLink} →</a></div>
     </div>
   </section>
 
@@ -200,11 +194,12 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
         <p class="mono">06</p>
         <h2>{c.coTitle}</h2>
         <p>{c.coText}</p>
+        <CtaRow lang={lang} product={B.formValue} topic={B.waTopic} />
         <a class="link-arrow" href={url('about', lang)}>{c.coLink} →</a>
       </div>
       <div class="co__imgs">
         <Photo {...ph('conectoresTaller', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" />
-        <Photo {...ph('conector', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" />
+        <Photo {...ph('canas', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" />
         <Photo {...ph('conoMontaje', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" />
       </div>
     </div>
@@ -267,7 +262,11 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
   .btn--light { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
   .btn--light:hover { background: #e0a96d; border-color: #e0a96d; color: var(--negro); }
   @media (max-width: 900px) { .deco__grid, .lamp__grid { grid-template-columns: 1fr; } .deco__img { order: -1; } }
-  .more { margin-top: var(--s4); }
+  .more { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+  .sol__cta { margin-top: var(--s4); }
+  .hero__panel .link-arrow { justify-self: start; }
+  .main__render { margin: 0; position: relative; background: #fff; }
+  .main__render figcaption { position: absolute; left: 8px; bottom: 6px; font-size: 11px; color: #555; }
   .co__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s5); align-items: center; }
   .co__text { display: grid; gap: var(--s3); justify-items: start; }
   .co__text > p:not(.mono) { color: var(--texto-2); font-size: 18px; }

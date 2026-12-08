@@ -1,6 +1,7 @@
 ---
 // Llamada a la acción al final de cada página: presupuesto, WhatsApp y llamada.
-import { company, ui, quoteUrl, waLink, type Lang } from '../i18n/site';
+import CtaRow from './CtaRow.astro';
+import { company, ui, type Lang } from '../i18n/site';
 interface Props { lang: Lang; title: string; text: string; topic?: string; product?: string; mode?: string; button?: string }
 const { lang, title, text, topic, product, mode, button } = Astro.props;
 const t = ui[lang];
@@ -12,11 +13,8 @@ const t = ui[lang];
       <p class="lead">{text}</p>
     </div>
     <div class="cta__side">
-      <div class="cta__actions">
-        <a class="btn" href={quoteUrl(lang, product, mode)}>{button ?? t.cta}</a>
-        <a class="btn btn--ghost" href={waLink(lang, topic)} target="_blank" rel="noopener">{t.whatsapp}</a>
-      </div>
-      <a class="cta__tel" href={company.phoneHref}>{t.call}: {company.phone}</a>
+      <CtaRow lang={lang} product={product} topic={topic} mode={mode} button={button} tone="light" />
+      <a class="cta__tel" href={`mailto:${company.email}`}>{company.phone} · {company.email}</a>
     </div>
   </div>
 </section>
