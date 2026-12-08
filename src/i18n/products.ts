@@ -253,7 +253,7 @@ export const products: Record<ProductKey, Product> = {
       hireText: 'Para unas fiestas, una feria o un evento concreto.',
       ctaTitle: 'Pon una luminaria en tu espacio',
       ctaText: 'Cuéntanos el lugar y la fecha y te proponemos luminarias, lámparas y disposición.',
-      pending: 'Pendiente de Stretch: más fotos de luminarias montadas, y confirmar qué lámparas seguís ofreciendo (las fotos de farolillos son las anteriores).',
+      pending: 'Pendiente de Stretch: más fotos de luminarias montadas.',
     },
     en: {
       title: 'Luminarias and decorative lamps for festivals, events and hospitality',
