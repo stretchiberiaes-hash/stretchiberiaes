@@ -10,7 +10,7 @@ const es = lang === 'es';
 // Solo respuestas documentadas (stretch.pt, catálogo de Stretch o confirmadas por Xana).
 const qa: [string, string][] = es ? [
   ['Vendéis o alquiláis?', 'Las dos cosas. Puedes comprar una estructura fabricada a medida para tenerla en propiedad o alquilarla para un evento concreto.'],
-  ['Qué hacéis?', 'Nuestra especialidad son los sistemas modulares de bambú, con cubiertas de PVC stretch o textil elástico, ventilación y refrigeración. También hacemos decoración textil tensada con lycra stretch y trabajamos con lámparas e iluminación decorativa, mobiliario de palés y alfombras.'],
+  ['Qué hacéis?', 'Nuestra especialidad son los sistemas modulares de bambú, con cubiertas de PVC stretch o textil elástico, ventilación y refrigeración. También hacemos decoración textil tensada con lycra stretch y trabajamos con luminarias decorativas, mobiliario de palés y alfombras.'],
   ['Qué tienen de especial vuestras estructuras de bambú?', 'Se unen con un sistema de conectores metálicos que hemos desarrollado y fabricamos nosotros, una novedad a nivel mundial. Permite construir en bambú de forma segura y por módulos, que se combinan y se pueden desmontar y volver a montar.'],
   ['Hacéis estructuras a medida?', 'Sí. Cada estructura parte de las medidas del lugar y del uso que va a tener. Si lo que necesitas no encaja en ninguna de nuestras líneas, lo diseñamos, también en 3D.'],
   ['Cuánto cuesta y cuánto se tarda?', 'Depende de cada trabajo: medidas, materiales, lugar y fechas. Te damos el precio y el plazo en el presupuesto.'],
@@ -23,7 +23,7 @@ const qa: [string, string][] = es ? [
   ['Cómo os contacto?', `Por teléfono o WhatsApp en el ${company.phone}, por email en ${company.email} o con el formulario de presupuesto.`],
 ] : [
   ['Do you sell or hire?', 'Both. You can buy a made-to-measure structure to own, or hire one for a specific event.'],
-  ['What do you do?', 'Our speciality is modular bamboo systems, with stretch PVC or elastic fabric covers, ventilation and cooling. We also create tensioned stretch Lycra decor and supply decorative lamps and lighting, pallet furniture and rugs.'],
+  ['What do you do?', 'Our speciality is modular bamboo systems, with stretch PVC or elastic fabric covers, ventilation and cooling. We also create tensioned stretch Lycra decor and supply decorative lighting, pallet furniture and rugs.'],
   ['What is special about your bamboo structures?', 'They are joined with a steel connector system that we developed and make ourselves, a world first. It allows safe, modular bamboo construction, with modules that can be combined, taken down and put up again.'],
   ['Do you make bespoke structures?', 'Yes. Every structure starts from the site dimensions and how it will be used. If what you need does not fit any of our lines, we design it, including in 3D.'],
   ['How much does it cost and how long does it take?', 'It depends on each job: size, materials, location and dates. The price and lead time are set out in the quote.'],
@@ -43,7 +43,7 @@ const schema = {
 };
 ---
 <Base lang={lang} page="faq" title={es ? 'Preguntas frecuentes' : 'Frequently asked questions'}
-  description={es ? 'Respuestas sobre los sistemas modulares de bambú, la decoración textil tensada y las lámparas de Stretch: compra, alquiler, plazos, montaje y presupuestos.' : 'Answers about Stretch modular bamboo systems, tensioned fabric decor and lamps: buying, hiring, lead times, installation and quotes.'}
+  description={es ? 'Respuestas sobre los sistemas modulares de bambú, la decoración textil tensada y las luminarias de Stretch: compra, alquiler, plazos, montaje y presupuestos.' : 'Answers about Stretch modular bamboo systems, tensioned fabric decor and lighting: buying, hiring, lead times, installation and quotes.'}
   crumbs={[[es ? 'Preguntas frecuentes' : 'FAQ', url('faq', lang)]]} schema={[schema]}>
   <section class="f-head">
     <div class="wrap">

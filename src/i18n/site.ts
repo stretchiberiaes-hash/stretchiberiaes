@@ -68,12 +68,12 @@ export const ui = {
     decorationNav: [
       ['decoration', 'Toda la decoración'],
       ['lycra', 'Decoración textil tensada'],
-      ['decor', 'Lámparas e iluminación'],
+      ['decor', 'Luminarias'],
     ] as [RouteKey, string][],
     productNav: [
       ['bamboo', 'Sistemas modulares de bambú'],
       ['lycra', 'Decoración textil tensada'],
-      ['decor', 'Lámparas e iluminación'],
+      ['decor', 'Luminarias'],
       ['tents', 'Carpas elásticas'],
     ] as [RouteKey, string][],
     nav: [
@@ -98,7 +98,7 @@ export const ui = {
     whatsappShort: 'WhatsApp',
     whatsappHello: 'Hola, os escribo desde la web de Stretch.',
     whatsappAbout: 'Me interesa:',
-    footerLine: 'Sistemas modulares de bambú, decoración textil tensada y lámparas. Diseño, fabricación y montaje propios.',
+    footerLine: 'Sistemas modulares de bambú, decoración textil tensada y luminarias. Diseño, fabricación y montaje propios.',
     factory: 'Fábrica',
     office: 'Oficina',
     contact: 'Contacto',
@@ -127,12 +127,12 @@ export const ui = {
     decorationNav: [
       ['decoration', 'All decoration'],
       ['lycra', 'Tensioned fabric decor'],
-      ['decor', 'Lamps and lighting'],
+      ['decor', 'Lighting'],
     ] as [RouteKey, string][],
     productNav: [
       ['bamboo', 'Modular bamboo systems'],
       ['lycra', 'Tensioned fabric decor'],
-      ['decor', 'Lamps and lighting'],
+      ['decor', 'Lighting'],
       ['tents', 'Stretch tents'],
     ] as [RouteKey, string][],
     nav: [
@@ -157,7 +157,7 @@ export const ui = {
     whatsappShort: 'WhatsApp',
     whatsappHello: 'Hello, I am writing from the Stretch website.',
     whatsappAbout: 'I am interested in:',
-    footerLine: 'Modular bamboo systems, tensioned fabric decor and lamps. Designed, made and installed by us.',
+    footerLine: 'Modular bamboo systems, tensioned fabric decor and lighting. Designed, made and installed by us.',
     factory: 'Factory',
     office: 'Office',
     contact: 'Contact',

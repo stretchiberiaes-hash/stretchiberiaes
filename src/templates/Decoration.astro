@@ -15,19 +15,19 @@ const t = ui[lang];
 const lines = (['lycra', 'decor'] as const).map((k) => ({ k, p: products[k], d: products[k][lang] }));
 const related = projects.filter((p) => p.products.includes('lycra') || p.products.includes('decor')).slice(0, 3);
 const c = es ? {
-  title: 'Decoración para eventos y espacios: textil tensado y lámparas',
-  description: 'Decoración de Stretch para eventos, fiestas, hostelería y espacios públicos: lycra stretch tensada que da sombra y decora, y lámparas e iluminación decorativa.',
+  title: 'Decoración para eventos y espacios: textil tensado y luminarias',
+  description: 'Decoración de Stretch para eventos, fiestas, hostelería y espacios públicos: lycra stretch tensada que da sombra y decora, y luminarias decorativas.',
   h1: 'Decoración',
-  lead: 'Dos líneas propias para que un espacio se vea y se viva mejor: el textil tensado, que da sombra y decora a la vez, y las lámparas. Se piden por separado o junto con una estructura de bambú.',
+  lead: 'Dos líneas propias para que un espacio se vea y se viva mejor: el textil tensado, que da sombra y decora a la vez, y las luminarias. Se piden por separado o junto con una estructura de bambú.',
   see: 'Ver',
   also: 'Para completar el espacio también trabajamos con mobiliario de palés y alfombras.',
   ctaTitle: 'Hablemos de tu evento',
   ctaText: 'Cuéntanos el espacio y el ambiente que buscas. Te proponemos la decoración y el presupuesto.',
 } : {
-  title: 'Event and venue decoration: tensioned fabric and lamps',
-  description: 'Stretch decoration for events, festivities, hospitality and public spaces: tensioned stretch Lycra that shades and decorates, and decorative lamps and lighting.',
+  title: 'Event and venue decoration: tensioned fabric and lighting',
+  description: 'Stretch decoration for events, festivities, hospitality and public spaces: tensioned stretch Lycra that shades and decorates, and decorative lighting.',
   h1: 'Decoration',
-  lead: 'Two lines of our own to make a space look and feel better: tensioned fabric, which shades and decorates at once, and lamps. Order them on their own or together with a bamboo structure.',
+  lead: 'Two lines of our own to make a space look and feel better: tensioned fabric, which shades and decorates at once, and lighting. Order them on their own or together with a bamboo structure.',
   see: 'View',
   also: 'To complete the space we also supply pallet furniture and rugs.',
   ctaTitle: 'Let us talk about your event',
@@ -46,14 +46,14 @@ const c = es ? {
   {lines.map(({ k, p, d }, i) => (
     <section class:list={['d-line', { 'd-line--rev': i % 2 === 1 }]}>
       <div class="wrap d-line__grid">
-        <a class="d-line__img" href={url(k, lang)}><Photo {...ph(p.hero, lang)} ratio="4 / 3" lang={lang} eager={i === 0} sizes="(max-width: 900px) 100vw, 55vw" /></a>
+        {p.hero ? <a class="d-line__img" href={url(k, lang)}><Photo {...ph(p.hero, lang)} ratio="4 / 3" lang={lang} eager={i === 0} sizes="(max-width: 900px) 100vw, 55vw" /></a> : <div />}
         <div class="d-line__text">
           <p class="mono">0{i + 1}</p>
           <h2><a href={url(k, lang)}>{d.h1}</a></h2>
           <p>{d.lead}</p>
-          <div class="d-line__thumbs">
+          {p.gallery.length > 0 && <div class="d-line__thumbs">
             {p.gallery.slice(0, 3).map((g) => <Photo {...ph(g, lang)} ratio="1 / 1" lang={lang} sizes="120px" />)}
-          </div>
+          </div>}
           <div class="actions">
             <a class="btn" href={url(k, lang)}>{c.see}: {d.h1}</a>
             <a class="link-arrow" href={quoteUrl(lang, d.formValue)}>{t.cta} →</a>

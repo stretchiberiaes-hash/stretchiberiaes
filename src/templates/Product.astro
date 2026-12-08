@@ -45,7 +45,7 @@ const serviceSchema = {
 
   {P.layout === 'full' ? (
     <section class="ph-full">
-      <div class="ph-full__img"><Photo {...ph(P.hero, lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" /></div>
+      <div class="ph-full__img"><Photo {...ph(P.hero!, lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" /></div>
       <div class="wrap ph-full__grid">
         <div>
           <p class="mono">{d.eyebrow}</p>
@@ -66,7 +66,7 @@ const serviceSchema = {
           <p class="lead">{d.lead}</p>
           <CtaRow lang={lang} product={d.formValue} topic={d.waTopic} />
         </div>
-        <Photo {...ph(P.hero, lang)} ratio="4 / 3" lang={lang} eager />
+        {P.hero && <Photo {...ph(P.hero, lang)} ratio="4 / 3" lang={lang} eager />}
       </div>
     </section>
   )}

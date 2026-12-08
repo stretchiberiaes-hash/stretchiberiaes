@@ -17,14 +17,14 @@ const es = lang === 'es';
 const B = products.bamboo[lang], L = products.lycra[lang], D = products.decor[lang];
 
 const c = es ? {
-  title: 'Stretch | Sistemas modulares de bambú, decoración textil y lámparas',
-  description: 'Stretch diseña, fabrica y monta sistemas modulares de bambú con conectores propios, una novedad a nivel mundial, además de decoración textil tensada y lámparas para eventos, hostelería y espacios exteriores.',
+  title: 'Stretch | Sistemas modulares de bambú, decoración textil y luminarias',
+  description: 'Stretch diseña, fabrica y monta sistemas modulares de bambú con conectores propios, una novedad a nivel mundial, además de decoración textil tensada y luminarias para eventos, hostelería y espacios exteriores.',
   eyebrow: 'Stretch · Estiramos tu evento a otro nivel',
   h1: 'Sistemas modulares de bambú, diseñados y fabricados por nosotros.',
   lead: 'Bambú natural unido con nuestros conectores de acero, un sistema pionero y una novedad a nivel mundial. Estructuras muy estables, duraderas y seguras para hostelería, eventos y espacios exteriores, en venta o en alquiler.',
   heroBtn2: 'Ver los sistemas modulares',
   introTitle: 'Stretch significa estirar',
-  intro: 'Y es lo que hacemos: estiramos el bambú y el tejido hasta convertirlos en espacios, y llevamos cada evento un poco más lejos. Somos especialistas en estructuras de bambú. Las diseñamos, las fabricamos en Barcelos (Portugal) y las montamos con nuestro equipo, y completamos los espacios con decoración textil tensada y lámparas.',
+  intro: 'Y es lo que hacemos: estiramos el bambú y el tejido hasta convertirlos en espacios, y llevamos cada evento un poco más lejos. Somos especialistas en estructuras de bambú. Las diseñamos, las fabricamos en Barcelos (Portugal) y las montamos con nuestro equipo, y completamos los espacios con decoración textil tensada y luminarias.',
   strip: [
     { label: 'Especialidad', value: 'Sistemas modulares de bambú' },
     { label: 'Conectores', value: 'Sistema pionero' },
@@ -44,7 +44,7 @@ const c = es ? {
   ],
   decoEyebrow: 'Sombra y decoración',
   decoBtn: 'Ver sombra y decoración textil',
-  lampBtn: 'Ver lámparas e iluminación',
+  lampBtn: 'Ver luminarias',
   projTitle: 'Proyectos',
   projLead: 'Montajes reales de Stretch. Cada ficha reúne las fotos de una misma instalación.',
   projLink: 'Ver todos los proyectos',
@@ -54,14 +54,14 @@ const c = es ? {
   ctaTitle: 'Llevemos tu evento a otro nivel',
   ctaText: 'Cuéntanos qué espacio quieres cubrir o qué evento preparas. Te respondemos con una propuesta y un presupuesto, sin compromiso. Por WhatsApp, por teléfono o con el formulario.',
 } : {
-  title: 'Stretch | Modular bamboo systems, fabric decor and lamps',
-  description: 'Stretch designs, builds and installs modular bamboo systems with its own connectors, a world first, plus tensioned fabric decor and lamps for events, hospitality and outdoor spaces.',
+  title: 'Stretch | Modular bamboo systems, fabric decor and lighting',
+  description: 'Stretch designs, builds and installs modular bamboo systems with its own connectors, a world first, plus tensioned fabric decor and lighting for events, hospitality and outdoor spaces.',
   eyebrow: 'Stretch · We take your event further',
   h1: 'Modular bamboo systems, designed and built by us.',
   lead: 'Natural bamboo joined with our own steel connectors, a pioneering system and a world first. Very stable, durable and safe structures for hospitality, events and outdoor spaces, for sale or hire.',
   heroBtn2: 'See the modular systems',
   introTitle: 'Stretch is what we do',
-  intro: 'We stretch bamboo and fabric into spaces, and we stretch every event a little further. We specialise in bamboo structures: we design them, build them in Barcelos, Portugal, and install them with our own team, then complete the space with tensioned fabric decor and lamps.',
+  intro: 'We stretch bamboo and fabric into spaces, and we stretch every event a little further. We specialise in bamboo structures: we design them, build them in Barcelos, Portugal, and install them with our own team, then complete the space with tensioned fabric decor and lighting.',
   strip: [
     { label: 'Specialism', value: 'Modular bamboo systems' },
     { label: 'Connectors', value: 'Pioneering system' },
@@ -81,7 +81,7 @@ const c = es ? {
   ],
   decoEyebrow: 'Shade and decoration',
   decoBtn: 'See shade and fabric decor',
-  lampBtn: 'See lamps and lighting',
+  lampBtn: 'See lighting',
   projTitle: 'Projects',
   projLead: 'Real Stretch installations. Each page brings together the photos of one installation.',
   projLink: 'See all projects',
@@ -164,10 +164,10 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
     </div>
   </section>
 
-  <!-- 6. Lámparas e iluminación -->
+  <!-- 6. Luminarias -->
   <section class="lamp">
-    <div class="wrap lamp__grid">
-      <a class="lamp__img" href={url('decor', lang)}><Photo {...ph('lampSalon', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" /></a>
+    <div class:list={['wrap lamp__grid', !products.decor.hero && 'lamp__grid--solo']}>
+      {products.decor.hero && <a class="lamp__img" href={url('decor', lang)}><Photo {...ph(products.decor.hero, lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" /></a>}
       <div class="lamp__text">
         <p class="mono">04 · {es ? 'Decoración' : 'Decoration'}</p>
         <h2><a href={url('decor', lang)}>{D.h1}</a></h2>
@@ -258,6 +258,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'terraza-pabellon-bambu-tipi', '
   .lamp { background: #2a1f1a; color: var(--hueso); padding: var(--s6) 0; }
   .lamp .mono { color: #e0a96d; }
   .lamp__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s5); align-items: center; }
+  .lamp__grid--solo { grid-template-columns: minmax(0, 760px); }
   .lamp__text > p:not(.mono) { color: var(--piedra); font-size: 18px; }
   .btn--light { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
   .btn--light:hover { background: #e0a96d; border-color: #e0a96d; color: var(--negro); }

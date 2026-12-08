@@ -145,7 +145,7 @@ const d = {
           const p = products[k];
           return (
             <li>
-              <a class="what__img" href={url(k, lang)}><Photo {...ph(p.hero, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 25vw" /></a>
+              {p.hero && <a class="what__img" href={url(k, lang)}><Photo {...ph(p.hero, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 25vw" /></a>}
               <h3><a href={url(k, lang)}>{p[lang].h1}</a></h3>
               <p>{kind === 'sale' ? p[lang].buyText : p[lang].hireText}</p>
               <a class="link-arrow" href={quoteUrl(lang, p[lang].formValue, d.mode)}>{d.ctaBtn} →</a>

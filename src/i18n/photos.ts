@@ -46,10 +46,6 @@ import cono from '../assets/fotos/cono-bambu.jpg';
 import modular1 from '../assets/fotos/modular-3d-1.jpg';
 import modular2 from '../assets/fotos/modular-3d-2.jpg';
 import modularPlanta from '../assets/fotos/modular-3d-planta.jpg';
-import lampFlores from '../assets/fotos/lamparas-flores.jpg';
-import lampSalon from '../assets/fotos/lamparas-rojas-salon.jpg';
-import lampDetalle from '../assets/fotos/lamparas-rojas-detalle.jpg';
-import lampVertical from '../assets/fotos/lamparas-rojas-vertical.jpg';
 import poster3d from '../assets/fotos/diseno-3d-poster.jpg';
 
 export const photos = {
@@ -91,10 +87,6 @@ export const photos = {
   modular1: { src: modular1, es: 'Modelo en 3D de varias estructuras modulares de bambú: cubos, pórticos, tipis y cubiertas', en: '3D model of several modular bamboo structures: cubes, frames, tipis and canopies' },
   modular2: { src: modular2, es: 'Modelo en 3D de estructuras modulares de bambú vistas desde arriba en perspectiva', en: '3D model of modular bamboo structures seen from above in perspective' },
   modularPlanta: { src: modularPlanta, es: 'Planta en 3D de estructuras modulares de bambú', en: '3D plan view of modular bamboo structures' },
-  lampFlores: { src: lampFlores, es: 'Farolillos de tela con estampado de flores y flecos colgados del techo de un restaurante', en: 'Fabric lanterns with a floral print and fringes hanging from a restaurant ceiling' },
-  lampSalon: { src: lampSalon, es: 'Farolillos rojos colgados bajo una cubierta acristalada en un restaurante', en: 'Red lanterns hanging under a glazed roof in a restaurant' },
-  lampDetalle: { src: lampDetalle, es: 'Farolillos rojos y dorados colgados en cadena junto a la barra de un restaurante', en: 'Strings of red and gold lanterns hanging by a restaurant bar' },
-  lampVertical: { src: lampVertical, es: 'Hileras de farolillos rojos a lo largo del techo de un restaurante', en: 'Rows of red lanterns along a restaurant ceiling' },
   montajeConector: { src: montajeConector, es: 'Montador de Stretch fijando un conector metálico en lo alto de un pilar de bambú, con velas de lycra roja, azul y naranja', en: 'A Stretch installer fixing a steel connector at the top of a bamboo post, with red, blue and orange Lycra sails' },
   canasBases: { src: canasBases, es: 'Cañas de bambú enteras con sus conectores y placas de acero galvanizado, listas para montar', en: 'Whole bamboo poles fitted with galvanised steel connectors and base plates, ready for assembly' },
   conectoresMarca: { src: conectoresMarca, es: 'Conectores de acero galvanizado con la marca www.Stretch.pt grabada', en: 'Galvanised steel connectors engraved with www.Stretch.pt' },
