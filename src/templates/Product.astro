@@ -161,13 +161,9 @@ const serviceSchema = {
           <div class="sol__group" id="cubiertas">
             <Photo {...ph('plazaMediodia', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
             <p class="mono">{es ? 'Cubiertas' : 'Covers'}</p>
-            <h3>{es ? 'Cubiertas textiles elásticas' : 'Elastic fabric covers'}</h3>
-            <p>{es ? 'Tejido elástico tensado sobre la estructura, en blanco o en color.' : 'Elastic fabric tensioned over the structure, in white or in colour.'}</p>
-            <Photo {...ph('lona2', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
-            <h3>{es ? 'Cubiertas de lona stretch' : 'Stretch canvas covers'}</h3>
-            <p>{es ? 'La estructura modular sostiene una gran lona stretch: sombra amplia para festivales, escenarios y zonas de estar.' : 'The modular structure holds a large stretch canvas: wide shade for festivals, stages and lounge areas.'}</p>
             <h3>{es ? 'Cubiertas de PVC stretch' : 'Stretch PVC covers'}</h3>
-            <p>{es ? 'Cubierta de PVC stretch tensada sobre la estructura.' : 'Stretch PVC cover tensioned over the structure.'}</p>
+            <p>{es ? 'Flexible, impermeable y tensado sobre la estructura modular. Liso en blanco o beige, pintado a medida o iluminado: sombra amplia para terrazas, festivales y escenarios.' : 'Flexible, waterproof and tensioned over the modular structure. Plain white or beige, custom painted or lit: wide shade for terraces, festivals and stages.'}</p>
+            <Photo {...ph('lona2', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
           </div>
           <div class="sol__group" id="climatizacion">
             <Photo {...ph('ventilacion', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
@@ -193,6 +189,17 @@ const serviceSchema = {
     </div>
   </section>
 
+  {kind === 'lycra' && (
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">{es ? 'Vídeo' : 'Video'}</span><div><h2>{es ? 'Techos de PVC stretch que se mueven con la luz' : 'Stretch PVC ceilings that move with the light'}</h2><p class="lead sub">{es ? 'De noche, la iluminación convierte la cubierta en un espectáculo.' : 'At night, the lighting turns the canopy into a show.'}</p></div></div>
+        <div class="vids">
+          <video src="/video/techo-pvc-1.mp4" poster="/video/techo-pvc-1.jpg" muted loop playsinline autoplay preload="none" aria-label={es ? 'Techo de PVC stretch iluminado en azul' : 'Stretch PVC ceiling lit in blue'}></video>
+          <video src="/video/techo-pvc-2.mp4" poster="/video/techo-pvc-2.jpg" muted loop playsinline autoplay preload="none" aria-label={es ? 'Techo de PVC stretch iluminado en verde y violeta' : 'Stretch PVC ceiling lit in green and purple'}></video>
+        </div>
+      </div>
+    </section>
+  )}
   {P.gallery.length > 0 && (
     <section class="section section--tight">
       <div class="wrap">
@@ -335,6 +342,9 @@ const serviceSchema = {
   .lum__head { grid-column: 1 / -1; }
   .lam { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); }
   @media (max-width: 700px) { .lam { grid-template-columns: 1fr 1fr; } }
+  .vids { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .vids video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111; display: block; }
+  @media (max-width: 700px) { .vids { grid-template-columns: 1fr; } }
   .lum { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
   .lum figure { margin: 0; display: grid; gap: 8px; }
   .lum figcaption { font-size: 12px; color: var(--texto-2); }

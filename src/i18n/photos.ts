@@ -16,6 +16,15 @@ import ventilacion from '../assets/fotos/ventilacion-bambu-1.jpg';
 import conectores from '../assets/fotos/conectores-galvanizados.jpg';
 import conectoresTaller from '../assets/fotos/conectores-taller.jpg';
 import canas from '../assets/fotos/canas-bambu.jpg';
+import pvcColumna1 from '../assets/fotos/pvc-columna-1.jpg';
+import pvcColumna2 from '../assets/fotos/pvc-columna-2.jpg';
+import pvcColumna3 from '../assets/fotos/pvc-columna-3.jpg';
+import pvcColumna4 from '../assets/fotos/pvc-columna-4.jpg';
+import pvcEmbudo from '../assets/fotos/pvc-embudo.jpg';
+import pvcCarpaMontaje from '../assets/fotos/pvc-carpa-montaje.jpg';
+import pvcCarpaMontaje2 from '../assets/fotos/pvc-carpa-montaje-2.jpg';
+import pvcCarpaAerea from '../assets/fotos/pvc-carpa-aerea.jpg';
+import pvcDetalle from '../assets/fotos/pvc-detalle.jpg';
 import fundador from '../assets/fotos/fundador-henrique-nano.jpg';
 import lumFestival from '../assets/fotos/luminaria-festival.jpg';
 import lumFestival2 from '../assets/fotos/luminaria-festival-2.jpg';
@@ -68,7 +77,7 @@ import modularPlanta from '../assets/fotos/modular-3d-planta.jpg';
 import poster3d from '../assets/fotos/diseno-3d-poster.jpg';
 
 export const photos = {
-  pabellon: { src: pabellon, es: 'Pabellón de bambú con cubierta textil y un tipi de bambú en una terraza urbana', en: 'Bamboo pavilion with a fabric roof and a bamboo tipi on a city rooftop terrace' },
+  pabellon: { src: pabellon, es: 'Pabellón de bambú con cubierta de PVC stretch y un tipi de bambú en una terraza urbana', en: 'Bamboo pavilion with a stretch PVC roof and a bamboo tipi on a city rooftop terrace' },
   pabellon2: { src: pabellon2, es: 'Pabellón de bambú con suelo de madera en una terraza con césped', en: 'Bamboo pavilion with a timber deck on a lawned rooftop terrace' },
   florDia: { src: florDia, es: 'Estructura de bambú con una lona blanca con una flor pintada, rodeada de velas de colores en una plaza', en: 'Bamboo frame with a white canopy painted with a flower, surrounded by coloured shade sails in a square' },
   florMontaje: { src: florMontaje, es: 'Lona con una flor pintada tensada sobre bambú, con velas rojas y naranjas alrededor', en: 'Canopy painted with a flower stretched over bamboo, with red and orange sails around it' },
@@ -93,10 +102,10 @@ export const photos = {
   calleAzul: { src: calleAzul, es: 'Calle de casas blancas con velas azules y de colores tendidas entre las fachadas', en: 'Street of white houses with blue and coloured sails strung between the facades' },
   velaAzul: { src: velaAzul, es: 'Montaje de una vela azul con andamio', en: 'Installing a blue sail from scaffolding' },
   florPlaza2: { src: florPlaza2, es: 'Lona con una flor pintada sobre una estructura de bambú, vista desde abajo', en: 'Canopy painted with a flower on a bamboo frame, seen from below' },
-  poster3d: { src: poster3d, es: 'Diseño en 3D de una cubierta textil en el ordenador', en: '3D design of a fabric canopy on screen' },
+  poster3d: { src: poster3d, es: 'Diseño en 3D de una cubierta de PVC stretch en el ordenador', en: '3D design of a stretch PVC canopy on screen' },
   conoMontaje: { src: conoMontaje, es: 'Montaje de una estructura triangular de bambú con un cono de tela, con un operario en una escalera', en: 'Installing a triangular bamboo structure with a fabric cone, with a worker on a ladder' },
-  cuboNoche: { src: cuboNoche, es: 'Cubos de bambú con cubierta textil elástica blanca sobre una zona lounge, de noche', en: 'Bamboo cubes with white elastic fabric covers over a lounge area at night' },
-  cuboInterior: { src: cuboInterior, es: 'Cubo de bambú con cubierta textil elástica blanca sobre sofás de palés en un pabellón interior', en: 'Bamboo cube with a white elastic fabric cover over pallet sofas inside an event hall' },
+  cuboNoche: { src: cuboNoche, es: 'Cubos de bambú con cubierta de PVC stretch blanca sobre una zona lounge, de noche', en: 'Bamboo cubes with white stretch PVC covers over a lounge area at night' },
+  cuboInterior: { src: cuboInterior, es: 'Cubo de bambú con cubierta de PVC stretch blanca sobre sofás de palés en un pabellón interior', en: 'Bamboo cube with a white stretch PVC cover over pallet sofas inside an event hall' },
   cuboMar: { src: cuboMar, es: 'Cubos de bambú con cubierta blanca en una zona lounge junto al mar, entre pinos', en: 'Bamboo cubes with white covers in a seaside lounge area among pine trees' },
   cuboMontaje: { src: cuboMontaje, es: 'Montaje de un cubo de bambú con conectores metálicos sobre una tarima en un recinto de festival', en: 'Assembling a bamboo cube with steel connectors on a platform at a festival site' },
   calleColores1: { src: calleColores1, es: 'Calle peatonal cubierta con velas amarillas, rosas y azules, vista desde arriba', en: 'Pedestrian street covered with yellow, pink and blue sails, seen from above' },
@@ -119,9 +128,9 @@ export const photos = {
   lampVertical: { src: lampVertical, es: 'Hileras de farolillos rojos a lo largo del techo de un restaurante', en: 'Rows of red lanterns along a restaurant ceiling' },
   plazaMediodia: { src: plazaMediodia, es: 'Pórticos de bambú con conectores Stretch y lona pintada con un girasol, entre velas rojas, naranjas y azules sobre un paseo', en: 'Bamboo frames with Stretch connectors and a canopy painted with a sunflower, among red, orange and blue sails over a promenade' },
   girasol: { src: girasol, es: 'Detalle de un girasol pintado a mano sobre la lona, visto desde abajo', en: 'Detail of a hand-painted sunflower on the canopy, seen from below' },
-  lona1: { src: lona1, es: 'Estructura modular de bambú con conectores Stretch bajo una cubierta de lona stretch beige', en: 'Modular bamboo structure with Stretch connectors under a beige stretch canvas cover' },
-  lona2: { src: lona2, es: 'Pórtico modular de bambú con conectores y placas base, cubierto con lona stretch en un recinto de festival', en: 'Modular bamboo frame with connectors and base plates, covered with stretch canvas at a festival site' },
-  lona3: { src: lona3, es: 'Estructura de bambú con conectores sosteniendo una lona stretch delante de un escenario', en: 'Bamboo structure with connectors holding up a stretch canvas in front of a stage' },
+  lona1: { src: lona1, es: 'Estructura modular de bambú con conectores Stretch bajo una cubierta de PVC stretch beige', en: 'Modular bamboo structure with Stretch connectors under a beige stretch PVC cover' },
+  lona2: { src: lona2, es: 'Pórtico modular de bambú con conectores y placas base, cubierto con PVC stretch en un recinto de festival', en: 'Modular bamboo frame with connectors and base plates, covered with stretch PVC at a festival site' },
+  lona3: { src: lona3, es: 'Estructura de bambú con conectores sosteniendo una cubierta de PVC stretch delante de un escenario', en: 'Bamboo structure with connectors holding up a stretch PVC cover in front of a stage' },
   canasContenedor: { src: canasContenedor, es: 'Cañas de bambú de gran diámetro cargadas en un contenedor', en: 'Large-diameter bamboo poles loaded in a container' },
   canasContenedor2: { src: canasContenedor2, es: 'Contenedor lleno de cañas de bambú', en: 'A container full of bamboo poles' },
   luminariaDiseno: { src: luminariaDiseno, es: 'Nuevo modelo de luminaria de bambú con pantallas de fibra natural, luz y refrigeración', en: 'New bamboo luminaria model with natural-fibre shades, light and cooling' },
@@ -132,6 +141,15 @@ export const photos = {
   lumBelemNoche: { src: lumBelemNoche, es: 'Luminaria de bambú de noche entre palmeras', en: 'A bamboo luminaria at night among palm trees' },
   lumParque: { src: lumParque, es: 'Luminaria de bambú sobre un jardín con sofás de palés y palmeras', en: 'A bamboo luminaria over a garden with pallet sofas and palm trees' },
   fundador: { src: fundador, es: 'Henrique Nano, fundador de Stretch, sonriendo con el pulgar hacia arriba en un recinto al aire libre', en: 'Henrique Nano, founder of Stretch, smiling with a thumbs-up at an outdoor site' },
+  pvcColumna1: { src: pvcColumna1, es: 'Columna de PVC stretch naranja iluminada desde dentro en una sala con proyecciones', en: 'An orange stretch PVC column lit from within in a room with projections' },
+  pvcColumna2: { src: pvcColumna2, es: 'Columna de PVC stretch iluminada que se abre hacia el techo como una flor', en: 'A lit stretch PVC column opening up towards the ceiling like a flower' },
+  pvcColumna3: { src: pvcColumna3, es: 'Detalle de la columna de PVC stretch iluminada en rojo y naranja', en: 'Detail of the stretch PVC column lit in red and orange' },
+  pvcColumna4: { src: pvcColumna4, es: 'Columna de PVC stretch iluminada sobre una base circular', en: 'A lit stretch PVC column on a circular base' },
+  pvcEmbudo: { src: pvcEmbudo, es: 'La columna de PVC stretch vista desde arriba: un embudo naranja con la luz en el centro', en: 'The stretch PVC column seen from above: an orange funnel with the light at its centre' },
+  pvcCarpaMontaje: { src: pvcCarpaMontaje, es: 'Equipo de Stretch extendiendo una gran carpa de PVC stretch en un recinto de eventos', en: 'The Stretch team laying out a large stretch PVC tent at an event site' },
+  pvcCarpaMontaje2: { src: pvcCarpaMontaje2, es: 'Carpa de PVC stretch extendida antes del montaje, con sus cintas de anclaje', en: 'A stretch PVC tent laid out before installation, with its anchoring straps' },
+  pvcCarpaAerea: { src: pvcCarpaAerea, es: 'Vista aérea de una carpa de PVC stretch extendida en el suelo antes de levantarla', en: 'Aerial view of a stretch PVC tent laid on the ground before it is raised' },
+  pvcDetalle: { src: pvcDetalle, es: 'Detalle del PVC stretch con sus refuerzos y cintas de anclaje', en: 'Detail of stretch PVC with its reinforcements and anchoring straps' },
   canas: { src: canas, es: 'Cañas de bambú apiladas en un contenedor', en: 'Bamboo poles stacked in a shipping container' },
 };
 

@@ -41,7 +41,7 @@ export const products: Record<ProductKey, Product> = {
     gallery: ['lona3', 'cuboMar', 'cuboInterior', 'pabellon', 'pabellon2', 'conoMontaje', 'florMontaje', 'plazaAtardecer', 'canasContenedor', 'canasContenedor2', 'canas', 'conectores'],
     es: {
       title: 'Sistemas modulares de bambú con conectores propios',
-      description: 'Sistemas modulares de bambú de Stretch: estructuras con conectores metálicos de fabricación propia, una novedad a nivel mundial, con cubiertas de PVC stretch o textil elástico, ventilación y refrigeración. Venta y alquiler.',
+      description: 'Sistemas modulares de bambú de Stretch: estructuras con conectores metálicos de fabricación propia, una novedad a nivel mundial, con cubiertas de PVC stretch, ventilación y refrigeración. Venta y alquiler.',
       eyebrow: 'Nuestro producto principal',
       h1: 'Sistemas modulares de bambú',
       lead: 'El bambú siempre ha sido bonito. Con nuestros conectores, además es sólido. Hemos creado un sistema propio, una novedad a nivel mundial, que une cañas enteras con acero galvanizado y convierte cualquier lugar en un pabellón, una terraza cubierta o un escenario con alma natural.',
@@ -71,7 +71,7 @@ export const products: Record<ProductKey, Product> = {
         'Estructuras muy estables, duraderas y seguras.',
         'Diseño a partir de las medidas y el uso previsto, también en 3D.',
         'Fabricación propia en Barcelos (Portugal), incluidos los conectores.',
-        'Cubierta de textil elástico, lona stretch o PVC stretch.',
+        'Cubierta de PVC stretch, lisa, pintada a medida o iluminada.',
         'Ventilación y refrigeración por agua integradas en la estructura.',
         'Montaje por nuestro equipo.',
         'Venta o alquiler.',
@@ -80,11 +80,10 @@ export const products: Record<ProductKey, Product> = {
       hireText: 'Para un evento con fecha y lugar. Te proponemos la estructura y te detallamos en el presupuesto lo que incluye.',
       ctaTitle: 'Llevemos tu espacio a otro nivel',
       ctaText: 'Cuéntanos el lugar, las medidas aproximadas y para qué quieres la estructura. Te respondemos con una propuesta y un presupuesto, sin compromiso.',
-      pending: 'Pendiente de Stretch: fotos de alguna cubierta de PVC stretch montada (las cubiertas de las fotos actuales son textil elástico).',
     },
     en: {
       title: 'Modular bamboo systems with our own connectors',
-      description: 'Stretch modular bamboo systems: structures joined with steel connectors made in-house, a world first, with stretch PVC or elastic fabric covers, ventilation and water cooling. For sale or hire.',
+      description: 'Stretch modular bamboo systems: structures joined with steel connectors made in-house, a world first, with stretch PVC covers, ventilation and water cooling. For sale or hire.',
       eyebrow: 'Our main product',
       h1: 'Modular bamboo systems',
       lead: 'Bamboo has always been beautiful. With our connectors, it is also solid. We have created our own system, a world first, that joins whole bamboo poles with galvanised steel and turns any site into a pavilion, a covered terrace or a stage with a natural soul.',
@@ -114,7 +113,7 @@ export const products: Record<ProductKey, Product> = {
         'Very stable, durable and safe structures.',
         'Design based on the site and intended use, including in 3D.',
         'In-house manufacturing in Barcelos, Portugal, connectors included.',
-        'Elastic fabric, stretch canvas or stretch PVC covers.',
+        'Stretch PVC cover, plain, custom painted or lit.',
         'Ventilation and water cooling built into the structure.',
         'Installation by our own team.',
         'Purchase or hire.',
@@ -128,7 +127,7 @@ export const products: Record<ProductKey, Product> = {
   lycra: {
     hero: 'florDia',
     layout: 'full',
-    gallery: ['plazaMediodia', 'plazaAtardecer', 'girasol', 'montajeConector', 'calleColoresCenital', 'lycraSol', 'calleColores2', 'triangulos', 'calleRoja', 'calleAzul', 'cupula', 'ondas', 'cuboNoche', 'cuboMar'],
+    gallery: ['plazaMediodia', 'plazaAtardecer', 'girasol', 'montajeConector', 'calleColoresCenital', 'lycraSol', 'calleColores2', 'triangulos', 'calleRoja', 'calleAzul', 'cupula', 'ondas', 'pvcColumna1', 'pvcEmbudo'],
     es: {
       title: 'Sombra y decoración textil tensada para calles, fiestas y terrazas',
       description: 'Lycra stretch tensada de Stretch: sombra y decoración en una sola instalación para calles, fiestas de pueblo y ciudad, ferias, eventos y terrazas de verano. Venta y alquiler.',
@@ -297,13 +296,13 @@ export const products: Record<ProductKey, Product> = {
   tents: {
     hero: 'bosque',
     layout: 'split',
-    gallery: ['lona2', 'lona3', 'lona1'],
+    gallery: ['pvcCarpaMontaje', 'pvcCarpaAerea', 'pvcCarpaMontaje2', 'pvcDetalle', 'lona2', 'lona3'],
     es: {
       title: 'Carpas elásticas y carpas stretch: fabricación, venta y alquiler',
       description: 'Carpas elásticas o carpas beduinas fabricadas por Stretch. Tejido flexible e impermeable que se monta en múltiples formas. Venta a medida y alquiler para eventos.',
       eyebrow: 'Carpas tensadas',
       h1: 'Carpas elásticas',
-      lead: 'Una sola tela, mil formas. La carpa elástica, también llamada carpa beduina, se adapta al terreno, a los árboles y a los desniveles, protege del sol y de la lluvia y crea un espacio que no se parece a ninguna carpa de siempre.',
+      lead: 'Una sola pieza de PVC stretch, mil formas. La carpa elástica, también llamada carpa beduina, se adapta al terreno, a los árboles y a los desniveles, protege del sol y de la lluvia y crea un espacio que no se parece a ninguna carpa de siempre.',
       formValue: 'Carpa elástica',
       waTopic: 'carpas elásticas',
       strip: [
@@ -342,7 +341,7 @@ export const products: Record<ProductKey, Product> = {
       description: 'Stretch tents, also known as Bedouin tents, made by Stretch. Highly flexible waterproof fabric that can be pitched in many shapes. Made to measure for sale, or for hire for events.',
       eyebrow: 'Tensile tents',
       h1: 'Stretch tents',
-      lead: 'One fabric, a thousand shapes. A stretch tent, also known as a Bedouin tent, adapts to the ground, the trees and the slopes, keeps off sun and rain, and creates a space that looks nothing like an ordinary marquee.',
+      lead: 'One piece of stretch PVC, a thousand shapes. A stretch tent, also known as a Bedouin tent, adapts to the ground, the trees and the slopes, keeps off sun and rain, and creates a space that looks nothing like an ordinary marquee.',
       formValue: 'Stretch tent',
       waTopic: 'stretch tents',
       strip: [
