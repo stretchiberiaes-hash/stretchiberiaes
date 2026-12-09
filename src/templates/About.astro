@@ -22,9 +22,10 @@ const c = es ? {
     { label: 'Eventos', value: 'Desde 1997' },
     { label: 'Modalidad', value: 'Venta o alquiler' },
   ],
+  founderTitle: 'El fundador',
+  founder: ['Detrás de Stretch hay casi tres décadas de eventos. Henrique Nano, creativo en el mundo de las estructuras, organiza eventos desde 1997 y sigue implicado en cada montaje.', 'Ha fundado empresas como Eurodome y Glamping Revolution, y ha trabajado como field manager en Boom Festival y ZNA Gathering. Conoce desde dentro lo que necesita un festival, una boda o una terraza, y esa experiencia está detrás de cada estructura de Stretch.'],
   whoTitle: 'Quiénes somos',
   who: [
-    'Detrás de Stretch hay casi tres décadas de eventos. Nuestro fundador organiza eventos desde 1997 y sigue implicado en cada montaje: conoce desde dentro lo que necesita un festival, una boda o una terraza, y eso se nota en cómo pensamos cada estructura.',
     'Somos un equipo que trabaja con bambú y tejido tensado. Los proyectos se preparan desde la oficina de Seixal, en la zona de Lisboa; se fabrican en nuestra fábrica de Barcelos, en el norte de Portugal; y los monta nuestro propio equipo.',
     'Trabajamos en todo Portugal y también fuera del país, en eventos, hostelería, espacios públicos y proyectos a medida.',
   ],
@@ -35,7 +36,7 @@ const c = es ? {
     ['Montaje', 'El montaje lo hace nuestro equipo, desde la estructura hasta el tensado del tejido y la iluminación.'],
   ],
   linesTitle: 'Lo que hacemos',
-  pending: 'Para completar esta página: nombre y foto del fundador, fotos del equipo y de la fábrica de Barcelos.',
+  pending: 'Para completar esta página: fotos del equipo y de la fábrica de Barcelos.',
   ctaTitle: 'Cuéntanos tu proyecto',
   ctaText: 'Te respondemos con una propuesta y un presupuesto, sin compromiso.',
 } : {
@@ -49,9 +50,10 @@ const c = es ? {
     { label: 'Events', value: 'Since 1997' },
     { label: 'Options', value: 'Buy or hire' },
   ],
+  founderTitle: 'The founder',
+  founder: ['Behind Stretch are almost three decades of events. Henrique Nano, a creative in the world of structures, has been organising events since 1997 and is still involved in every installation.', 'He has founded companies such as Eurodome and Glamping Revolution, and has worked as field manager at Boom Festival and ZNA Gathering. He knows from the inside what a festival, a wedding or a terrace needs, and that experience is behind every Stretch structure.'],
   whoTitle: 'Who we are',
   who: [
-    'Behind Stretch are almost three decades of events. Our founder has been organising events since 1997 and is still involved in every installation: he knows from the inside what a festival, a wedding or a terrace needs, and it shows in the way we think about every structure.',
     'We are a team that works with bamboo and tensioned fabric. Projects are prepared at our office in Seixal, in the Lisbon area; built at our factory in Barcelos, in the north of Portugal; and installed by our own team.',
     'We work across Portugal and abroad, on events, hospitality, public spaces and bespoke projects.',
   ],
@@ -62,7 +64,7 @@ const c = es ? {
     ['Installation', 'Our own team installs everything, from the frame to tensioning the fabric and the lighting.'],
   ],
   linesTitle: 'What we make',
-  pending: 'To complete this page: founder name and photo, photos of the team and the Barcelos factory.',
+  pending: 'To complete this page: photos of the team and the Barcelos factory.',
   ctaTitle: 'Tell us about your project',
   ctaText: 'We will reply with a proposal and a quote, with no obligation.',
 };
@@ -79,6 +81,17 @@ const howImgs = ['conectoresTaller', 'conectores', 'conoMontaje'] as const;
     </div>
   </section>
   <div class="wrap"><DataStrip items={c.strip} /></div>
+
+  <section class="section">
+    <div class="wrap founder">
+      <figure class="founder__img"><Photo {...ph('fundador', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 60vw, 300px" /><figcaption class="mono">Henrique Nano</figcaption></figure>
+      <div class="founder__text">
+        <p class="mono">{c.founderTitle}</p>
+        <h2>Henrique Nano</h2>
+        {c.founder.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap who">
@@ -122,6 +135,12 @@ const howImgs = ['conectoresTaller', 'conectores', 'conoMontaje'] as const;
   .a-head__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s5); align-items: end; }
   .a-head__grid > div { display: grid; gap: var(--s3); }
   @media (max-width: 900px) { .a-head__grid { grid-template-columns: 1fr; gap: var(--s3); } }
+  .founder { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: var(--s5); align-items: center; }
+  .founder__img { margin: 0; display: grid; gap: 8px; }
+  .founder__img figcaption { font-size: 12px; color: var(--texto-2); }
+  .founder__text { display: grid; gap: var(--s2); }
+  .founder__text p:not(.mono) { font-size: 19px; color: var(--texto-2); }
+  @media (max-width: 900px) { .founder { grid-template-columns: 1fr; } .founder__img { max-width: 320px; } }
   .who { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--s5); }
   .who__body { display: grid; gap: var(--s2); font-size: 19px; color: var(--texto-2); }
   @media (max-width: 900px) { .who { grid-template-columns: 1fr; gap: var(--s3); } }

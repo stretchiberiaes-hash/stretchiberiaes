@@ -16,6 +16,7 @@ import ventilacion from '../assets/fotos/ventilacion-bambu-1.jpg';
 import conectores from '../assets/fotos/conectores-galvanizados.jpg';
 import conectoresTaller from '../assets/fotos/conectores-taller.jpg';
 import canas from '../assets/fotos/canas-bambu.jpg';
+import fundador from '../assets/fotos/fundador-henrique-nano.jpg';
 import lumFestival from '../assets/fotos/luminaria-festival.jpg';
 import lumFestival2 from '../assets/fotos/luminaria-festival-2.jpg';
 import lumNoche from '../assets/fotos/luminaria-noche.jpg';
@@ -130,6 +131,7 @@ export const photos = {
   lumBelem: { src: lumBelem, es: 'Luminaria de bambú al atardecer junto a la Torre de Belém, en Lisboa', en: 'A bamboo luminaria at sunset next to Belém Tower, Lisbon' },
   lumBelemNoche: { src: lumBelemNoche, es: 'Luminaria de bambú de noche entre palmeras', en: 'A bamboo luminaria at night among palm trees' },
   lumParque: { src: lumParque, es: 'Luminaria de bambú sobre un jardín con sofás de palés y palmeras', en: 'A bamboo luminaria over a garden with pallet sofas and palm trees' },
+  fundador: { src: fundador, es: 'Henrique Nano, fundador de Stretch, sonriendo con el pulgar hacia arriba en un recinto al aire libre', en: 'Henrique Nano, founder of Stretch, smiling with a thumbs-up at an outdoor site' },
   canas: { src: canas, es: 'Cañas de bambú apiladas en un contenedor', en: 'Bamboo poles stacked in a shipping container' },
 };
 

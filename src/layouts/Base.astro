@@ -41,6 +41,7 @@ const orgSchema = {
   name: company.name,
   alternateName: 'Stretch',
   legalName: company.legalName,
+  founder: { '@type': 'Person', name: 'Henrique Nano' },
   taxID: company.nipc,
   address: { '@type': 'PostalAddress', streetAddress: company.address.street, postalCode: company.address.postalCode, addressLocality: company.address.locality, addressRegion: company.address.municipality, addressCountry: 'PT' },
   url: site + '/',
