@@ -32,7 +32,7 @@ const c = es ? {
     { label: 'Modalidad', value: 'Venta o alquiler' },
   ],
   mainEyebrow: 'Producto principal',
-  mainPoints: ['Conectores pioneros de fabricación propia, una novedad a nivel mundial', 'Estructuras muy estables, de gran durabilidad y seguras', 'Módulos que encajan entre sí: cubos, pórticos, trípodes y cubiertas', 'Diseño a medida en 3D y montaje por nuestro equipo'],
+  mainPoints: ['Conectores pioneros de fabricación propia, una novedad a nivel mundial', 'Soldaduras de alta resistencia, preparadas para grandes cargas', 'Módulos que encajan entre sí: cubos, pórticos, trípodes y cubiertas', 'Diseño a medida en 3D y montaje por nuestro equipo'],
   mainBtn: 'Conocer los sistemas modulares',
   solTitle: 'Cubiertas, ventilación y refrigeración',
   solLead: 'Cada sistema modular se completa según lo que necesite el espacio.',
@@ -68,7 +68,7 @@ const c = es ? {
     { label: 'Options', value: 'Buy or hire' },
   ],
   mainEyebrow: 'Main product',
-  mainPoints: ['Pioneering connectors made in-house, a world first', 'Very stable, highly durable and safe structures', 'Modules that fit together: cubes, frames, tripods and canopies', 'Bespoke 3D design and installation by our own team'],
+  mainPoints: ['Pioneering connectors made in-house, a world first', 'High-strength welds, built for heavy loads', 'Modules that fit together: cubes, frames, tripods and canopies', 'Bespoke 3D design and installation by our own team'],
   mainBtn: 'Explore the modular systems',
   solTitle: 'Covers, ventilation and cooling',
   solLead: 'Each modular system is completed to suit the space.',
@@ -123,7 +123,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
   <section class="main">
     <div class="wrap main__grid">
       <div class="main__imgs">
-        <Photo {...ph('cono', lang)} ratio="3 / 4" lang={lang} class="tall" sizes="(max-width: 900px) 100vw, 30vw" />
+        <Photo {...ph('pabellon', lang)} ratio="3 / 4" lang={lang} class="tall" sizes="(max-width: 900px) 100vw, 30vw" />
         <Photo {...ph('canasBases', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" />
         <figure class="main__render"><Photo {...ph('modular1', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" /><figcaption class="mono">{es ? 'Modelo en 3D' : '3D model'}</figcaption></figure>
       </div>
@@ -136,7 +136,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
         <a class="link-arrow light" href={url('bamboo', lang)}>{c.mainBtn} →</a>
       </div>
     </div>
-    <div class="wrap hstrip">{(['lona1', 'cuboMontaje', 'pabellon', 'conectoresPila'] as const).map((k) => <a href={url('bamboo', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
+    <div class="wrap hstrip">{(['lona1', 'cuboMontaje', 'pabellon2', 'conectoresPila'] as const).map((k) => <a href={url('bamboo', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
   </section>
 
   <!-- 4. Cubiertas, ventilación y refrigeración -->
@@ -168,7 +168,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
   <!-- 6. Luminarias -->
   <section class="lamp">
     <div class:list={['wrap lamp__grid', !products.decor.hero && 'lamp__grid--solo']}>
-      <a class="lamp__img" href={url('decor', lang)}><Photo {...ph('cuboNoche', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" position="center 35%" /></a>
+      <a class="lamp__img" href={url('decor', lang)}><Photo {...ph('lumFestival', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" position="center 40%" /></a>
       <div class="lamp__text">
         <p class="mono">04 · {es ? 'Decoración' : 'Decoration'}</p>
         <h2><a href={url('decor', lang)}>{D.h1}</a></h2>
@@ -177,7 +177,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
         <a class="link-arrow light" href={url('decor', lang)}>{c.lampBtn} →</a>
       </div>
     </div>
-    <div class="wrap hstrip">{(['ventilacion', 'luminariaDiseno', 'lampSalon', 'lampFlores'] as const).map((k) => <a href={url('decor', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
+    <div class="wrap hstrip">{(['lumNoche', 'lumBelem', 'lumFestival2', 'ventilacion'] as const).map((k) => <a href={url('decor', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
   </section>
 
   <!-- 7. Proyectos -->

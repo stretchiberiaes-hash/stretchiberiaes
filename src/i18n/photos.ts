@@ -16,6 +16,12 @@ import ventilacion from '../assets/fotos/ventilacion-bambu-1.jpg';
 import conectores from '../assets/fotos/conectores-galvanizados.jpg';
 import conectoresTaller from '../assets/fotos/conectores-taller.jpg';
 import canas from '../assets/fotos/canas-bambu.jpg';
+import lumFestival from '../assets/fotos/luminaria-festival.jpg';
+import lumFestival2 from '../assets/fotos/luminaria-festival-2.jpg';
+import lumNoche from '../assets/fotos/luminaria-noche.jpg';
+import lumBelem from '../assets/fotos/luminaria-belem.jpg';
+import lumBelemNoche from '../assets/fotos/luminaria-belem-noche.jpg';
+import lumParque from '../assets/fotos/luminaria-parque.jpg';
 import plazaMediodia from '../assets/fotos/plaza-mediodia.jpg';
 import girasol from '../assets/fotos/girasol-detalle.jpg';
 import lona1 from '../assets/fotos/bambu-lona-stretch-1.jpg';
@@ -118,6 +124,12 @@ export const photos = {
   canasContenedor: { src: canasContenedor, es: 'Cañas de bambú de gran diámetro cargadas en un contenedor', en: 'Large-diameter bamboo poles loaded in a container' },
   canasContenedor2: { src: canasContenedor2, es: 'Contenedor lleno de cañas de bambú', en: 'A container full of bamboo poles' },
   luminariaDiseno: { src: luminariaDiseno, es: 'Nuevo modelo de luminaria de bambú con pantallas de fibra natural, luz y refrigeración', en: 'New bamboo luminaria model with natural-fibre shades, light and cooling' },
+  lumFestival: { src: lumFestival, es: 'Luminaria Stretch encendida de noche en un festival: un gran cono de tela iluminado sobre un trípode de bambú, con gente reunida debajo', en: 'A Stretch luminaria lit at night at a festival: a large glowing fabric cone on a bamboo tripod, with people gathered beneath it' },
+  lumFestival2: { src: lumFestival2, es: 'Luminaria iluminada entre los árboles de un festival, sobre el público', en: 'A luminaria glowing among the trees of a festival, above the crowd' },
+  lumNoche: { src: lumNoche, es: 'Luminaria encendida de noche sobre una zona de sofás de palés', en: 'A luminaria lit at night over a lounge area with pallet sofas' },
+  lumBelem: { src: lumBelem, es: 'Luminaria de bambú al atardecer junto a la Torre de Belém, en Lisboa', en: 'A bamboo luminaria at sunset next to Belém Tower, Lisbon' },
+  lumBelemNoche: { src: lumBelemNoche, es: 'Luminaria de bambú de noche entre palmeras', en: 'A bamboo luminaria at night among palm trees' },
+  lumParque: { src: lumParque, es: 'Luminaria de bambú sobre un jardín con sofás de palés y palmeras', en: 'A bamboo luminaria over a garden with pallet sofas and palm trees' },
   canas: { src: canas, es: 'Cañas de bambú apiladas en un contenedor', en: 'Bamboo poles stacked in a shipping container' },
 };
 

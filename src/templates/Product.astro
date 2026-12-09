@@ -116,19 +116,20 @@ const serviceSchema = {
           <h2>{es ? 'Conectores Stretch: el bambú, por fin, como sistema constructivo' : 'Stretch connectors: bamboo, at last, as a building system'}</h2>
           {es ? (
             <>
-              <p>Hemos creado un sistema de conectores de acero galvanizado pensado solo para bambú, y lo fabricamos nosotros en Barcelos. Es un producto pionero y una novedad a nivel mundial en estructuras.</p>
-              <p>Cada caña entra en su conector y queda fijada. Pilares, vigas y diagonales se unen siempre de la misma forma, y el resultado es un modelo de trabajo muy estable, de gran durabilidad y seguro. La belleza del bambú, con la fiabilidad del acero.</p>
+              <p>Unimos la sostenibilidad del bambú con conectores metálicos innovadores, de fabricación propia y con soldaduras de alta resistencia. Es un producto pionero y una novedad a nivel mundial en estructuras.</p>
+              <p>Cada caña entra en su conector y queda fijada. El resultado es una solución de ingeniería capaz de soportar grandes cargas con un impacto ambiental bajo: estructuras modernas, muy estables, duraderas y seguras. La ligereza del bambú, con la fuerza del acero.</p>
             </>
           ) : (
             <>
-              <p>We have created a galvanised steel connector system designed purely for bamboo, and we make it ourselves in Barcelos. It is a pioneering product and a world first in structures.</p>
-              <p>Each pole slots into its connector and is fixed in place. Posts, beams and braces always join the same way, and the result is a very stable, highly durable and safe way of building. The beauty of bamboo, with the reliability of steel.</p>
+              <p>We combine the sustainability of bamboo with innovative steel connectors, made in-house with high-strength welds. It is a pioneering product and a world first in structures.</p>
+              <p>Each pole slots into its connector and is fixed in place. The result is an engineering solution able to carry heavy loads with a low environmental impact: modern, very stable, durable and safe structures. The lightness of bamboo, with the strength of steel.</p>
             </>
           )}
           <ul>
             <li>{es ? 'Pionero: una novedad a nivel mundial' : 'Pioneering: a world first'}</li>
-            <li>{es ? 'Muy estable y seguro' : 'Very stable and safe'}</li>
-            <li>{es ? 'Gran durabilidad: acero galvanizado' : 'Highly durable: galvanised steel'}</li>
+            <li>{es ? 'Soldaduras de alta resistencia, preparadas para grandes cargas' : 'High-strength welds, built for heavy loads'}</li>
+            <li>{es ? 'Muy estable, duradero y seguro' : 'Very stable, durable and safe'}</li>
+            <li>{es ? 'Sostenible: bambú natural y bajo impacto ambiental' : 'Sustainable: natural bamboo and a low environmental impact'}</li>
             <li>{es ? 'Se monta y se desmonta por módulos, una y otra vez' : 'Assembled and dismantled in modules, again and again'}</li>
             <li>{es ? 'Fabricación propia, con la marca Stretch grabada en cada pieza' : 'Made in-house, with the Stretch mark engraved on every piece'}</li>
           </ul>
@@ -152,7 +153,7 @@ const serviceSchema = {
           <p class="lead sub">{es ? 'La estructura de bambú es la base. Sobre ella se añade la cubierta y, cuando hace falta, la ventilación y la refrigeración.' : 'The bamboo structure is the base. The cover is added on top and, where needed, ventilation and cooling.'}</p></div></div>
         <div class="sol__grid">
           <div class="sol__group">
-            <Photo {...ph('cono', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
+            <Photo {...ph('cuboMontaje', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
             <p class="mono">{es ? 'Estructura' : 'Structure'}</p>
             <h3>{es ? 'Estructuras modulares de bambú' : 'Modular bamboo structures'}</h3>
             <p>{es ? 'Cubos, pórticos en A, trípodes y cubiertas de varios módulos, unidos con los conectores Stretch.' : 'Cubes, A-frames, tripods and multi-module canopies, joined with Stretch connectors.'}</p>
@@ -192,21 +193,30 @@ const serviceSchema = {
     </div>
   </section>
 
+  {P.gallery.length > 0 && (
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">02</span><h2>{kind === 'decor' ? (es ? 'Luminarias montadas' : 'Luminarias in place') : L.gallery}</h2></div>
+        <div class:list={['gal', `gal--${P.gallery.length}`]}>
+          {P.gallery.map((k) => <Photo {...ph(k, lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />)}
+        </div>
+      </div>
+    </section>
+  )}
   {kind === 'decor' && (
     <section class="section section--tight">
       <div class="wrap lum">
-        <figure><Photo {...ph('cuboNoche', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Luminaria de noche' : 'Luminaria at night'}</figcaption></figure>
+        <div class="lum__head"><h2>{es ? 'Luminarias con refrigeración' : 'Luminarias with cooling'}</h2><p class="lead sub">{es ? 'Para las horas de más calor: luz y refrigeración integradas en la estructura de bambú.' : 'For the hottest hours: light and cooling built into the bamboo structure.'}</p></div>
+        <figure><Photo {...ph('ventilacion', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Luminarias con refrigeración' : 'Luminarias with cooling'}</figcaption></figure>
         <figure><Photo {...ph('luminariaDiseno', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Nuevo modelo con pantallas de fibra natural · imagen de presentación' : 'New model with natural-fibre shades · presentation image'}</figcaption></figure>
       </div>
     </section>
   )}
-  {P.gallery.length > 0 && (
+  {kind === 'decor' && (
     <section class="section section--tight">
       <div class="wrap">
-        <div class="sec-head"><span class="mono">02</span><h2>{kind === 'decor' ? (es ? 'Lámparas decorativas' : 'Decorative lamps') : L.gallery}</h2></div>
-        <div class:list={['gal', `gal--${P.gallery.length}`]}>
-          {P.gallery.map((k) => <Photo {...ph(k, lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />)}
-        </div>
+        <div class="sec-head"><span class="mono"></span><div><h2>{es ? 'Lámparas decorativas' : 'Decorative lamps'}</h2><p class="lead sub">{es ? 'Para completar el ambiente cuando el espacio lo pide.' : 'To complete the atmosphere when the space calls for it.'}</p></div></div>
+        <div class="lam">{(['lampSalon', 'lampFlores', 'lampVertical', 'lampDetalle'] as const).map((k) => <Photo {...ph(k, lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 700px) 50vw, 25vw" />)}</div>
       </div>
     </section>
   )}
@@ -322,6 +332,9 @@ const serviceSchema = {
   .intro__fig figcaption { color: var(--texto-2); font-size: 12px; }
   .mod-cta { margin-top: var(--s3); }
   .sol__group .cap { font-size: 11px; color: var(--texto-2); margin-top: -4px; }
+  .lum__head { grid-column: 1 / -1; }
+  .lam { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); }
+  @media (max-width: 700px) { .lam { grid-template-columns: 1fr 1fr; } }
   .lum { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
   .lum figure { margin: 0; display: grid; gap: 8px; }
   .lum figcaption { font-size: 12px; color: var(--texto-2); }

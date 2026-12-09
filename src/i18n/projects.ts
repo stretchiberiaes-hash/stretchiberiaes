@@ -1,5 +1,5 @@
 // Proyectos: cada entrada es UN montaje, con todas sus fotos juntas.
-// No hay nombres de cliente, lugares ni fechas porque Stretch no los ha
+// No hay nombres de cliente ni fechas porque Stretch no los ha
 // confirmado todavía: las descripciones solo cuentan lo que se ve.
 import type { PhotoKey } from './photos';
 import type { ProductKey } from './site';
@@ -38,22 +38,22 @@ export const projects: Project[] = [
   },
   {
     slug: { es: 'cubos-bambu-zona-lounge', en: 'bamboo-cubes-lounge-area' },
-    category: 'bamboo',
-    products: ['bamboo', 'decor'],
+    category: 'lycra',
+    products: ['lycra', 'bamboo'],
     cover: 'cuboNoche',
     photos: ['cuboNoche', 'cuboMar'],
-    setting: { es: 'Exterior · día y noche', en: 'Outdoor · day and night' },
+    setting: { es: 'Azotea de un restaurante de playa · día y noche', en: 'Beach restaurant rooftop · day and night' },
     es: {
-      title: 'Cubos de bambú en una zona lounge al aire libre',
-      summary: 'Estructuras cúbicas de bambú con cubierta blanca tensada sobre zonas de sofás, entre pinos y junto al mar.',
-      text: 'Cubos de bambú con cubierta blanca tensada en diagonal, colocados sobre las zonas de sofás de un evento al aire libre. De día dan sombra; de noche, con la iluminación del evento, la cubierta se convierte en un techo de luz.',
-      solution: 'Cubos modulares de bambú con cubierta tensada',
+      title: 'Sombra y decoración en la azotea de un restaurante de playa',
+      summary: 'Cubos de bambú con cubierta textil blanca sobre las zonas de sofás, frente al mar.',
+      text: 'Una azotea frente al mar convertida en zona lounge. Los cubos de bambú, con la cubierta textil tensada en diagonal, dan sombra durante el día y por la noche, con la iluminación del local, se transforman en techos de luz sobre los sofás.',
+      solution: 'Cubos de bambú con cubierta textil elástica',
     },
     en: {
-      title: 'Bamboo cubes in an outdoor lounge area',
-      summary: 'Cubic bamboo structures with tensioned white covers over seating areas, among pines and by the sea.',
-      text: 'Bamboo cubes with white covers tensioned on the diagonal, placed over the seating areas of an outdoor event. By day they give shade; at night, with the event lighting, the fabric becomes a ceiling of light.',
-      solution: 'Modular bamboo cubes with tensioned covers',
+      title: 'Shade and decor on a beach restaurant rooftop',
+      summary: 'Bamboo cubes with white fabric covers over the lounge areas, facing the sea.',
+      text: 'A seafront rooftop turned into a lounge area. The bamboo cubes, with fabric tensioned on the diagonal, give shade by day and, at night, with the venue lighting, become ceilings of light over the sofas.',
+      solution: 'Bamboo cubes with elastic fabric covers',
     },
   },
   {
@@ -78,22 +78,62 @@ export const projects: Project[] = [
   },
   {
     slug: { es: 'estructura-bambu-cono-textil', en: 'bamboo-frame-fabric-cone' },
-    category: 'bamboo',
-    products: ['bamboo'],
+    category: 'decor',
+    products: ['decor', 'bamboo'],
     cover: 'cono',
-    photos: ['cono'],
+    photos: ['cono', 'conoMontaje'],
     setting: { es: 'Exterior · recinto con bancos', en: 'Outdoor · site with benches' },
     es: {
-      title: 'Estructura triangular de bambú con cono textil',
-      summary: 'Tres grandes cañas de bambú sostienen un cono de tela suspendido sobre un círculo de bancos.',
-      text: 'Un trípode de bambú de gran altura con un cono de tela colgado en el centro. Debajo, un círculo de bancos de madera. Las bases y la pieza de unión son metálicas.',
-      solution: 'Estructura de bambú y cono textil',
+      title: 'Luminaria sobre un círculo de bancos',
+      summary: 'Un trípode de bambú sostiene el cono de tela de la luminaria sobre un círculo de bancos de madera.',
+      text: 'Tres grandes cañas de bambú, unidas con conectores Stretch, sostienen el cono de tela de la luminaria. Debajo, un círculo de bancos de madera que se convierte en el punto de reunión del recinto.',
+      solution: 'Luminaria de bambú y tela',
     },
     en: {
-      title: 'Triangular bamboo frame with a fabric cone',
-      summary: 'Three tall bamboo poles hold a suspended fabric cone over a circle of benches.',
-      text: 'A tall bamboo tripod with a fabric cone hung in the centre. Underneath, a circle of timber benches. The bases and the joining piece are steel.',
-      solution: 'Bamboo structure and fabric cone',
+      title: 'Luminaria over a circle of benches',
+      summary: 'A bamboo tripod holds the fabric cone of a luminaria over a circle of timber benches.',
+      text: 'Three tall bamboo poles, joined with Stretch connectors, hold up the fabric cone of the luminaria. Underneath, a circle of timber benches becomes the meeting point of the site.',
+      solution: 'Bamboo and fabric luminaria',
+    },
+  },
+  {
+    slug: { es: 'luminarias-festival-noche', en: 'luminarias-festival-night' },
+    category: 'decor',
+    products: ['decor', 'bamboo'],
+    cover: 'lumFestival',
+    photos: ['lumFestival', 'lumFestival2'],
+    setting: { es: 'Festival · noche', en: 'Festival · night' },
+    es: {
+      title: 'Luminarias encendidas en un festival',
+      summary: 'Faroles gigantes de tela sobre trípodes de bambú, iluminados entre los árboles.',
+      text: 'De noche, las luminarias se encienden y marcan las zonas de encuentro del festival. Debajo, la gente se sienta, charla y descansa; desde lejos, sirven de referencia en todo el recinto.',
+      solution: 'Luminarias de bambú y tela',
+    },
+    en: {
+      title: 'Luminarias lit at a festival',
+      summary: 'Giant fabric lanterns on bamboo tripods, glowing among the trees.',
+      text: 'At night the luminarias light up and mark the meeting areas of the festival. Underneath, people sit, talk and rest; from a distance, they work as landmarks across the site.',
+      solution: 'Bamboo and fabric luminarias',
+    },
+  },
+  {
+    slug: { es: 'luminaria-torre-belem', en: 'luminaria-belem-tower' },
+    category: 'decor',
+    products: ['decor', 'bamboo'],
+    cover: 'lumBelem',
+    photos: ['lumBelem', 'lumBelemNoche'],
+    setting: { es: 'Exterior · junto a la Torre de Belém, Lisboa', en: 'Outdoor · next to Belém Tower, Lisbon' },
+    es: {
+      title: 'Luminaria junto a la Torre de Belém',
+      summary: 'Una luminaria sobre una zona lounge de palés, del atardecer a la noche.',
+      text: 'Una luminaria de bambú preside una zona de sofás de palés y palmeras junto a la Torre de Belém. Al atardecer da sombra y recorta su silueta contra el río; de noche se enciende y reúne a la gente a su alrededor.',
+      solution: 'Luminaria de bambú y tela con mobiliario de palés',
+    },
+    en: {
+      title: 'Luminaria next to Belém Tower',
+      summary: 'A luminaria over a pallet lounge area, from sunset into the night.',
+      text: 'A bamboo luminaria presides over a lounge of pallet sofas and palm trees next to Belém Tower. At sunset it gives shade and stands out against the river; at night it lights up and draws people around it.',
+      solution: 'Bamboo and fabric luminaria with pallet furniture',
     },
   },
   {
