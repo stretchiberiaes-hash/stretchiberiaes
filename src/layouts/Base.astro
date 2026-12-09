@@ -42,6 +42,7 @@ const orgSchema = {
   alternateName: 'Stretch',
   legalName: company.legalName,
   founder: { '@type': 'Person', name: 'Henrique Nano' },
+  areaServed: { '@type': 'Place', name: 'Europe' },
   taxID: company.nipc,
   address: { '@type': 'PostalAddress', streetAddress: company.address.street, postalCode: company.address.postalCode, addressLocality: company.address.locality, addressRegion: company.address.municipality, addressCountry: 'PT' },
   url: site + '/',
@@ -57,7 +58,7 @@ const orgSchema = {
     availableLanguage: ['es', 'en', 'pt'],
   }],
   location: [
-    { '@type': 'Place', name: lang === 'es' ? 'Fábrica' : 'Factory', address: { '@type': 'PostalAddress', addressLocality: 'Barcelos', addressCountry: 'PT' } },
+    { '@type': 'Place', name: lang === 'es' ? 'Fábrica' : 'Factory', address: { '@type': 'PostalAddress', addressLocality: 'Braga', addressCountry: 'PT' } },
     { '@type': 'Place', name: lang === 'es' ? 'Oficina' : 'Office', address: { '@type': 'PostalAddress', addressLocality: 'Seixal', addressCountry: 'PT' } },
   ],
 };

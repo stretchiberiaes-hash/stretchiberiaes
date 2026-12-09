@@ -27,7 +27,7 @@ export const company = {
     municipality: 'Seixal',
     country: 'Portugal',
   },
-  factory: 'Barcelos, Portugal',
+  factory: 'Braga, Portugal',
   office: 'Seixal, Portugal',
   sameAs: [
     'https://www.facebook.com/stretch.iberia',
