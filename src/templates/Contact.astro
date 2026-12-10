@@ -24,7 +24,7 @@ const t = ui[lang];
         </div>
       </div>
       <dl class="contact">
-        <div><dt class="mono">{es ? 'Teléfonos' : 'Phones'}</dt><dd><a href={company.phoneHref}>{company.phone}</a>{company.phone2 && <><br /><a href={company.phone2Href}>{company.phone2}</a></>}</dd></div>
+        <div><dt class="mono">{es ? 'Teléfonos' : 'Phones'}</dt><dd>{t.spain} <a href={company.phoneHref}>{company.phone}</a><br />{t.portugal} <a href={company.phone2Href}>{company.phone2}</a></dd></div>
         <div><dt class="mono">WhatsApp</dt><dd><a href={waLink(lang)} target="_blank" rel="noopener">{company.phone}</a></dd></div>
         <div><dt class="mono">Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
         <div><dt class="mono">{t.factory}</dt><dd>{company.factory}</dd></div>
@@ -32,7 +32,7 @@ const t = ui[lang];
         <div><dt class="mono">{es ? 'Domicilio social' : 'Registered office'}</dt><dd class="small">{company.legalName}<br />{company.address.street}<br />{company.address.postalCode} {company.address.locality} ({company.address.municipality}), {company.address.country}<br />NIPC {company.nipc}</dd></div>
       </dl>
     </div>
-    <div class="wrap pend"><Pending text={es ? 'Segundo teléfono (del cliente), dirección completa de la fábrica de Braga y horario de atención.' : 'Second phone number (the client), full address of the Braga factory and opening hours.'} /></div>
+    <div class="wrap pend"><Pending text={es ? 'Dirección completa de la fábrica de Braga y horario de atención.' : 'Full address of the Braga factory and opening hours.'} /></div>
   </section>
   <CtaBand lang={lang} title={es ? 'Cuéntanos tu proyecto' : 'Tell us about your project'} text={es ? 'Te respondemos con una propuesta y un presupuesto, sin compromiso.' : 'We will reply with a proposal and a quote, with no obligation.'} topic={es ? 'un proyecto' : 'a project'} />
 </Base>

@@ -196,7 +196,7 @@ const allSchema = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
           <div>
             <p class="mono">{t.contact}</p>
             <ul>
-              <li>{t.phones}: <a href={company.phoneHref} data-track="phone">{company.phone}</a>{company.phone2 && <> · <a href={company.phone2Href}>{company.phone2}</a></>}</li>
+              <li>{t.phones}:<br />{t.spain} <a href={company.phoneHref} data-track="phone">{company.phone}</a><br />{t.portugal} <a href={company.phone2Href} data-track="phone">{company.phone2}</a></li>
               <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
               <li>{t.factory}: {company.factory}</li>
               <li>{t.office}: {company.office}</li>
