@@ -14,25 +14,28 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const es = lang === 'es';
-const B = products.bamboo[lang], L = products.lycra[lang], D = products.decor[lang];
+const B = products.bamboo[lang], L = products.lycra[lang], D = products.decor[lang], T = products.tents[lang];
 
 const c = es ? {
-  title: 'Stretch | Sistemas modulares de bambú, decoración textil y luminarias',
-  description: 'Stretch diseña, fabrica y monta sistemas modulares de bambú con conectores propios, una novedad a nivel mundial, además de decoración textil tensada y luminarias para eventos, hostelería y espacios exteriores.',
+  title: 'Stretch | Fabricantes de tiendas beduinas Stretch y sistemas modulares de bambú',
+  description: 'Stretch fabrica tiendas beduinas Stretch de PVC elástico y un sistema modular de bambú nuevo y pionero, con conectores de alta resistencia. También decoración a gran escala y luminarias. Venta y alquiler.',
   eyebrow: 'Stretch · Estiramos tu evento a otro nivel',
-  h1: 'Sistemas modulares de bambú, diseñados y fabricados por nosotros.',
-  lead: 'Bambú natural unido con nuestros conectores de acero, un sistema pionero y una novedad a nivel mundial. Estructuras muy estables, duraderas y seguras para hostelería, eventos y espacios exteriores, en venta o en alquiler.',
-  heroBtn2: 'Ver los sistemas modulares',
+  h1: 'Fabricantes de tiendas beduinas Stretch, en PVC elástico.',
+  lead: 'Tiendas que no se manchan con facilidad, no cogen moho, con protección UV, ignífugas y con garantía. Las fabricamos nosotros, a medida o para alquilar, y las montamos con nuestro equipo.',
+  heroBtn2: 'Ver las tiendas beduinas',
   introTitle: 'Stretch significa estirar',
-  intro: 'Y es lo que hacemos: estiramos el bambú y el tejido hasta convertirlos en espacios, y llevamos cada evento un poco más lejos. Somos especialistas en estructuras de bambú. Las diseñamos, las fabricamos en Braga (Portugal) y las montamos con nuestro equipo, y completamos los espacios con decoración textil tensada y luminarias.',
+  intro: 'Y es lo que hacemos: estiramos el PVC, el tejido y el bambú hasta convertirlos en espacios, y llevamos cada evento un poco más lejos. Fabricamos tiendas beduinas Stretch y un sistema modular de bambú nuevo y pionero. Los diseñamos, los fabricamos en Braga (Portugal) y los montamos con nuestro equipo, y completamos los espacios con decoración a gran escala y luminarias.',
   strip: [
-    { label: 'Especialidad', value: 'Sistemas modulares de bambú' },
-    { label: 'Conectores', value: 'Sistema pionero' },
+    { label: 'Fabricantes de', value: 'Tiendas beduinas Stretch' },
+    { label: 'Sistema modular', value: 'Bambú, nuevo y pionero' },
     { label: 'Fabricación', value: 'Braga, Portugal' },
     { label: 'Modalidad', value: 'Venta o alquiler' },
   ],
-  mainEyebrow: 'Producto principal',
-  mainPoints: ['Conectores pioneros de fabricación propia, una novedad a nivel mundial', 'Soldaduras de alta resistencia, preparadas para grandes cargas', 'Módulos que encajan entre sí: cubos, pórticos, trípodes y cubiertas', 'Diseño a medida en 3D y montaje por nuestro equipo'],
+  tentEyebrow: 'Fabricantes',
+  tentPoints: ['No se manchan con facilidad y no cogen moho', 'Alta resistencia y protección UV', 'Ignífugas', 'Con garantía', 'Sombra para las olas de calor, con refrigeración opcional'],
+  tentBtn: 'Conocer las tiendas beduinas',
+  mainEyebrow: 'Sistema nuevo, innovador y pionero',
+  mainPoints: ['Un sistema nuevo, innovador y pionero: una novedad a nivel mundial', 'Conectores metálicos de alta resistencia, con soluciones para cada necesidad', 'Sustituye a los antiguos sistemas modulares de truss de aluminio', 'Módulos que encajan entre sí, diseño en 3D y montaje por nuestro equipo'],
   mainBtn: 'Conocer los sistemas modulares',
   solTitle: 'Cubiertas, ventilación y refrigeración',
   solLead: 'Cada sistema modular se completa según lo que necesite el espacio.',
@@ -41,34 +44,37 @@ const c = es ? {
     ['Cubiertas de PVC stretch', 'Flexible e impermeable sobre la estructura modular: sombra amplia para terrazas, festivales y escenarios.', 'cubiertas'],
     ['Luminarias con refrigeración', 'Estructuras de bambú con luz, ventilación y refrigeración por agua para refrescar terrazas y eventos.', 'climatizacion'],
   ],
-  decoEyebrow: 'Sombra y decoración',
+  decoEyebrow: 'Decoración a gran escala',
   decoBtn: 'Ver sombra y decoración textil',
   lampBtn: 'Ver luminarias',
   projTitle: 'Proyectos',
   projLead: 'Montajes reales de Stretch. Cada ficha reúne las fotos de una misma instalación.',
   projLink: 'Ver todos los proyectos',
   coTitle: 'La empresa',
-  coText: 'Nuestro fundador, Henrique Nano, organiza eventos desde 1997 y sigue implicado en cada montaje, y esa experiencia está en cada estructura. Diseñamos a partir del lugar y del uso. En Braga fabricamos las estructuras y los conectores, y nuestro equipo lo monta, sea una terraza, una calle, un pabellón o un recinto de festival. Trabajamos en toda la península ibérica y en el resto de Europa.',
+  coText: 'Nuestro fundador, Henrique Nano, organiza eventos desde 1997 y sigue implicado en cada montaje, y esa experiencia está en cada estructura. Diseñamos a partir del lugar y del uso. En Braga fabricamos las tiendas, las estructuras y los conectores, y nuestro equipo lo monta, sea una terraza, una calle, un pabellón o un recinto de festival. Trabajamos en toda la península ibérica y en el resto de Europa.',
   coLink: 'Sobre Stretch',
   ctaTitle: 'Llevemos tu evento a otro nivel',
   ctaText: 'Cuéntanos qué espacio quieres cubrir o qué evento preparas. Te respondemos con una propuesta y un presupuesto, sin compromiso. Por WhatsApp, por teléfono o con el formulario.',
 } : {
-  title: 'Stretch | Modular bamboo systems, fabric decor and luminarias',
-  description: 'Stretch designs, builds and installs modular bamboo systems with its own connectors, a world first, plus tensioned fabric decor and luminarias for events, hospitality and outdoor spaces.',
+  title: 'Stretch | Stretch Bedouin tent manufacturers and modular bamboo systems',
+  description: 'Stretch manufactures Stretch Bedouin tents in stretch PVC and a new, pioneering modular bamboo system with high-strength connectors. Plus large-scale decoration and luminarias. For sale or hire.',
   eyebrow: 'Stretch · We take your event further',
-  h1: 'Modular bamboo systems, designed and built by us.',
-  lead: 'Natural bamboo joined with our own steel connectors, a pioneering system and a world first. Very stable, durable and safe structures for hospitality, events and outdoor spaces, for sale or hire.',
-  heroBtn2: 'See the modular systems',
+  h1: 'Manufacturers of Stretch Bedouin tents, in stretch PVC.',
+  lead: 'Tents that resist dirt and mould, with UV protection, fire retardant and guaranteed. We make them ourselves, to measure or for hire, and install them with our own team.',
+  heroBtn2: 'See the Bedouin tents',
   introTitle: 'Stretch is what we do',
-  intro: 'We stretch bamboo and fabric into spaces, and we stretch every event a little further. We specialise in bamboo structures: we design them, build them in Braga, Portugal, and install them with our own team, then complete the space with tensioned fabric decor and luminarias.',
+  intro: 'We stretch PVC, fabric and bamboo into spaces, and we stretch every event a little further. We manufacture Stretch Bedouin tents and a new, pioneering modular bamboo system. We design them, build them in Braga, Portugal, and install them with our own team, then complete the space with large-scale decoration and luminarias.',
   strip: [
-    { label: 'Specialism', value: 'Modular bamboo systems' },
-    { label: 'Connectors', value: 'Pioneering system' },
+    { label: 'Manufacturers of', value: 'Stretch Bedouin tents' },
+    { label: 'Modular system', value: 'Bamboo, new and pioneering' },
     { label: 'Manufacturing', value: 'Braga, Portugal' },
     { label: 'Options', value: 'Buy or hire' },
   ],
-  mainEyebrow: 'Main product',
-  mainPoints: ['Pioneering connectors made in-house, a world first', 'High-strength welds, built for heavy loads', 'Modules that fit together: cubes, frames, tripods and canopies', 'Bespoke 3D design and installation by our own team'],
+  tentEyebrow: 'Manufacturers',
+  tentPoints: ['Resistant to dirt and mould', 'High strength and UV protection', 'Fire retardant', 'Guaranteed', 'Shade for the heatwaves, with optional cooling'],
+  tentBtn: 'Explore the Bedouin tents',
+  mainEyebrow: 'New, innovative and pioneering',
+  mainPoints: ['A new, innovative and pioneering system: a world first', 'High-strength steel connectors, with solutions for every need', 'Replaces old aluminium truss modular systems', 'Modules that fit together, 3D design and installation by our own team'],
   mainBtn: 'Explore the modular systems',
   solTitle: 'Covers, ventilation and cooling',
   solLead: 'Each modular system is completed to suit the space.',
@@ -77,14 +83,14 @@ const c = es ? {
     ['Stretch PVC covers', 'Flexible and waterproof over the modular structure: wide shade for terraces, festivals and stages.', 'cubiertas'],
     ['Luminarias with cooling', 'Bamboo structures with light, ventilation and water cooling to keep terraces and events cool.', 'climatizacion'],
   ],
-  decoEyebrow: 'Shade and decoration',
+  decoEyebrow: 'Large-scale decoration',
   decoBtn: 'See shade and fabric decor',
   lampBtn: 'See luminarias',
   projTitle: 'Projects',
   projLead: 'Real Stretch installations. Each page brings together the photos of one installation.',
   projLink: 'See all projects',
   coTitle: 'The company',
-  coText: 'Our founder, Henrique Nano, has been organising events since 1997 and is still involved in every installation, and that experience goes into every structure. We design from the site and its use. In Braga we make the structures and connectors, and our own team installs them, whether on a terrace, a street, an event hall or a festival ground. We work across the Iberian Peninsula and the rest of Europe.',
+  coText: 'Our founder, Henrique Nano, has been organising events since 1997 and is still involved in every installation, and that experience goes into every structure. We design from the site and its use. In Braga we make the tents, structures and connectors, and our own team installs them, whether on a terrace, a street, an event hall or a festival ground. We work across the Iberian Peninsula and the rest of Europe.',
   coLink: 'About Stretch',
   ctaTitle: 'Let us take your event further',
   ctaText: 'Tell us which space you want to cover or what event you are planning. We will reply with a proposal and a quote, with no obligation. On WhatsApp, by phone or through the form.',
@@ -93,17 +99,17 @@ const solImg = [{ k: 'plazaMediodia', pos: 'center' }, { k: 'lona2', pos: 'cente
 const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terraza-pabellon-bambu-tipi', 'estructura-bambu-cono-textil', 'calle-velas-amarillas-rosas-azules', 'terraza-lycras-forma-sol']
   .map((s) => projects.find((p) => p.slug.es === s)!).filter(Boolean);
 ---
-<Base lang={lang} page="home" title={c.title} description={c.description} waTopic={B.waTopic} product={B.formValue}>
+<Base lang={lang} page="home" title={c.title} description={c.description} waTopic={T.waTopic} product={T.formValue}>
   <!-- 1. Imagen principal -->
   <section class="hero">
-    <div class="hero__img"><Photo {...ph('florTarde', lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" position="center 40%" /></div>
+    <div class="hero__img"><Photo {...ph('tbPista', lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" position="center 45%" /></div>
     <div class="wrap hero__panelwrap">
       <div class="hero__panel">
         <p class="mono">{c.eyebrow}</p>
         <h1>{c.h1}</h1>
         <p class="lead">{c.lead}</p>
-        <CtaRow lang={lang} product={B.formValue} topic={B.waTopic} />
-        <a class="link-arrow" href={url('bamboo', lang)}>{c.heroBtn2} →</a>
+        <CtaRow lang={lang} product={T.formValue} topic={T.waTopic} />
+        <a class="link-arrow" href={url('tents', lang)}>{c.heroBtn2} →</a>
       </div>
     </div>
   </section>
@@ -119,7 +125,23 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
     </div>
   </section>
 
-  <!-- 3. Módulo principal: sistemas modulares de bambú -->
+  <!-- 3. Tiendas beduinas Stretch -->
+  <section class="tent">
+    <div class="wrap tent__grid">
+      <div class="tent__text">
+        <p class="mono">01 · {c.tentEyebrow}</p>
+        <h2><a href={url('tents', lang)}>{T.h1}</a></h2>
+        <p class="tent__lead">{T.lead}</p>
+        <ul>{c.tentPoints.map((m) => <li>{m}</li>)}</ul>
+        <CtaRow lang={lang} product={T.formValue} topic={T.waTopic} />
+        <a class="link-arrow" href={url('tents', lang)}>{c.tentBtn} →</a>
+      </div>
+      <a class="tent__img" href={url('tents', lang)}><Photo {...ph('tbMar', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 55vw" /></a>
+    </div>
+    <div class="wrap hstrip">{(['tbMesas', 'tbChill', 'tbPalacio', 'tbBlanca'] as const).map((k) => <a href={url('tents', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
+  </section>
+
+  <!-- 4. Módulo: sistemas modulares de bambú -->
   <section class="main">
     <div class="wrap main__grid">
       <div class="main__imgs">
@@ -128,7 +150,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
         <figure class="main__render"><Photo {...ph('modular1', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" /><figcaption class="mono">{es ? 'Modelo en 3D' : '3D model'}</figcaption></figure>
       </div>
       <div class="main__text">
-        <p class="mono">01 · {c.mainEyebrow}</p>
+        <p class="mono">02 · {c.mainEyebrow}</p>
         <h2><a href={url('bamboo', lang)}>{B.h1}</a></h2>
         <p class="main__lead">{B.lead}</p>
         <ul>{c.mainPoints.map((m) => <li>{m}</li>)}</ul>
@@ -142,7 +164,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
   <!-- 4. Cubiertas, ventilación y refrigeración -->
   <section class="section sol">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">02</span><div><h2>{c.solTitle}</h2><p class="lead sub">{c.solLead}</p></div></div>
+      <div class="sec-head"><span class="mono">03</span><div><h2>{c.solTitle}</h2><p class="lead sub">{c.solLead}</p></div></div>
       <ul class="sol__list">
         {c.sol.map(([h, p, a], i) => <li><a href={`${url('bamboo', lang)}#${a}`}><figure class="sol__fig"><Photo {...ph(solImg[i].k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 1000px) 50vw, 25vw" position={solImg[i].pos} />{solImg[i].k === 'modular2' && <figcaption class="mono">{es ? 'Modelo en 3D' : '3D model'}</figcaption>}</figure><h3>{h}</h3><p>{p}</p><span class="link-arrow">{es ? 'Ver' : 'View'} →</span></a></li>)}
       </ul>
@@ -154,7 +176,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
   <section class="deco">
     <div class="wrap deco__grid">
       <div class="deco__text">
-        <p class="mono">03 · {c.decoEyebrow}</p>
+        <p class="mono">04 · {c.decoEyebrow}</p>
         <h2><a href={url('lycra', lang)}>{L.h1}</a></h2>
         <p>{L.lead}</p>
         <CtaRow lang={lang} product={L.formValue} topic={L.waTopic} />
@@ -170,7 +192,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
     <div class:list={['wrap lamp__grid', !products.decor.hero && 'lamp__grid--solo']}>
       <a class="lamp__img" href={url('decor', lang)}><Photo {...ph('lumFestival', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" position="center 40%" /></a>
       <div class="lamp__text">
-        <p class="mono">04 · {es ? 'Decoración' : 'Decoration'}</p>
+        <p class="mono">05 · {es ? 'Decoración' : 'Decoration'}</p>
         <h2><a href={url('decor', lang)}>{D.h1}</a></h2>
         <p>{D.lead}</p>
         <CtaRow lang={lang} product={D.formValue} topic={D.waTopic} tone="light" />
@@ -183,7 +205,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
   <!-- 7. Proyectos -->
   <section class="section">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">05</span><div><h2>{c.projTitle}</h2><p class="lead sub">{c.projLead}</p></div></div>
+      <div class="sec-head"><span class="mono">06</span><div><h2>{c.projTitle}</h2><p class="lead sub">{c.projLead}</p></div></div>
       <div class="grid-3">{featured.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
       <div class="more"><CtaRow lang={lang} product={B.formValue} topic={B.waTopic} /><a class="link-arrow" href={url('projects', lang)}>{c.projLink} →</a></div>
     </div>
@@ -193,7 +215,7 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
   <section class="section co">
     <div class="wrap co__grid">
       <div class="co__text">
-        <p class="mono">06</p>
+        <p class="mono">07</p>
         <h2>{c.coTitle}</h2>
         <p>{c.coText}</p>
         <CtaRow lang={lang} product={B.formValue} topic={B.waTopic} />
@@ -281,4 +303,14 @@ const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terr
   .co__text > p:not(.mono) { color: var(--texto-2); font-size: 18px; }
   .co__imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
   @media (max-width: 900px) { .co__grid { grid-template-columns: 1fr; } }
+  .tent { padding: var(--s6) 0; background: #f1f0eb; }
+  .tent__grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--s5); align-items: center; }
+  .tent__text { display: grid; gap: var(--s3); justify-items: start; }
+  .tent__text h2 { font-size: clamp(32px, 4vw, 52px); }
+  .tent__text h2 a { text-decoration: none; }
+  .tent__lead { color: var(--texto-2); font-size: 18px; }
+  .tent ul { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid var(--negro); }
+  .tent li { padding: 11px 0 11px 24px; border-bottom: 1px solid var(--linea); position: relative; }
+  .tent li::before { content: ''; position: absolute; left: 0; top: 22px; width: 12px; height: 1px; background: var(--bambu); }
+  @media (max-width: 900px) { .tent__grid { grid-template-columns: 1fr; } .tent__img { order: -1; } }
 </style>

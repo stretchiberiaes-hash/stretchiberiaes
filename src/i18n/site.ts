@@ -41,7 +41,7 @@ export const routes = {
   home: { es: '/es/', en: '/en/' },
   bamboo: { es: '/es/sistemas-modulares-bambu/', en: '/en/modular-bamboo-systems/' },
   decoration: { es: '/es/decoracion/', en: '/en/decoration/' },
-  tents: { es: '/es/carpas-elasticas/', en: '/en/stretch-tents/' },
+  tents: { es: '/es/tiendas-beduinas/', en: '/en/stretch-tents/' },
   lycra: { es: '/es/decoracion/textiles-tensados/', en: '/en/decoration/tensioned-fabric/' },
   decor: { es: '/es/decoracion/lamparas-iluminacion/', en: '/en/decoration/lighting/' },
   sale: { es: '/es/venta-carpas/', en: '/en/stretch-tents-for-sale/' },
@@ -58,8 +58,8 @@ export const routes = {
 
 export type RouteKey = keyof typeof routes;
 export type ProductKey = 'bamboo' | 'tents' | 'lycra' | 'decor';
-// Orden de importancia comercial (definido por Stretch el 8 dic 2026).
-export const productKeys: ProductKey[] = ['bamboo', 'lycra', 'decor', 'tents'];
+// Orden de importancia comercial (Stretch, 10 dic 2026: las tiendas beduinas primero).
+export const productKeys: ProductKey[] = ['tents', 'bamboo', 'lycra', 'decor'];
 
 export const ui = {
   es: {
@@ -70,11 +70,15 @@ export const ui = {
       ['lycra', 'Decoración textil tensada'],
       ['decor', 'Luminarias'],
     ] as [RouteKey, string][],
+    topNav: [
+      ['tents', 'Tiendas beduinas'],
+      ['bamboo', 'Bambú modular'],
+    ] as [RouteKey, string][],
     productNav: [
+      ['tents', 'Tiendas beduinas Stretch'],
       ['bamboo', 'Sistemas modulares de bambú'],
       ['lycra', 'Decoración textil tensada'],
       ['decor', 'Luminarias'],
-      ['tents', 'Carpas elásticas'],
     ] as [RouteKey, string][],
     nav: [
       ['projects', 'Proyectos'],
@@ -84,7 +88,6 @@ export const ui = {
     moreNav: [
       ['sale', 'Fabricación y venta'],
       ['hire', 'Alquiler'],
-      ['tents', 'Carpas elásticas'],
       ['faq', 'Preguntas frecuentes'],
     ] as [RouteKey, string][],
     more: 'Más',
@@ -98,7 +101,7 @@ export const ui = {
     whatsappShort: 'WhatsApp',
     whatsappHello: 'Hola, os escribo desde la web de Stretch.',
     whatsappAbout: 'Me interesa:',
-    footerLine: 'Sistemas modulares de bambú, decoración textil tensada y luminarias. Diseño, fabricación y montaje propios.',
+    footerLine: 'Tiendas beduinas Stretch, sistemas modulares de bambú, decoración textil tensada y luminarias. Diseño, fabricación y montaje propios.',
     factory: 'Fábrica',
     office: 'Oficina',
     contact: 'Contacto',
@@ -129,11 +132,15 @@ export const ui = {
       ['lycra', 'Tensioned fabric decor'],
       ['decor', 'Luminarias'],
     ] as [RouteKey, string][],
+    topNav: [
+      ['tents', 'Bedouin tents'],
+      ['bamboo', 'Modular bamboo'],
+    ] as [RouteKey, string][],
     productNav: [
+      ['tents', 'Stretch Bedouin tents'],
       ['bamboo', 'Modular bamboo systems'],
       ['lycra', 'Tensioned fabric decor'],
       ['decor', 'Luminarias'],
-      ['tents', 'Stretch tents'],
     ] as [RouteKey, string][],
     nav: [
       ['projects', 'Projects'],
@@ -143,7 +150,6 @@ export const ui = {
     moreNav: [
       ['sale', 'Manufacturing and sales'],
       ['hire', 'Hire'],
-      ['tents', 'Stretch tents'],
       ['faq', 'FAQ'],
     ] as [RouteKey, string][],
     more: 'More',
@@ -157,7 +163,7 @@ export const ui = {
     whatsappShort: 'WhatsApp',
     whatsappHello: 'Hello, I am writing from the Stretch website.',
     whatsappAbout: 'I am interested in:',
-    footerLine: 'Modular bamboo systems, tensioned fabric decor and luminarias. Designed, made and installed by us.',
+    footerLine: 'Stretch Bedouin tents, modular bamboo systems, tensioned fabric decor and luminarias. Designed, made and installed by us.',
     factory: 'Factory',
     office: 'Office',
     contact: 'Contact',

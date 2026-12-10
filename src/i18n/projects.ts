@@ -184,10 +184,10 @@ export const projects: Project[] = [
     photos: ['bosque'],
     setting: { es: 'Exterior · entre árboles', en: 'Outdoor · among trees' },
     es: {
-      title: 'Carpa elástica entre árboles',
-      summary: 'Carpa elástica beige sobre mástiles de bambú, con un tipi, asientos de palés y alfombra.',
-      text: 'Una carpa elástica montada en un bosque, sobre mástiles de bambú, que se adapta a los troncos de alrededor. Debajo, el equipo de sonido; fuera, asientos de palés con cojines y una alfombra que marca el paso.',
-      solution: 'Carpa elástica con mástiles de bambú, palés y alfombra',
+      title: 'Tienda beduina Stretch entre árboles',
+      summary: 'Tienda beduina Stretch beige sobre mástiles de bambú, con un tipi, asientos de palés y alfombra.',
+      text: 'Una tienda beduina Stretch montada en un bosque, sobre mástiles de bambú, que se adapta a los troncos de alrededor. Debajo, el equipo de sonido; fuera, asientos de palés con cojines y una alfombra que marca el paso.',
+      solution: 'Tienda beduina Stretch con mástiles de bambú, palés y alfombra',
     },
     en: {
       title: 'Stretch tent among trees',

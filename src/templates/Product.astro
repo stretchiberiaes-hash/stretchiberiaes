@@ -88,13 +88,64 @@ const serviceSchema = {
     </div>
   </section>
 
+  {kind === 'tents' && (
+    <section class="pvc">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">{es ? 'PVC elástico' : 'Stretch PVC'}</span><div><h2>{es ? 'Por qué nuestras tiendas beduinas' : 'Why our Bedouin tents'}</h2>
+          <p class="lead sub">{es ? 'El PVC elástico que usamos viene de Alemania. Estas son las ventajas que notarás desde el primer montaje.' : 'The stretch PVC we use comes from Germany. These are the advantages you will notice from the first installation.'}</p></div></div>
+        <ul class="pvc__list">
+          {(es ? [
+            ['No se manchan con facilidad', 'El polvo y la suciedad no se agarran al tejido.'],
+            ['No cogen moho', 'El PVC no acumula moho; la tienda se mantiene limpia.'],
+            ['Alta resistencia', 'Un tejido fuerte, pensado para trabajar tensado y al aire libre.'],
+            ['Protección UV', 'Sombra que protege del sol en las horas más duras.'],
+            ['Ignífugas', 'Material antiincendio, para más seguridad en cualquier evento.'],
+            ['Con garantía', 'Te detallamos las condiciones en el presupuesto.'],
+          ] : [
+            ['Resistant to dirt', 'Dust and dirt do not cling to the fabric.'],
+            ['No mould', 'PVC does not build up mould, so the tent stays clean.'],
+            ['High strength', 'A strong fabric, made to work under tension and outdoors.'],
+            ['UV protection', 'Shade that protects from the sun in the harshest hours.'],
+            ['Fire retardant', 'Fire-retardant material, for added safety at any event.'],
+            ['Guaranteed', 'The terms are set out in the quote.'],
+          ]).map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}
+        </ul>
+        <div class="heat">
+          <div class="heat__text">
+            <p class="mono">{es ? 'Verano en España' : 'Summer in Spain'}</p>
+            <h3>{es ? 'Sombra para las olas de calor' : 'Shade for the heatwaves'}</h3>
+            <p>{es
+              ? 'Los veranos traen olas de calor cada vez más fuertes. Una tienda beduina Stretch crea una sombra amplia donde se está mucho mejor, y dentro se pueden instalar nuestras luminarias con sistema de refrigeración para refrescar todavía más el ambiente.'
+              : 'Summers bring stronger and stronger heatwaves. A Stretch Bedouin tent creates wide shade where it is far more comfortable, and our luminarias with a cooling system can be installed inside to cool the air even further.'}</p>
+            <a class="link-arrow" href={url('decor', lang)}>{es ? 'Ver luminarias con refrigeración' : 'See luminarias with cooling'} →</a>
+          </div>
+          <Photo {...ph('tbMesas', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" />
+        </div>
+        <div class="mod-cta"><CtaRow lang={lang} product={d.formValue} topic={d.waTopic} button={es ? 'Pedir presupuesto de mi tienda' : 'Get a quote for my tent'} /></div>
+      </div>
+    </section>
+  )}
+
   {kind === 'bamboo' && (
     <section class="section section--tight modular">
       <div class="wrap">
-        <div class="sec-head"><span class="mono">{es ? 'Módulos' : 'Modules'}</span><div><h2>{es ? 'Cómo encajan los módulos' : 'How the modules fit together'}</h2>
+        <div class="sec-head"><span class="mono">{es ? 'Sistema modular' : 'Modular system'}</span><div><h2>{es ? 'Cómo funciona nuestro sistema modular' : 'How our modular system works'}</h2>
           <p class="lead sub">{es
-            ? 'Con los conectores Stretch, las estructuras se montan por módulos: cubos, pórticos en A, trípodes con cono textil y cubiertas de varios módulos. Se combinan según el espacio y las diseñamos en 3D antes de fabricarlas.'
-            : 'With Stretch connectors, structures are built in modules: cubes, A-frames, tripods with fabric cones and multi-module canopies. They are combined to suit the space, and we design them in 3D before building them.'}</p></div></div>
+            ? 'Es un sistema nuevo, innovador y pionero. Las cañas de bambú se unen con conectores metálicos de alta resistencia y las piezas encajan entre sí: cubos, pórticos en A, trípodes con cono textil y cubiertas de varios módulos.'
+            : 'It is a new, innovative and pioneering system. Bamboo poles are joined with high-strength steel connectors and the pieces fit together: cubes, A-frames, tripods with fabric cones and multi-module canopies.'}</p></div></div>
+        <ol class="steps">
+          {(es ? [
+            ['Diseño', 'Partimos de tu espacio y del uso previsto, y diseñamos la estructura en 3D para que la veas antes de fabricarla.'],
+            ['Unión', 'Cada caña entra en su conector metálico de alta resistencia y queda fijada. Hay piezas para cada necesidad: esquinas, cruces, bases y anclajes.'],
+            ['Módulos', 'Los módulos encajan entre sí y se combinan hasta cubrir el espacio, de un cubo a un pabellón entero.'],
+            ['Montaje', 'Lo monta nuestro equipo. Se desmonta y se vuelve a montar en otro lugar tantas veces como haga falta.'],
+          ] : [
+            ['Design', 'We start from your space and how it will be used, and design the structure in 3D so you can see it before it is built.'],
+            ['Joints', 'Each pole slots into its high-strength steel connector and is fixed in place. There are pieces for every need: corners, crossings, bases and anchors.'],
+            ['Modules', 'The modules fit together and are combined to cover the space, from a single cube to a whole pavilion.'],
+            ['Installation', 'Our own team installs it. It can be taken down and put up again somewhere else as many times as needed.'],
+          ]).map(([h, p], i) => <li><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}
+        </ol>
         <div class="mod-grid">
           {(['modular1', 'modular2', 'modularPlanta'] as const).map((k) => (
             <figure>
@@ -112,21 +163,25 @@ const serviceSchema = {
     <section class="conn">
       <div class="wrap conn__grid">
         <div class="conn__text">
-          <p class="mono">{es ? 'Producto pionero · Novedad a nivel mundial' : 'A pioneering product · A world first'}</p>
+          <p class="mono">{es ? 'Nuevo · Innovador · Pionero · Alta resistencia' : 'New · Innovative · Pioneering · High strength'}</p>
           <h2>{es ? 'Conectores Stretch: el bambú, por fin, como sistema constructivo' : 'Stretch connectors: bamboo, at last, as a building system'}</h2>
           {es ? (
             <>
-              <p>Unimos la sostenibilidad del bambú con conectores metálicos innovadores, de fabricación propia y con soldaduras de alta resistencia. Es un producto pionero y una novedad a nivel mundial en estructuras.</p>
+              <p>Unimos la sostenibilidad del bambú con conectores metálicos de alta resistencia, innovadores y de fabricación propia, con muchas soluciones para responder a lo que necesite cada proyecto. Es un sistema nuevo, pionero y una novedad a nivel mundial en estructuras.</p>
               <p>Cada caña entra en su conector y queda fijada. El resultado es una solución de ingeniería capaz de soportar grandes cargas con un impacto ambiental bajo: estructuras modernas, muy estables, duraderas y seguras. La ligereza del bambú, con la fuerza del acero.</p>
+              <p>Y sirve para sustituir a los antiguos sistemas modulares de truss de aluminio: la misma lógica de módulos, con un material natural y una imagen que no tiene nada de industrial.</p>
             </>
           ) : (
             <>
-              <p>We combine the sustainability of bamboo with innovative steel connectors, made in-house with high-strength welds. It is a pioneering product and a world first in structures.</p>
+              <p>We combine the sustainability of bamboo with innovative, high-strength steel connectors, made in-house, with plenty of solutions to meet what each project needs. It is a new, pioneering system and a world first in structures.</p>
               <p>Each pole slots into its connector and is fixed in place. The result is an engineering solution able to carry heavy loads with a low environmental impact: modern, very stable, durable and safe structures. The lightness of bamboo, with the strength of steel.</p>
+              <p>And it can replace old aluminium truss modular systems: the same modular logic, with a natural material and a look that is anything but industrial.</p>
             </>
           )}
           <ul>
-            <li>{es ? 'Pionero: una novedad a nivel mundial' : 'Pioneering: a world first'}</li>
+            <li>{es ? 'Sistema nuevo, innovador y pionero: una novedad a nivel mundial' : 'A new, innovative and pioneering system: a world first'}</li>
+            <li>{es ? 'Conectores metálicos de alta resistencia, con soluciones para cada necesidad' : 'High-strength steel connectors, with solutions for every need'}</li>
+            <li>{es ? 'Sustituye a los antiguos sistemas modulares de truss de aluminio' : 'Replaces old aluminium truss modular systems'}</li>
             <li>{es ? 'Soldaduras de alta resistencia, preparadas para grandes cargas' : 'High-strength welds, built for heavy loads'}</li>
             <li>{es ? 'Muy estable, duradero y seguro' : 'Very stable, durable and safe'}</li>
             <li>{es ? 'Sostenible: bambú natural y bajo impacto ambiental' : 'Sustainable: natural bamboo and a low environmental impact'}</li>
@@ -189,6 +244,21 @@ const serviceSchema = {
     </div>
   </section>
 
+  {kind === 'lycra' && (
+    <section class="section section--tight big">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">{es ? 'Gran escala' : 'Large scale'}</span><div><h2>{es ? 'Proyectos de decoración a gran escala' : 'Large-scale decoration projects'}</h2>
+          <p class="lead sub">{es ? 'Calles enteras, plazas y recintos de fiestas cubiertos de sombra y color de punta a punta. Antes de montar, diseñamos el proyecto en 3D para que veas cómo va a quedar.' : 'Whole streets, squares and festival grounds covered in shade and colour from end to end. Before installing, we design the project in 3D so you can see how it will look.'}</p></div></div>
+        <div class="big__grid">
+          <Photo {...ph('calleColoresCenital', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" />
+          <Photo {...ph('calleRoja', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" />
+          <figure><Photo {...ph('renderGran1', lang)} ratio="1080 / 435" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" /><figcaption class="mono">{es ? 'Diseño en 3D de un proyecto' : '3D design of a project'}</figcaption></figure>
+          <figure><Photo {...ph('renderGran2', lang)} ratio="1080 / 435" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" /><figcaption class="mono">{es ? 'Diseño en 3D de un proyecto' : '3D design of a project'}</figcaption></figure>
+        </div>
+        <div class="mod-cta"><CtaRow lang={lang} product={d.formValue} topic={d.waTopic} button={es ? 'Hablemos de tu proyecto' : 'Let us talk about your project'} /></div>
+      </div>
+    </section>
+  )}
   {kind === 'lycra' && (
     <section class="section section--tight">
       <div class="wrap">
@@ -349,4 +419,26 @@ const serviceSchema = {
   .lum figure { margin: 0; display: grid; gap: 8px; }
   .lum figcaption { font-size: 12px; color: var(--texto-2); }
   @media (max-width: 700px) { .lum { grid-template-columns: 1fr; } }
+  .steps { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  .steps li { border-top: 1px solid var(--negro); padding-top: var(--s2); display: grid; gap: 8px; align-content: start; }
+  .steps h3 { font-size: 19px; }
+  .steps p { color: var(--texto-2); font-size: 15px; }
+  @media (max-width: 1000px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+  .pvc { background: #f1f0eb; padding: var(--s6) 0; }
+  .pvc__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .pvc__list li { border-top: 1px solid var(--negro); padding-top: var(--s2); display: grid; gap: 8px; align-content: start; }
+  .pvc__list h3 { font-size: 20px; }
+  .pvc__list p { color: var(--texto-2); font-size: 15px; }
+  @media (max-width: 900px) { .pvc__list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .pvc__list { grid-template-columns: 1fr; } }
+  .heat { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s4); align-items: center; margin-top: var(--s5); }
+  .heat__text { display: grid; gap: var(--s2); justify-items: start; }
+  .heat__text h3 { font-size: clamp(24px, 3vw, 34px); }
+  .heat__text p:not(.mono) { color: var(--texto-2); font-size: 17px; }
+  @media (max-width: 900px) { .heat { grid-template-columns: 1fr; } }
+  .big__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .big__grid figure { margin: 0; display: grid; gap: 6px; background: #fff; }
+  .big__grid figcaption { font-size: 11px; color: var(--texto-2); padding: 0 8px 6px; }
+  @media (max-width: 700px) { .big__grid { grid-template-columns: 1fr; } }
 </style>

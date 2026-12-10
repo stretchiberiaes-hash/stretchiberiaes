@@ -112,7 +112,7 @@ const allSchema = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
         </a>
         <nav class="hdr__nav" aria-label={t.menu}>
           <ul>
-            <li><a class="nav-main" href={url('bamboo', lang)} aria-current={page === 'bamboo' ? 'page' : undefined}>{t.productNav[0][1]}</a></li>
+            {t.topNav.map(([key, label]) => <li><a class="nav-main" href={url(key, lang)} aria-current={page === key ? 'page' : undefined}>{label}</a></li>)}
             <li class="dd">
               <details>
                 <summary class:list={[{ active: decoActive }]}>{t.decorationLabel}</summary>
@@ -138,7 +138,7 @@ const allSchema = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
           <summary>{t.menu}</summary>
           <div class="hdr__mobpanel">
             <ul>
-              <li><a class="strong" href={url('bamboo', lang)}>{t.productNav[0][1]}</a></li>
+              {t.productNav.slice(0, 2).map(([key, label]) => <li><a class="strong" href={url(key, lang)}>{label}</a></li>)}
             </ul>
             <p class="mono sep">{t.decorationLabel}</p>
             <ul>
@@ -264,7 +264,9 @@ const allSchema = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
   .nav-main { font-weight: 500; }
   .hdr__mobpanel a:not(.btn) { display: block; padding: 9px 0; text-decoration: none; font-size: 17px; }
   .hdr__mobpanel .btn { margin-top: 8px; width: 100%; justify-content: center; }
-  @media (max-width: 1240px) { .hdr__tel { display: none; } }
+  @media (max-width: 1440px) { .hdr__tel { display: none; } }
+  .hdr__nav a, .dd summary, .hdr__cta { white-space: nowrap; }
+  @media (max-width: 1250px) { .hdr__nav > ul { gap: 16px; } .hdr__nav a, .dd summary { font-size: 14px; } }
   @media (max-width: 1100px) {
     .hdr__nav, .hdr__end { display: none; }
     .hdr__lang--mob { display: inline-block; margin-left: auto; }

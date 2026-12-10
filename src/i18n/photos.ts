@@ -51,6 +51,23 @@ import conectoresPila from '../assets/fotos/conectores-pila.jpg';
 import baseAnclaje from '../assets/fotos/base-anclaje.jpg';
 import baseAnclaje2 from '../assets/fotos/base-anclaje-2.jpg';
 import canasCamion from '../assets/fotos/canas-camion.jpg';
+import tbPista from '../assets/fotos/tienda-beduina-interior-pista.jpg';
+import tbMesas from '../assets/fotos/tienda-beduina-mesas.jpg';
+import tbLamparas from '../assets/fotos/tienda-beduina-lamparas.jpg';
+import tbChill from '../assets/fotos/tienda-beduina-chillout.jpg';
+import tbMar from '../assets/fotos/tienda-beduina-mar.jpg';
+import tbFinca from '../assets/fotos/tienda-beduina-finca.jpg';
+import tbJardin from '../assets/fotos/tienda-beduina-jardin.jpg';
+import tbJardin2 from '../assets/fotos/tienda-beduina-jardin-2.jpg';
+import tbPalacio from '../assets/fotos/tienda-beduina-palacio.jpg';
+import tbDos from '../assets/fotos/tienda-beduina-dos.jpg';
+import tbCenital from '../assets/fotos/tienda-beduina-cenital.jpg';
+import tbCuadrada from '../assets/fotos/tienda-beduina-cuadrada.jpg';
+import tbBlanca from '../assets/fotos/tienda-beduina-blanca.jpg';
+import tbBlanca2 from '../assets/fotos/tienda-beduina-blanca-2.jpg';
+import tbGrande from '../assets/fotos/tienda-beduina-grande.jpg';
+import renderGran1 from '../assets/fotos/render-decoracion-gran-escala-1.jpg';
+import renderGran2 from '../assets/fotos/render-decoracion-gran-escala-2.jpg';
 import bosque from '../assets/fotos/carpa-elastica-bosque.jpg';
 import lycraSol from '../assets/fotos/lycra-sol-terraza.jpg';
 import lycraSol2 from '../assets/fotos/lycra-sol-terraza-2.jpg';
@@ -91,7 +108,7 @@ export const photos = {
   conector: { src: conector, es: 'Conector metálico grabado con www.stretch.pt sobre una caña de bambú', en: 'Metal connector engraved with www.stretch.pt on a bamboo pole' },
   conectores: { src: conectores, es: 'Conectores galvanizados para estructuras de bambú', en: 'Galvanised connectors for bamboo structures' },
   conectoresTaller: { src: conectoresTaller, es: 'Conectores metálicos en el taller', en: 'Metal connectors in the workshop' },
-  bosque: { src: bosque, es: 'Carpa elástica beige sobre mástiles de bambú en un bosque, con un tipi al fondo y asientos de palés', en: 'Beige stretch tent on bamboo poles in a wood, with a tipi behind and pallet seating' },
+  bosque: { src: bosque, es: 'Tienda beduina Stretch beige sobre mástiles de bambú en un bosque, con un tipi al fondo y asientos de palés', en: 'Beige stretch tent on bamboo poles in a wood, with a tipi behind and pallet seating' },
   lycraSol: { src: lycraSol, es: 'Vista cenital de lycras naranjas tensadas en forma de sol sobre una terraza con palmeras', en: 'Overhead view of orange lycra stretched in a sunburst over a terrace with palm trees' },
   lycraSol2: { src: lycraSol2, es: 'Lycras naranjas tensadas sobre una terraza con palmeras, vista desde arriba', en: 'Orange lycra stretched over a terrace with palm trees, seen from above' },
   triangulos: { src: triangulos, es: 'Vista aérea de lycras triangulares de colores sobre un recinto con carpas blancas', en: 'Aerial view of coloured triangular lycra pieces over a site with white marquees' },
@@ -150,6 +167,23 @@ export const photos = {
   pvcCarpaMontaje2: { src: pvcCarpaMontaje2, es: 'Carpa de PVC stretch extendida antes del montaje, con sus cintas de anclaje', en: 'A stretch PVC tent laid out before installation, with its anchoring straps' },
   pvcCarpaAerea: { src: pvcCarpaAerea, es: 'Vista aérea de una carpa de PVC stretch extendida en el suelo antes de levantarla', en: 'Aerial view of a stretch PVC tent laid on the ground before it is raised' },
   pvcDetalle: { src: pvcDetalle, es: 'Detalle del PVC stretch con sus refuerzos y cintas de anclaje', en: 'Detail of stretch PVC with its reinforcements and anchoring straps' },
+  tbPista: { src: tbPista, es: 'Interior de una tienda beduina Stretch montada para una fiesta: pista de baile, lámparas de ratán, barricas y zona chill-out', en: 'Inside a Stretch Bedouin tent set up for a party: dance floor, rattan lamps, barrels and a chill-out area' },
+  tbMesas: { src: tbMesas, es: 'Mesas con sillas de bambú bajo una tienda beduina Stretch, con la pista de baile al fondo', en: 'Tables with bamboo chairs under a Stretch Bedouin tent, with the dance floor behind' },
+  tbLamparas: { src: tbLamparas, es: 'Lámparas de ratán colgadas del techo de PVC elástico de una tienda beduina', en: 'Rattan lamps hanging from the stretch PVC ceiling of a Bedouin tent' },
+  tbChill: { src: tbChill, es: 'Zona chill-out con sillones de bambú y cojines junto al borde de una tienda beduina Stretch', en: 'Chill-out area with bamboo armchairs and cushions at the edge of a Stretch Bedouin tent' },
+  tbMar: { src: tbMar, es: 'Vista aérea de una tienda beduina Stretch entre olivos, con el mar al fondo', en: 'Aerial view of a Stretch Bedouin tent among olive trees, with the sea behind' },
+  tbFinca: { src: tbFinca, es: 'Tienda beduina Stretch en el jardín de una finca, vista desde el aire', en: 'A Stretch Bedouin tent in the garden of an estate, seen from the air' },
+  tbJardin: { src: tbJardin, es: 'Tienda beduina Stretch de PVC elástico con mástiles de madera en un parque', en: 'A stretch PVC Stretch Bedouin tent on wooden poles in a park' },
+  tbJardin2: { src: tbJardin2, es: 'Tienda beduina Stretch con dos picos sobre el césped de un parque', en: 'A twin-peak Stretch Bedouin tent on the lawn of a park' },
+  tbPalacio: { src: tbPalacio, es: 'Dos tiendas beduinas Stretch en los jardines de un palacio, vistas desde el aire', en: 'Two Stretch Bedouin tents in the gardens of a palace, seen from the air' },
+  tbDos: { src: tbDos, es: 'Dos tiendas beduinas Stretch de PVC elástico en un jardín con naranjos', en: 'Two stretch PVC Stretch Bedouin tents in a garden with orange trees' },
+  tbCenital: { src: tbCenital, es: 'Vista cenital de dos tiendas beduinas Stretch en un jardín', en: 'Overhead view of two Stretch Bedouin tents in a garden' },
+  tbCuadrada: { src: tbCuadrada, es: 'Tienda beduina Stretch cuadrada vista desde arriba', en: 'A square Stretch Bedouin tent seen from above' },
+  tbBlanca: { src: tbBlanca, es: 'Dos tiendas beduinas Stretch blancas de formas orgánicas sobre una explanada', en: 'Two white Stretch Bedouin tents with organic shapes on an open site' },
+  tbBlanca2: { src: tbBlanca2, es: 'Tiendas beduinas Stretch blancas unidas, vistas desde el aire', en: 'Joined white Stretch Bedouin tents, seen from the air' },
+  tbGrande: { src: tbGrande, es: 'Gran tienda beduina Stretch de PVC elástico en un jardín, vista desde el aire', en: 'A large stretch PVC Stretch Bedouin tent in a garden, seen from the air' },
+  renderGran1: { src: renderGran1, es: 'Diseño en 3D de un proyecto de decoración a gran escala: calles y plazas cubiertas con velas rojas, amarillas y azules alrededor de un escenario', en: '3D design of a large-scale decoration project: streets and squares covered with red, yellow and blue sails around a stage' },
+  renderGran2: { src: renderGran2, es: 'Diseño en 3D de un proyecto de decoración a gran escala: avenidas de sombra de colores que se cruzan junto al escenario', en: '3D design of a large-scale decoration project: avenues of coloured shade crossing next to the stage' },
   canas: { src: canas, es: 'Cañas de bambú apiladas en un contenedor', en: 'Bamboo poles stacked in a shipping container' },
 };
 
