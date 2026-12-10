@@ -32,7 +32,7 @@ const c = es ? {
   send: 'Enviar solicitud',
   sending: 'Enviando...',
   ok: 'Solicitud enviada. Te responderemos lo antes posible.',
-  err: 'No se ha podido enviar desde la web. Te abrimos tu correo con la solicitud ya escrita; también puedes escribirnos por WhatsApp.',
+  err: 'No se ha podido enviar la solicitud. Tus datos siguen en el formulario: vuelve a intentarlo en unos minutos o escríbenos por WhatsApp.',
   mailNote: `Al enviar se abrirá tu programa de correo con la solicitud ya escrita para ${company.email}. Solo tienes que darle a enviar.`,
   mailDone: 'Se ha abierto tu correo con la solicitud. Si no se ha abierto, escríbenos por WhatsApp.',
   subject: 'Solicitud de presupuesto desde la web',
@@ -56,7 +56,7 @@ const c = es ? {
   send: 'Send request',
   sending: 'Sending...',
   ok: 'Request sent. We will get back to you as soon as possible.',
-  err: 'It could not be sent from the website. We are opening your email app with the request ready; you can also message us on WhatsApp.',
+  err: 'Your request could not be sent. Your details are still in the form: please try again in a few minutes or message us on WhatsApp.',
   mailNote: `When you send, your email app will open with the request already written to ${company.email}. Just press send.`,
   mailDone: 'Your email app has opened with the request. If it did not, message us on WhatsApp.',
   subject: 'Quote request from the website',
@@ -199,7 +199,7 @@ const labels = { name: c.name, company: c.company, email: c.email, phone: c.phon
           w.stretchTrack?.('generate_lead', { form: 'quote', page: location.pathname });
         } catch {
           show(ds.err!, 'err');
-          mailto(data);
+          w.stretchTrack?.('quote_form_error', { page: location.pathname });
         } finally {
           btn.disabled = false;
           btn.textContent = old;
