@@ -9,7 +9,7 @@ const t = ui[lang];
 const es = lang === 'es';
 // El formulario se envía directamente al correo de Stretch Iberia a través de
 // FormSubmit (gratuito, sin cuenta). La primera solicitud manda a
-// stretch.iberia@gmail.com un correo de activación que hay que confirmar una vez.
+// stretchiberiaes@gmail.com un correo de activación que hay que confirmar una vez.
 // PUBLIC_FORM_ENDPOINT permite cambiarlo por otro servicio (Formspree...).
 // Si el envío falla, se abre el correo del visitante con la solicitud escrita.
 const endpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) || `https://formsubmit.co/ajax/${company.email}`;

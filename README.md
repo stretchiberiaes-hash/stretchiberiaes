@@ -26,7 +26,7 @@ Variables (copiar `.env.example` como `.env`): `PUBLIC_FORM_ENDPOINT`, `PUBLIC_G
 
 1. Repositorio en GitHub con este proyecto en la rama `main`.
 2. Settings > Pages > Source: **GitHub Actions**. El flujo `.github/workflows/deploy.yml` compila la versión de producción (`npm run build:prod`) y la publica en cada push a `main`.
-3. Formulario: va a FormSubmit (`https://formsubmit.co/ajax/stretch.iberia@gmail.com`), configurado en `src/templates/Quote.astro`. La primera solicitud que llegue envía un correo de activación a stretch.iberia@gmail.com: hay que pulsar el enlace una vez. Si falla, el formulario abre el correo del visitante con la solicitud ya escrita.
+3. Formulario: va a FormSubmit (`https://formsubmit.co/ajax/stretchiberiaes@gmail.com`), configurado en `src/templates/Quote.astro`. La primera solicitud que llegue envía un correo de activación a stretchiberiaes@gmail.com: hay que pulsar el enlace una vez. Si falla, el formulario abre el correo del visitante con la solicitud ya escrita.
 4. Dominio: `public/CNAME` ya contiene `stretchiberia.es`. En Settings > Pages > Custom domain escribir `stretchiberia.es`. En IONOS, zona DNS del dominio: registros A de `@` hacia 185.199.108.153, 185.199.109.153, 185.199.110.153 y 185.199.111.153, y CNAME de `www` hacia `<usuario>.github.io`. Quitar antes los registros A/AAAA de `@` que apunten a IONOS. Activar "Enforce HTTPS" cuando GitHub emita el certificado.
 5. Search Console: añadir la propiedad `stretchiberia.es`, verificar (variable `PUBLIC_GSC_VERIFICATION` o registro DNS) y enviar `https://stretchiberia.es/sitemap-index.xml`.
 6. Analítica (opcional): ID de GA4 como variable `PUBLIC_GA4_ID`. Solo se carga si el visitante acepta las cookies.

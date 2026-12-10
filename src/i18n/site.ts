@@ -19,7 +19,7 @@ export const company = {
   phone2Href: 'tel:+351917224866',
   whatsappBase: `https://wa.me/${PHONE_E164.replace('+', '')}`,
   // Email confirmado. Cambiar a info@stretchiberia.es si se crea ese buzón.
-  email: 'stretch.iberia@gmail.com',
+  email: 'stretchiberiaes@gmail.com',
   // Datos legales (tarjeta de empresa del IRN, enviada por Xana el 8 dic 2026).
   legalName: 'STRETCH - UNIPESSOAL LDA',
   nipc: '518328180',
