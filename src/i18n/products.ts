@@ -312,7 +312,7 @@ export const products: Record<ProductKey, Product> = {
       formValue: 'Tienda beduina Stretch',
       waTopic: 'tiendas beduinas Stretch',
       strip: [
-        { label: 'Material', value: 'PVC elástico de Alemania' },
+        { label: 'Material', value: 'PVC elástico de 670 g/m², de Alemania' },
         { label: 'Fabricación', value: 'Propia, en Braga' },
         { label: 'Protección', value: 'UV e ignífuga' },
         { label: 'Modalidad', value: 'Venta o alquiler' },
@@ -331,7 +331,7 @@ export const products: Record<ProductKey, Product> = {
       ],
       factsTitle: 'Datos de compra y alquiler',
       facts: [
-        'Tiendas de PVC elástico fabricadas por Stretch.',
+        'Tiendas de PVC elástico de 670 g/m², fabricadas por Stretch.',
         'Alquiler: medidas en múltiplos de 5 metros, en color champán.',
         'Compra: fabricada a la medida que necesites, con el color que elijas de nuestro catálogo.',
         'Con garantía: te detallamos las condiciones en el presupuesto.',
@@ -343,7 +343,7 @@ export const products: Record<ProductKey, Product> = {
       hireText: 'Para una fecha concreta. Dinos el lugar y cuántas personas esperas y te proponemos la tienda adecuada.',
       ctaTitle: 'Consulta disponibilidad para tu evento',
       ctaText: 'Con la fecha, el lugar y el número de personas te preparamos una propuesta.',
-      pending: 'Pendiente de Stretch: años de garantía y, si existen, el certificado ignífugo (norma) y el dato de protección UV, para poder citarlos.',
+      pending: 'Pendiente de Stretch: ficha técnica o certificado del proveedor alemán con la clase ignífuga (DIN 4102-1 B1 y/o EN 13501-1) y el dato UV (UPF según EN 13758-1), para citarlos.',
     },
     en: {
       title: 'Stretch Bedouin tents in stretch PVC: manufacture, sale and hire',
@@ -354,7 +354,7 @@ export const products: Record<ProductKey, Product> = {
       formValue: 'Stretch Bedouin tent',
       waTopic: 'Stretch Bedouin tents',
       strip: [
-        { label: 'Material', value: 'Stretch PVC from Germany' },
+        { label: 'Material', value: '670 g/m² stretch PVC, from Germany' },
         { label: 'Manufacturing', value: 'Our own, in Braga' },
         { label: 'Protection', value: 'UV and fire retardant' },
         { label: 'Options', value: 'Buy or hire' },
@@ -373,7 +373,7 @@ export const products: Record<ProductKey, Product> = {
       ],
       factsTitle: 'Purchase and hire details',
       facts: [
-        'Stretch PVC tents made by Stretch.',
+        '670 g/m² stretch PVC tents, made by Stretch.',
         'Hire: sizes in multiples of 5 metres, in champagne.',
         'Purchase: made to the size you need, in a colour from our range.',
         'Guaranteed: the terms are set out in the quote.',

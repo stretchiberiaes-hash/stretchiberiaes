@@ -109,7 +109,7 @@ export const photos = {
   conectores: { src: conectores, es: 'Conectores galvanizados para estructuras de bambú', en: 'Galvanised connectors for bamboo structures' },
   conectoresTaller: { src: conectoresTaller, es: 'Conectores metálicos en el taller', en: 'Metal connectors in the workshop' },
   bosque: { src: bosque, es: 'Tienda beduina Stretch beige sobre mástiles de bambú en un bosque, con un tipi al fondo y asientos de palés', en: 'Beige stretch tent on bamboo poles in a wood, with a tipi behind and pallet seating' },
-  lycraSol: { src: lycraSol, es: 'Vista cenital de lycras naranjas tensadas en forma de sol sobre una terraza con palmeras', en: 'Overhead view of orange lycra stretched in a sunburst over a terrace with palm trees' },
+  lycraSol: { src: lycraSol, es: 'Vista cenital de lycras naranjas tensadas en forma de flor sobre una terraza con palmeras', en: 'Overhead view of orange lycra stretched into flower shapes over a terrace with palm trees' },
   lycraSol2: { src: lycraSol2, es: 'Lycras naranjas tensadas sobre una terraza con palmeras, vista desde arriba', en: 'Orange lycra stretched over a terrace with palm trees, seen from above' },
   triangulos: { src: triangulos, es: 'Vista aérea de lycras triangulares de colores sobre un recinto con carpas blancas', en: 'Aerial view of coloured triangular lycra pieces over a site with white marquees' },
   calleRoja: { src: calleRoja, es: 'Calle empinada con velas rojas, naranjas y amarillas tendidas entre las casas', en: 'Steep street with red, orange and yellow sails strung between the houses' },

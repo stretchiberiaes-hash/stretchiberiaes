@@ -51,7 +51,7 @@ const c = es ? {
   projLead: 'Montajes reales de Stretch. Cada ficha reúne las fotos de una misma instalación.',
   projLink: 'Ver todos los proyectos',
   coTitle: 'La empresa',
-  coText: 'Nuestro fundador, Henrique Nano, organiza eventos desde 1997 y sigue implicado en cada montaje, y esa experiencia está en cada estructura. Diseñamos a partir del lugar y del uso. En Braga fabricamos las tiendas, las estructuras y los conectores, y nuestro equipo lo monta, sea una terraza, una calle, un pabellón o un recinto de festival. Trabajamos en toda la península ibérica y en el resto de Europa.',
+  coText: 'Nuestro fundador, Henrique Nano, monta eventos desde 1997: festivales, fiestas mayores de ciudades y ferias. Sigue implicado en cada montaje, y esa experiencia está en cada estructura. Diseñamos a partir del lugar y del uso. En Braga fabricamos las tiendas, las estructuras y los conectores, y nuestro equipo lo monta, sea una terraza, una calle, un pabellón o un recinto de festival. Trabajamos en toda la península ibérica y en el resto de Europa.',
   coLink: 'Sobre Stretch',
   ctaTitle: 'Llevemos tu evento a otro nivel',
   ctaText: 'Cuéntanos qué espacio quieres cubrir o qué evento preparas. Te respondemos con una propuesta y un presupuesto, sin compromiso. Por WhatsApp o con el formulario.',
@@ -90,13 +90,13 @@ const c = es ? {
   projLead: 'Real Stretch installations. Each page brings together the photos of one installation.',
   projLink: 'See all projects',
   coTitle: 'The company',
-  coText: 'Our founder, Henrique Nano, has been organising events since 1997 and is still involved in every installation, and that experience goes into every structure. We design from the site and its use. In Braga we make the tents, structures and connectors, and our own team installs them, whether on a terrace, a street, an event hall or a festival ground. We work across the Iberian Peninsula and the rest of Europe.',
+  coText: 'Our founder, Henrique Nano, has been building events since 1997: festivals, city festivities and fairs. He is still involved in every installation, and that experience goes into every structure. We design from the site and its use. In Braga we make the tents, structures and connectors, and our own team installs them, whether on a terrace, a street, an event hall or a festival ground. We work across the Iberian Peninsula and the rest of Europe.',
   coLink: 'About Stretch',
   ctaTitle: 'Let us take your event further',
   ctaText: 'Tell us which space you want to cover or what event you are planning. We will reply with a proposal and a quote, with no obligation. On WhatsApp or through the form.',
 };
 const solImg = [{ k: 'plazaMediodia', pos: 'center' }, { k: 'lona2', pos: 'center' }, { k: 'ventilacion', pos: 'center 25%' }] as const;
-const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terraza-pabellon-bambu-tipi', 'estructura-bambu-cono-textil', 'calle-velas-amarillas-rosas-azules', 'terraza-lycras-forma-sol']
+const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terraza-pabellon-bambu-tipi', 'estructura-bambu-cono-textil', 'calle-velas-amarillas-rosas-azules', 'terraza-lycras-forma-flor']
   .map((s) => projects.find((p) => p.slug.es === s)!).filter(Boolean);
 ---
 <Base lang={lang} page="home" title={c.title} description={c.description} waTopic={T.waTopic} product={T.formValue}>
