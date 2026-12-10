@@ -115,9 +115,12 @@ const serviceSchema = {
             <p class="mono">{es ? 'Verano en España' : 'Summer in Spain'}</p>
             <h3>{es ? 'Sombra para las olas de calor' : 'Shade for the heatwaves'}</h3>
             <p>{es
-              ? 'Los veranos traen olas de calor cada vez más fuertes. Una tienda beduina Stretch crea una sombra amplia donde se está mucho mejor, y dentro se pueden instalar nuestras luminarias con sistema de refrigeración para refrescar todavía más el ambiente.'
-              : 'Summers bring stronger and stronger heatwaves. A Stretch Bedouin tent creates wide shade where it is far more comfortable, and our luminarias with a cooling system can be installed inside to cool the air even further.'}</p>
-            <a class="link-arrow" href={url('decor', lang)}>{es ? 'Ver luminarias con refrigeración' : 'See luminarias with cooling'} →</a>
+              ? 'Los veranos traen olas de calor cada vez más fuertes. Una tienda beduina Stretch crea una sombra amplia donde se está mucho mejor.'
+              : 'Summers bring stronger and stronger heatwaves. A Stretch Bedouin tent creates wide shade where it is far more comfortable.'}</p>
+            <p>{es
+              ? 'Y si quieres ir más allá, dentro se puede instalar un sistema de refrigeración opcional por nebulización, integrado en nuestras luminarias. Funciona con agua nebulizada: una niebla de microgotas que se evapora en el aire y refresca el ambiente bajo la tienda, justo donde están tus invitados.'
+              : 'And if you want to go further, an optional misting cooling system can be installed inside, built into our luminarias. It works with misted water: a fine mist of micro-droplets that evaporates in the air and cools the space under the tent, right where your guests are.'}</p>
+            <a class="link-arrow" href={url('decor', lang)}>{es ? 'Ver luminarias con refrigeración por nebulización' : 'See luminarias with misting cooling'} →</a>
           </div>
           <Photo {...ph('tbMesas', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
@@ -224,7 +227,7 @@ const serviceSchema = {
             <Photo {...ph('ventilacion', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
             <p class="mono">{es ? 'Climatización' : 'Climate'}</p>
             <h3>{es ? 'Luminarias con sistema de refrigeración' : 'Luminarias with a cooling system'}</h3>
-            <p>{es ? 'Estructuras de bambú con ventilación y refrigeración por agua integradas, y luz para cuando cae el sol. Refrescan las zonas de estar de terrazas y eventos al aire libre.' : 'Bamboo structures with built-in ventilation and water cooling, plus light for after sunset. They cool the seating areas of terraces and outdoor events.'}</p>
+            <p>{es ? 'Estructuras de bambú con ventilación y refrigeración por agua nebulizada integradas, y luz para cuando cae el sol. Refrescan las zonas de estar de terrazas y eventos al aire libre.' : 'Bamboo structures with built-in ventilation and misting cooling, plus light for after sunset. They cool the seating areas of terraces and outdoor events.'}</p>
             <Photo {...ph('luminariaDiseno', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
             <p class="mono cap">{es ? 'Nuevo modelo con pantallas de fibra natural' : 'New model with natural-fibre shades'}</p>
             <a class="link-arrow" href={url('decor', lang)}>{es ? 'Ver luminarias' : 'See luminarias'} →</a>
@@ -283,7 +286,7 @@ const serviceSchema = {
   {kind === 'decor' && (
     <section class="section section--tight">
       <div class="wrap lum">
-        <div class="lum__head"><h2>{es ? 'Luminarias con refrigeración' : 'Luminarias with cooling'}</h2><p class="lead sub">{es ? 'Para las horas de más calor: luz y refrigeración integradas en la estructura de bambú.' : 'For the hottest hours: light and cooling built into the bamboo structure.'}</p></div>
+        <div class="lum__head"><h2>{es ? 'Luminarias con refrigeración' : 'Luminarias with cooling'}</h2><p class="lead sub">{es ? 'Para las horas de más calor: luz y refrigeración por agua nebulizada integradas en la estructura de bambú. Una niebla de microgotas que se evapora en el aire y refresca el ambiente. También se pueden instalar dentro de nuestras tiendas beduinas.' : 'For the hottest hours: light and misting cooling built into the bamboo structure. A fine mist of micro-droplets that evaporates in the air and cools the space. They can also be installed inside our Bedouin tents.'}</p></div>
         <figure><Photo {...ph('ventilacion', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Luminarias con refrigeración' : 'Luminarias with cooling'}</figcaption></figure>
         <figure><Photo {...ph('luminariaDiseno', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Nuevo modelo con pantallas de fibra natural · imagen de presentación' : 'New model with natural-fibre shades · presentation image'}</figcaption></figure>
       </div>
