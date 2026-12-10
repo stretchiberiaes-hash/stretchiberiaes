@@ -29,11 +29,11 @@ jobs:
           PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
           PUBLIC_GSC_VERIFICATION: ${{ vars.PUBLIC_GSC_VERIFICATION }}
-      # Dirección provisional (usuario.github.io/repositorio/): prefija las rutas.
-      # Cuando el dominio stretchiberia.es apunte a GitHub, dejar BASE_PATH vacío.
+      # Solo para una dirección provisional (usuario.github.io/repositorio/):
+      # poner BASE_PATH a /nombre-del-repositorio. Con stretchiberia.es va vacío.
       - run: python3 scripts/prefix-base.py dist
         env:
-          BASE_PATH: /stretchiberiaes
+          BASE_PATH: ''
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
