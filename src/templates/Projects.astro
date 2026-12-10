@@ -28,7 +28,7 @@ const groups = productKeys
       <h1>{es ? 'Proyectos' : 'Projects'}</h1>
       <p class="lead">{es ? 'Montajes reales hechos por nuestro equipo. Cada ficha reúne las fotos de una misma instalación y explica qué se usó.' : 'Real installations by our own team. Each page brings together the photos of one installation and explains what was used.'}</p>
       <nav class="filter" aria-label={es ? 'Categorías' : 'Categories'}>
-        {groups.map((g) => <a href={`#${g.k}`}>{g.label} <span class="mono">{g.items.length}</span></a>)}
+        {groups.map((g) => <a href={`#${g.k}`}>{g.label}</a>)}
       </nav>
     </div>
   </section>
