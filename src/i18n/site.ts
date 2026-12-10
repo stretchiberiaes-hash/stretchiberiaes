@@ -14,6 +14,9 @@ export const company = {
   phone: '+34 697 774 602',
   phoneE164: PHONE_E164,
   phoneHref: `tel:${PHONE_E164}`,
+  // Segundo teléfono (del cliente): pendiente de que Xana lo pase. Solo se muestra en el pie y en Contacto.
+  phone2: '' as string,
+  phone2Href: '' as string,
   whatsappBase: `https://wa.me/${PHONE_E164.replace('+', '')}`,
   // Email confirmado. Cambiar a info@stretchiberia.es si se crea ese buzón.
   email: 'stretch.iberia@gmail.com',
@@ -94,6 +97,7 @@ export const ui = {
     cta: 'Pedir presupuesto',
     ctaShort: 'Presupuesto',
     call: 'Llamar',
+    phones: 'Teléfonos',
     menu: 'Menú',
     other: 'EN',
     otherLabel: 'English',
@@ -156,6 +160,7 @@ export const ui = {
     cta: 'Request a quote',
     ctaShort: 'Get a quote',
     call: 'Call',
+    phones: 'Phones',
     menu: 'Menu',
     other: 'ES',
     otherLabel: 'Español',

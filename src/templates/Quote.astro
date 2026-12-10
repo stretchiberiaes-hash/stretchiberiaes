@@ -32,12 +32,12 @@ const c = es ? {
   send: 'Enviar solicitud',
   sending: 'Enviando...',
   ok: 'Solicitud enviada. Te responderemos lo antes posible.',
-  err: 'No se ha podido enviar desde la web. Te abrimos tu correo con la solicitud ya escrita; también puedes escribirnos por WhatsApp o llamarnos.',
+  err: 'No se ha podido enviar desde la web. Te abrimos tu correo con la solicitud ya escrita; también puedes escribirnos por WhatsApp.',
   mailNote: `Al enviar se abrirá tu programa de correo con la solicitud ya escrita para ${company.email}. Solo tienes que darle a enviar.`,
-  mailDone: 'Se ha abierto tu correo con la solicitud. Si no se ha abierto, escríbenos por WhatsApp o llámanos.',
+  mailDone: 'Se ha abierto tu correo con la solicitud. Si no se ha abierto, escríbenos por WhatsApp.',
   subject: 'Solicitud de presupuesto desde la web',
   invalid: { required: 'Este campo es obligatorio.', email: 'Escribe un email válido.', privacy: 'Tienes que aceptar la política de privacidad.' },
-  aside: 'Prefieres hablar?', asideText: 'Llámanos o escríbenos por WhatsApp.',
+  aside: 'Prefieres escribirnos?', asideText: 'Por WhatsApp o por email.',
   formPending: 'Falta conectar el servicio que recibe el formulario (Formspree u otro). Mientras tanto, el envío abre el correo del visitante con el mensaje preparado.',
 } : {
   title: 'Request a quote',
@@ -56,12 +56,12 @@ const c = es ? {
   send: 'Send request',
   sending: 'Sending...',
   ok: 'Request sent. We will get back to you as soon as possible.',
-  err: 'It could not be sent from the website. We are opening your email app with the request ready; you can also message us on WhatsApp or call us.',
+  err: 'It could not be sent from the website. We are opening your email app with the request ready; you can also message us on WhatsApp.',
   mailNote: `When you send, your email app will open with the request already written to ${company.email}. Just press send.`,
-  mailDone: 'Your email app has opened with the request. If it did not, message us on WhatsApp or give us a call.',
+  mailDone: 'Your email app has opened with the request. If it did not, message us on WhatsApp.',
   subject: 'Quote request from the website',
   invalid: { required: 'This field is required.', email: 'Please enter a valid email.', privacy: 'Please accept the privacy policy.' },
-  aside: 'Rather talk?', asideText: 'Call us or message us on WhatsApp.',
+  aside: 'Rather chat?', asideText: 'Message us on WhatsApp or by email.',
   formPending: 'The form delivery service (Formspree or similar) still needs to be connected. Until then, sending opens the visitor\'s email app with the message ready.',
 };
 const labels = { name: c.name, company: c.company, email: c.email, phone: c.phone, product: c.product, mode: c.mode, place: c.place, date: c.date, message: c.msg };
@@ -124,7 +124,6 @@ const labels = { name: c.name, company: c.company, email: c.email, phone: c.phon
         <p class="mono">{c.aside}</p>
         <p>{c.asideText}</p>
         <ul>
-          <li><a href={company.phoneHref}>{t.call}: {company.phone}</a></li>
           <li><a href={waLink(lang, es ? 'un presupuesto' : 'a quote')} target="_blank" rel="noopener">{t.whatsapp}</a></li>
           <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
         </ul>

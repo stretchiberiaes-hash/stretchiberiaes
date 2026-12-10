@@ -1,7 +1,7 @@
 ---
 // Contacto siempre a mano.
 // Escritorio: botón flotante de WhatsApp.
-// Móvil: barra fija abajo con Llamar · WhatsApp · Presupuesto.
+// Móvil: barra fija abajo con WhatsApp · Presupuesto (sin llamada).
 // Todo sale del teléfono centralizado en company (site.ts).
 import { company, ui, quoteUrl, waLink, type Lang } from '../i18n/site';
 interface Props { lang: Lang; topic?: string; product?: string; hideQuote?: boolean }
@@ -16,17 +16,9 @@ const waIcon = 'M16.02 3C8.84 3 3 8.83 3 16c0 2.3.6 4.53 1.75 6.5L3 29l6.68-1.72
     <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d={waIcon} /></svg>
     <span>{t.whatsappShort}</span>
   </a>
-  <a class="float__tel" href={company.phoneHref} data-track="phone">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
-    <span>{t.call} · {company.phone}</span>
-  </a>
 </div>
 
 <nav class="dock" aria-label={t.contact}>
-  <a href={company.phoneHref} data-track="phone">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
-    <span>{t.call}</span>
-  </a>
   <a href={wa} target="_blank" rel="noopener" data-track="whatsapp" class="dock__wa">
     <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d={waIcon} /></svg>
     <span>{t.whatsappShort}</span>
@@ -50,8 +42,6 @@ const waIcon = 'M16.02 3C8.84 3 3 8.83 3 16c0 2.3.6 4.53 1.75 6.5L3 29l6.68-1.72
   .float__quote:hover { background: var(--bambu); }
   .float__wa { background: #1f7a45; color: #fff; }
   .float__wa:hover { background: #17633a; }
-  .float__tel { background: var(--hueso); color: var(--negro); border-color: var(--negro) !important; font-size: 14px !important; }
-  .float__tel:hover { background: var(--negro); color: var(--hueso); }
   .dock { display: none; }
   @media (max-width: 760px) {
     .float { display: none; }

@@ -203,7 +203,6 @@ const d = {
         <p class="mono">{kind === 'sale' ? '04' : '03'}</p>
         <h2 class="h">{d.needTitle}</h2>
         <ol class="need">{d.need.map((n: string) => <li><div><span class="plain">{n}</span></div></li>)}</ol>
-        <p class="tel">{es ? 'También puedes llamarnos:' : 'You can also call us:'} <a href={company.phoneHref}>{company.phone}</a></p>
       </div>
     </div>
     {d.pending && <div class="wrap" style="margin-top: var(--s4)"><Pending text={d.pending} /></div>}

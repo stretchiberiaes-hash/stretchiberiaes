@@ -1,7 +1,7 @@
 ---
-// Las tres salidas de contacto juntas: presupuesto, WhatsApp y llamada.
+// Salidas de contacto: presupuesto (formulario) y WhatsApp. Sin llamada, por decisión de Stretch (10 dic 2026).
 // Se usa en cada bloque comercial. tone="light" para fondos oscuros.
-import { company, ui, quoteUrl, waLink, type Lang } from '../i18n/site';
+import { ui, quoteUrl, waLink, type Lang } from '../i18n/site';
 interface Props { lang: Lang; product?: string; topic?: string; mode?: string; button?: string; tone?: 'dark' | 'light' }
 const { lang, product, topic, mode, button, tone = 'dark' } = Astro.props;
 const t = ui[lang];
@@ -12,9 +12,6 @@ const waIcon = 'M16.02 3C8.84 3 3 8.83 3 16c0 2.3.6 4.53 1.75 6.5L3 29l6.68-1.72
   <a class="ctarow__wa" href={waLink(lang, topic)} target="_blank" rel="noopener" data-cta="whatsapp">
     <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d={waIcon} /></svg>{t.whatsappShort}
   </a>
-  <a class="ctarow__tel" href={company.phoneHref} data-cta="phone">
-    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>{t.call}
-  </a>
 </div>
 
 <style>
@@ -24,11 +21,7 @@ const waIcon = 'M16.02 3C8.84 3 3 8.83 3 16c0 2.3.6 4.53 1.75 6.5L3 29l6.68-1.72
   .ctarow__quote:hover { background: var(--bambu); border-color: var(--bambu); }
   .ctarow__wa { background: #1f7a45; border-color: #1f7a45 !important; color: #fff; }
   .ctarow__wa:hover { background: #17603a; }
-  .ctarow__tel { background: transparent; color: var(--negro); }
-  .ctarow__tel:hover { background: var(--negro); color: var(--hueso); }
   .ctarow--light .ctarow__quote { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
   .ctarow--light .ctarow__quote:hover { background: #a6b37f; border-color: #a6b37f; }
-  .ctarow--light .ctarow__tel { color: var(--hueso); border-color: var(--hueso); }
-  .ctarow--light .ctarow__tel:hover { background: var(--hueso); color: var(--negro); }
   @media (max-width: 480px) { .ctarow a { flex: 1 1 auto; justify-content: center; } .ctarow__quote { flex-basis: 100%; } }
 </style>

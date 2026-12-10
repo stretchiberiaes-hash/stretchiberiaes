@@ -300,7 +300,7 @@ export const products: Record<ProductKey, Product> = {
     },
   },
   tents: {
-    hero: 'tbPista',
+    hero: 'tbJardin2',
     layout: 'full',
     gallery: ['tbMar', 'tbCenital', 'tbLamparas', 'tbChill', 'tbFinca', 'tbJardin', 'tbJardin2', 'tbPalacio', 'tbDos', 'tbGrande', 'tbBlanca', 'tbCuadrada'],
     es: {

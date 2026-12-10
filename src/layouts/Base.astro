@@ -129,7 +129,6 @@ const allSchema = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
           </ul>
         </nav>
         <div class="hdr__end">
-          <a class="hdr__tel" href={company.phoneHref} data-track="phone">{company.phone}</a>
           <a class="hdr__lang mono" href={paths[other]} hreflang={other} lang={other} title={t.otherLabel}>{t.other}</a>
           <a class="btn hdr__cta" href={quoteUrl(lang, product)}>{t.cta}</a>
         </div>
@@ -152,7 +151,6 @@ const allSchema = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
               {t.moreNav.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
             </ul>
             <ul class="sep">
-              <li><a href={company.phoneHref} data-track="phone">{t.call} · {company.phone}</a></li>
               <li><a class="btn" href={quoteUrl(lang, product)}>{t.cta}</a></li>
             </ul>
           </div>
@@ -198,7 +196,7 @@ const allSchema = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
           <div>
             <p class="mono">{t.contact}</p>
             <ul>
-              <li><a href={company.phoneHref} data-track="phone">{company.phone}</a></li>
+              <li>{t.phones}: <a href={company.phoneHref} data-track="phone">{company.phone}</a>{company.phone2 && <> · <a href={company.phone2Href}>{company.phone2}</a></>}</li>
               <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
               <li>{t.factory}: {company.factory}</li>
               <li>{t.office}: {company.office}</li>
