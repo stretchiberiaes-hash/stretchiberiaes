@@ -224,12 +224,12 @@ const serviceSchema = {
             <Photo {...ph('lona2', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
           </div>
           <div class="sol__group" id="climatizacion">
-            <Photo {...ph('ventilacion', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
+            <Photo {...ph('luminariaDiseno', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
+            <p class="mono cap">{es ? 'Nuevo modelo con pantallas de fibra natural' : 'New model with natural-fibre shades'}</p>
             <p class="mono">{es ? 'Climatización' : 'Climate'}</p>
             <h3>{es ? 'Luminarias con sistema de refrigeración' : 'Luminarias with a cooling system'}</h3>
             <p>{es ? 'Estructuras de bambú con ventilación y refrigeración por agua nebulizada integradas, y luz para cuando cae el sol. Refrescan las zonas de estar de terrazas y eventos al aire libre.' : 'Bamboo structures with built-in ventilation and misting cooling, plus light for after sunset. They cool the seating areas of terraces and outdoor events.'}</p>
-            <Photo {...ph('luminariaDiseno', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
-            <p class="mono cap">{es ? 'Nuevo modelo con pantallas de fibra natural' : 'New model with natural-fibre shades'}</p>
+            <Photo {...ph('ventilacion', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
             <a class="link-arrow" href={url('decor', lang)}>{es ? 'Ver luminarias' : 'See luminarias'} →</a>
           </div>
         </div>
@@ -287,8 +287,8 @@ const serviceSchema = {
     <section class="section section--tight">
       <div class="wrap lum">
         <div class="lum__head"><h2>{es ? 'Luminarias con refrigeración' : 'Luminarias with cooling'}</h2><p class="lead sub">{es ? 'Para las horas de más calor: luz y refrigeración por agua nebulizada integradas en la estructura de bambú. Una niebla de microgotas que se evapora en el aire y refresca el ambiente. También se pueden instalar dentro de nuestras tiendas beduinas.' : 'For the hottest hours: light and misting cooling built into the bamboo structure. A fine mist of micro-droplets that evaporates in the air and cools the space. They can also be installed inside our Bedouin tents.'}</p></div>
-        <figure><Photo {...ph('ventilacion', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Luminarias con refrigeración' : 'Luminarias with cooling'}</figcaption></figure>
         <figure><Photo {...ph('luminariaDiseno', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Nuevo modelo con pantallas de fibra natural · imagen de presentación' : 'New model with natural-fibre shades · presentation image'}</figcaption></figure>
+        <figure><Photo {...ph('ventilacion', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Luminarias con refrigeración' : 'Luminarias with cooling'}</figcaption></figure>
       </div>
     </section>
   )}
