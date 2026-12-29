@@ -8,5 +8,11 @@ export default defineConfig({
   site: 'https://stretchiberia.es',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
+  // La raíz solo redirige a /es/: fuera del sitemap, que lleva la URL canónica.
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.includes('/404') && page !== 'https://stretchiberia.es/',
+    }),
+  ],
 });
